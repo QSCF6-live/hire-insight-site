@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>页面不存在 — 招聘分析与面试工具包</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" type="image/png" href="/hire-insight-site/assets/favicon.png">
+<style>
+:root{
+  --paper:#f6f3ec;--paper-hi:#fffdf8;--ink:#15181b;--ink-2:#3f444a;--muted:#716c62;--faint:#968f82;
+  --rule:#ddd6c7;--accent:#185fa5;--accent-deep:#0f4677;--accent-soft:#e9f1f8;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"SF Mono","JetBrains Mono","IBM Plex Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.8;
+  padding:48px 24px;
+  background-image:radial-gradient(900px 480px at 86% -8%,rgba(24,95,165,.075),transparent 62%);
+  background-repeat:no-repeat;
+}
+.card{width:100%;max-width:560px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:40px}
+.brand img{width:28px;height:28px;border-radius:6px;box-shadow:0 1px 2px rgba(21,24,27,.18)}
+.brand span{font-family:var(--serif);font-size:14.5px}
+.code{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5vw,42px);line-height:1.25;margin:12px 0 0;letter-spacing:-.01em}
+p{margin:18px 0 0;color:var(--ink-2);font-size:15.5px}
+.rule{height:1px;background:var(--rule);margin:30px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+a.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:7px;
+  font-size:13.5px;text-decoration:none;border:1px solid var(--rule);color:var(--ink);background:var(--paper-hi);
+}
+a.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+a.btn:hover{border-color:var(--ink)}
+a.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.note{margin-top:34px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--faint)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">
+    <img src="/hire-insight-site/assets/icon.png" alt="">
+    <span>招聘分析与面试工具包</span>
+  </div>
+  <div class="code">Error 404 · Page not found</div>
+  <h1>这个页面不在档案里。</h1>
+  <p>地址可能写错了，或者那一页已经被移走。回到首页，从岗位画像重新开始。</p>
+  <div class="rule"></div>
+  <div class="actions">
+    <a class="btn primary" href="/hire-insight-site/">回到首页</a>
+    <a class="btn" href="/hire-insight-site/#trial">申请试用</a>
+  </div>
+  <div class="note">本地运行 · 数据不出本机</div>
+</main>
+</body>
+</html>
