@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>招聘分析与面试工具包 — 先把岗位想清楚，再开始招人</title>
-<meta name="description" content="本地运行的招聘工具：把需求端的模糊条件澄清成岗位画像，再生成可核对的 JD、BEI 题库、五维锚点、评分校准与背调清单。数据只存本机，不接云服务。">
+<meta name="description" content="本地运行的招聘工具：用一份岗位画像，生成 JD、面试题、评分表与背调清单。数据只留在本机，不接云服务。">
 <meta name="theme-color" content="#f6f3ec">
 <link rel="canonical" href="https://qscf6-live.github.io/hire-insight-site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="招聘分析与面试工具包">
 <meta property="og:title" content="招聘分析与面试工具包 — 先把岗位想清楚，再开始招人">
-<meta property="og:description" content="一份岗位画像，驱动 JD、BEI 题库、五维锚点、评分校准与背调清单。本地运行，数据不出本机。">
+<meta property="og:description" content="一份岗位画像，生成 JD、面试题、评分表与背调清单。本地运行，数据不出本机。">
 <meta property="og:url" content="https://qscf6-live.github.io/hire-insight-site/">
 <meta property="og:image" content="https://qscf6-live.github.io/hire-insight-site/assets/social-card.png">
 <meta property="og:image:width" content="1200">
@@ -22,978 +22,556 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"招聘分析与面试工具包","alternateName":"HIRE INSIGHT","applicationCategory":"BusinessApplication","applicationSubCategory":"Recruiting","operatingSystem":"macOS, Windows 10, Windows 11","description":"本地运行的招聘分析与结构化面试工具：把需求条件澄清成岗位画像，再生成 JD、BEI 题库、五维锚点、评分校准与背调清单。","url":"https://qscf6-live.github.io/hire-insight-site/","inLanguage":"zh-CN","featureList":["岗位画像与需求澄清","规则生成 + AI 改写的招聘 JD","BEI 题库与五维锚定表","加权评分与校准议程","背调敏感词过滤","PDF / Word / Markdown 导出"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"招聘分析与面试工具包","alternateName":"HIRE INSIGHT","applicationCategory":"BusinessApplication","applicationSubCategory":"Recruiting","operatingSystem":"macOS, Windows 10, Windows 11","description":"本地运行的招聘工具：用一份岗位画像，生成 JD、面试题、评分表与背调清单。","url":"https://qscf6-live.github.io/hire-insight-site/","inLanguage":"zh-CN","featureList":["岗位画像与需求澄清","招聘 JD 生成","BEI 题库与评分锚点","评分校准","背调敏感词过滤","本地数据存储"]}
 </script>
 <style>
-/* ========== 基础与变量 ========== */
 :root{
   --paper:#f6f3ec;
   --paper-hi:#fffdf8;
+  --paper-dim:#f1ece1;
   --ink:#15181b;
-  --ink-2:#3f444a;
-  --muted:#716c62;
+  --ink-2:#3e4349;
+  --muted:#706b61;
   --faint:#968f82;
   --rule:#ddd6c7;
   --rule-soft:#eae4d7;
   --accent:#185fa5;
   --accent-deep:#0f4677;
   --accent-soft:#e9f1f8;
-  --amber:#9a5f16;
-  --amber-soft:#f7ecd7;
-  --ok:#42691f;
+  --ok:#4f6b2f;
   --dark:#14171a;
   --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong",Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   --mono:"SF Mono","JetBrains Mono","IBM Plex Mono",Menlo,Consolas,monospace;
-  --wrap:1160px;
-  --shadow:0 1px 2px rgba(21,24,27,.04),0 18px 40px -28px rgba(21,24,27,.28);
+  --shadow:0 1px 2px rgba(21,24,27,.04),0 22px 50px -30px rgba(21,24,27,.3);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--sans);font-size:16px;line-height:1.85;
+  font-family:var(--sans);font-size:16px;line-height:1.75;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   background-image:
-    radial-gradient(900px 480px at 86% -8%,rgba(24,95,165,.075),transparent 62%),
-    radial-gradient(700px 420px at -6% 28%,rgba(154,95,22,.05),transparent 60%);
+    radial-gradient(900px 520px at 88% -10%,rgba(24,95,165,.07),transparent 62%),
+    radial-gradient(700px 420px at -8% 34%,rgba(154,95,22,.045),transparent 60%);
   background-repeat:no-repeat;
 }
 ::selection{background:#cfe0ef;color:#0b2c4a}
 a{color:var(--accent);text-decoration:none}
 a:hover{color:var(--accent-deep)}
 img{max-width:100%;display:block}
-h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--ink);margin:0;letter-spacing:-.01em}
-p{margin:0}
-button{font:inherit}
-.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 28px}
-.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.nowrap{white-space:nowrap}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--ink);margin:0;letter-spacing:-.015em}
+p{margin:0;text-wrap:pretty}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono)}
+.skip{position:absolute;left:-9999px;top:10px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:100}
+.skip:focus{left:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* ========== 顶部导航 ========== */
+/* ===== 顶部 ===== */
 .site-head{
-  position:sticky;top:0;z-index:40;
-  background:#f6f3ec;
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,243,236,.94);
   border-bottom:1px solid var(--rule-soft);
+  transition:box-shadow .2s;
 }
-section[id]{scroll-margin-top:86px}
-.head-inner{height:70px;display:flex;align-items:center;gap:28px}
+.site-head.scrolled{box-shadow:0 10px 30px -24px rgba(21,24,27,.35)}
+.head-inner{height:76px;display:flex;align-items:center;gap:30px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--ink);flex:0 0 auto}
 .brand img{width:30px;height:30px;border-radius:7px;box-shadow:0 1px 2px rgba(21,24,27,.18)}
-.brand b{display:block;font-family:var(--serif);font-size:15.5px;font-weight:600;line-height:1.25;letter-spacing:0}
-.brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--faint);line-height:1.4}
-.head-nav{display:flex;align-items:center;gap:2px;margin-left:auto}
-.head-nav a{
-  color:var(--ink-2);font-size:13px;padding:7px 9px;border-radius:6px;white-space:nowrap;
-  transition:background .15s,color .15s;
-}
-.head-nav a:hover{background:rgba(21,24,27,.05);color:var(--ink)}
+.brand b{display:block;font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.2;letter-spacing:0}
+.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--faint);line-height:1.5}
+.head-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.head-nav a{color:var(--ink-2);font-size:13px;padding:7px 11px;border-radius:7px;white-space:nowrap;transition:background .15s,color .15s}
+.head-nav a:hover{background:rgba(21,24,27,.045);color:var(--ink)}
 .head-nav a[aria-current="true"]{color:var(--accent);background:var(--accent-soft)}
 .head-cta{
-  display:inline-flex;align-items:center;gap:6px;margin-left:10px;
-  padding:8px 14px;border:1px solid var(--rule);border-radius:7px;
-  font-size:13px;color:var(--ink);background:var(--paper-hi);
+  display:inline-flex;align-items:center;gap:6px;margin-left:8px;
+  padding:8px 14px;border:1px solid var(--rule);border-radius:8px;
+  font-size:12.5px;color:var(--ink);background:var(--paper-hi);
   transition:border-color .15s,background .15s;
 }
 .head-cta:hover{border-color:var(--ink);color:var(--ink);background:#fff}
-.head-cta svg{width:13px;height:13px}
+.head-cta svg{width:12px;height:12px}
 
-/* ========== 首屏 ========== */
-.hero{position:relative;padding:92px 0 76px;overflow:hidden}
-.hero::before{
-  content:"HIRE INSIGHT";position:absolute;left:-24px;bottom:-58px;
-  font-family:var(--serif);font-size:180px;letter-spacing:.02em;color:rgba(21,24,27,.018);
-  pointer-events:none;white-space:nowrap;
-}
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:60px;align-items:center;position:relative}
+/* ===== 首屏 ===== */
+.hero{position:relative;padding:92px 0 70px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
 .eyebrow{
   display:inline-flex;align-items:center;gap:9px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);
-  text-transform:uppercase;margin-bottom:24px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;color:var(--muted);
+  text-transform:uppercase;
 }
-.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(24,95,165,.13)}
-.hero h1{font-size:clamp(38px,4.9vw,60px);line-height:1.16;letter-spacing:-.02em;text-wrap:balance}
-.hero .lead{margin-top:24px;font-size:16.5px;line-height:1.92;color:var(--ink-2);max-width:33em}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.hero-meta span{
-  font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-2);
-  border:1px solid var(--rule);border-radius:999px;padding:4px 11px;background:rgba(255,253,248,.6);
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(24,95,165,.12)}
+.hero h1{font-size:clamp(40px,4.7vw,64px);line-height:1.1;letter-spacing:-.025em;margin-top:22px;text-wrap:balance}
+.hero h1 .mark{color:var(--accent);position:relative;white-space:nowrap}
+.hero h1 .mark::after{
+  content:"";position:absolute;left:0;right:0;bottom:.06em;height:.09em;
+  background:rgba(24,95,165,.18);border-radius:2px;
 }
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .lead{margin-top:26px;font-size:17px;line-height:1.85;color:var(--ink-2);max-width:29em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  height:46px;padding:0 22px;border-radius:7px;border:1px solid transparent;
-  font-size:14.5px;font-weight:500;letter-spacing:.01em;cursor:pointer;
-  transition:background .16s,border-color .16s,transform .16s,box-shadow .16s;
+  padding:12px 20px;border-radius:8px;font-size:13.5px;line-height:1;border:1px solid transparent;
+  transition:background .15s,border-color .15s,transform .15s;
 }
-.btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px -12px rgba(24,95,165,.75)}
-.btn-primary:hover{background:var(--accent-deep);color:#fff}
-.btn-ghost{background:transparent;border-color:var(--rule);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--ink);background:rgba(255,253,248,.7)}
 .btn svg{width:14px;height:14px}
-.hero-note{margin-top:20px;font-size:12.5px;color:var(--faint);line-height:1.7}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px -16px rgba(24,95,165,.8)}
+.btn-primary:hover{background:var(--accent-deep);color:#fff;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--rule);background:var(--paper-hi);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink);background:#fff}
+.hero-note{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint)}
 
-/* 决策卡 mock */
-.hero-visual{position:relative}
-.mock{
-  position:relative;background:var(--paper-hi);border:1px solid var(--rule);border-radius:10px;
-  box-shadow:0 2px 0 rgba(21,24,27,.03),0 30px 60px -38px rgba(21,24,27,.45);
-  overflow:hidden;
+/* 产品窗口 */
+.hero-visual{position:relative;min-height:460px;display:flex;align-items:center;justify-content:center}
+.visual-glow{
+  position:absolute;inset:8% -6% 4% 6%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(24,95,165,.14),rgba(24,95,165,.04) 58%,transparent 72%);
+  filter:blur(8px);
 }
-.mock::after{
-  content:"";position:absolute;inset:0;pointer-events:none;border-radius:10px;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+.window{
+  position:relative;width:100%;max-width:520px;background:var(--paper-hi);
+  border:1px solid var(--rule);border-radius:12px;overflow:hidden;
+  box-shadow:0 2px 4px rgba(21,24,27,.05),0 40px 70px -44px rgba(21,24,27,.42);
+  transform:rotate(-.8deg);
 }
-.win-bar{
-  display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;
-  background:#f1ede4;border-bottom:1px solid var(--rule-soft);
+.window-bar{height:40px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid var(--rule-soft);background:var(--paper-dim)}
+.window-bar i{width:8px;height:8px;border-radius:50%;display:block}
+.window-bar i:nth-child(1){background:#d8a196}
+.window-bar i:nth-child(2){background:#d9c08b}
+.window-bar i:nth-child(3){background:#a8bf9b}
+.window-title{margin-left:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--faint)}
+.window-body{display:grid;grid-template-columns:86px 1fr}
+.rail{background:#f4f0e6;border-right:1px solid var(--rule-soft);padding:14px 9px;display:flex;flex-direction:column;gap:4px}
+.rail span{font-size:10.5px;color:var(--muted);padding:6px 8px;border-radius:5px}
+.rail span.on{background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
+.panel{padding:18px 20px 20px}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.panel-title{font-family:var(--serif);font-size:21px;line-height:1.25}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ok);
+  background:#eef3e5;border:1px solid #dbe4cd;padding:3px 8px;border-radius:999px;
 }
-.win-dots{display:flex;gap:5px}
-.win-dots i{width:8px;height:8px;border-radius:50%;background:#d8d2c5}
-.win-dots i:nth-child(1){background:#d9a197}
-.win-dots i:nth-child(2){background:#d8c08c}
-.win-dots i:nth-child(3){background:#a9bfa0}
-.win-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);margin-left:4px}
-.win-state{
-  margin-left:auto;font-size:10.5px;color:var(--amber);background:var(--amber-soft);
-  border:1px solid #e8d3ad;border-radius:999px;padding:2px 9px;letter-spacing:.04em;
-}
-.mock-body{padding:24px 24px 22px;position:relative}
-.mock-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
-.mock-body h3{font-size:24px;margin-top:8px;line-height:1.3}
-.mock-sub{font-size:12px;color:var(--muted);margin-top:4px}
-.mock-progress{display:flex;align-items:center;gap:10px;margin:18px 0 20px}
-.mock-bar{flex:1;height:3px;background:var(--rule-soft);border-radius:2px;overflow:hidden}
-.mock-bar i{display:block;height:100%;width:24%;background:var(--accent);border-radius:2px}
-.mock-progress span{font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
-.mock-q{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-soft)}
-.mock-q li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule-soft)}
-.mock-q .q{font-size:12px;color:var(--ink-2);line-height:1.6}
-.mock-q .a{font-size:11.5px;color:var(--ink);text-align:right;max-width:190px;line-height:1.55}
-.mock-q .a.unknown{color:var(--amber);font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;background:var(--amber-soft);border-radius:3px;padding:2px 6px}
-.mock-weights{display:flex;flex-wrap:wrap;gap:5px;margin-top:15px}
-.mock-weights span{font-family:var(--mono);font-size:9px;color:var(--muted);border:1px solid var(--rule-soft);border-radius:3px;padding:2px 6px;background:#faf8f2}
+.badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ok)}
+.panel-sub{margin-top:4px;font-size:10.5px;color:var(--muted)}
+.progress{margin-top:18px;height:4px;border-radius:3px;background:var(--rule-soft);overflow:hidden}
+.progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),#3f82bf);border-radius:3px}
+.progress-meta{display:flex;justify-content:space-between;margin-top:7px;font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.03em}
+.rows{margin:14px 0 0;border-top:1px solid var(--rule-soft)}
+.row{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+.row dt{font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:var(--faint);line-height:1.9}
+.row dd{margin:0;font-size:11.5px;line-height:1.6;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-family:var(--mono);font-size:8.5px;letter-spacing:.03em;color:var(--accent-deep);background:var(--accent-soft);border:1px solid #d6e4f1;padding:3px 7px;border-radius:4px}
 .stamp{
-  position:absolute;top:14px;right:16px;
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--amber);
-  border:1.5px solid var(--amber);border-radius:3px;padding:3px 8px;
-  transform:rotate(-7deg);opacity:.82;background:rgba(247,236,215,.5);
-}
-.hero-caption{margin-top:14px;font-size:11.5px;color:var(--faint);display:flex;align-items:center;gap:8px}
-.hero-caption::before{content:"";width:20px;height:1px;background:var(--rule)}
-
-/* ========== 原则条 ========== */
-.principles{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:rgba(255,253,248,.45)}
-.principles-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.principles-inner div{padding:18px 22px 18px 0;display:flex;align-items:baseline;gap:10px}
-.principles-inner div + div{border-left:1px solid var(--rule-soft);padding-left:22px}
-.principles-inner i{font-family:var(--mono);font-style:normal;font-size:9.5px;color:var(--faint);letter-spacing:.1em}
-.principles-inner b{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--ink)}
-.principles-inner small{font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap}
-
-/* ========== 通用章节 ========== */
-.section{padding:96px 0;border-top:1px solid var(--rule)}
-.section:first-of-type{border-top:0}
-.sec-kicker{
-  display:flex;align-items:center;gap:14px;margin-bottom:22px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;
-}
-.sec-kicker::after{content:"";flex:1;height:1px;background:var(--rule-soft)}
-.sec-title{font-size:clamp(28px,3.4vw,40px);line-height:1.32;letter-spacing:-.018em;text-wrap:balance;max-width:22em}
-.sec-lead{margin-top:18px;font-size:15.5px;line-height:1.95;color:var(--ink-2);max-width:46em}
-.sec-lead strong{font-weight:600;color:var(--ink)}
-
-/* 问题三列 */
-.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:52px;border-top:1px solid var(--rule)}
-.problem{padding:26px 28px 8px 0;position:relative}
-.problem + .problem{border-left:1px solid var(--rule-soft);padding-left:28px}
-.problem .idx{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint)}
-.problem h3{font-size:19px;margin-top:12px;line-height:1.5}
-.problem p{margin-top:10px;font-size:13.5px;line-height:1.85;color:var(--muted)}
-.problem-quote{
-  margin-top:44px;padding:22px 26px;border-left:2px solid var(--accent);
-  background:linear-gradient(90deg,rgba(24,95,165,.055),rgba(24,95,165,0) 70%);
-  font-family:var(--serif);font-size:17px;line-height:1.8;color:var(--ink);
+  position:absolute;right:16px;bottom:14px;transform:rotate(-6deg);
+  border:1.5px solid rgba(24,95,165,.3);border-radius:4px;padding:4px 8px;
+  font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:rgba(24,95,165,.62);
 }
 
-/* ========== 工作流 ========== */
-.workflow-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:64px;align-items:start}
-.workflow-aside{position:sticky;top:104px}
-.aside-note{
-  margin-top:26px;padding:18px 20px;border:1px solid var(--rule);border-radius:6px;
-  background:rgba(255,253,248,.7);
-}
-.aside-note b{display:block;font-family:var(--serif);font-size:14px;margin-bottom:6px}
-.aside-note p{font-size:12.5px;line-height:1.8;color:var(--muted)}
-.aside-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.aside-tags span{
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted);
-  border:1px solid var(--rule-soft);border-radius:3px;padding:2px 7px;background:#fbf8f1;
-}
-.flow{border-top:1px solid var(--rule)}
-.flow-step{
-  display:grid;grid-template-columns:44px 1fr;gap:18px;
-  padding:26px 0;border-bottom:1px solid var(--rule-soft);
-}
-.flow-no{
-  font-family:var(--serif);font-size:26px;line-height:1;color:var(--faint);
-  padding-top:2px;font-variant-numeric:tabular-nums;
-}
-.flow-step h3{font-size:18.5px;line-height:1.45}
-.flow-step p{margin-top:8px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
-.flow-out{
-  display:inline-flex;align-items:center;gap:7px;margin-top:12px;
-  font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--accent);
-  background:var(--accent-soft);border-radius:3px;padding:3px 8px;
-}
-.flow-out::before{content:"↳";color:var(--accent);opacity:.7}
+/* ===== 原则条 ===== */
+.principles{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:rgba(255,253,248,.55)}
+.principles-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.principle{padding:26px 24px;border-left:1px solid var(--rule-soft)}
+.principle:first-child{border-left:0;padding-left:0}
+.principle .num{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--faint)}
+.principle h3{font-size:16px;margin-top:6px;line-height:1.35}
+.principle p{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.6}
 
-/* unknown 面板 */
-.unknown-panel{
-  margin-top:72px;display:grid;grid-template-columns:.86fr 1.14fr;gap:44px;align-items:center;
-  padding:40px;border:1px solid var(--rule);border-radius:8px;background:var(--paper-hi);
+/* ===== 通用章节 ===== */
+.section{padding:104px 0}
+.kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.17em;color:var(--accent);text-transform:uppercase}
+.kicker::before{content:"";width:22px;height:1px;background:var(--accent);opacity:.6}
+.sec-title{font-size:clamp(31px,4vw,45px);line-height:1.15;margin-top:14px;letter-spacing:-.02em;text-wrap:balance}
+.sec-lead{margin-top:16px;font-size:15.5px;color:var(--ink-2);max-width:34em;line-height:1.8}
+
+/* 产品 */
+.features{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;margin-top:46px}
+.feature{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:26px 0 28px;border-top:1px solid var(--rule)}
+.feature .fnum{font-family:var(--mono);font-size:10px;color:var(--faint);padding-top:5px}
+.feature h3{font-size:20px;line-height:1.3}
+.feature p{margin-top:7px;font-size:13px;line-height:1.75;color:var(--ink-2);max-width:25em}
+.feature:hover h3{color:var(--accent-deep)}
+
+/* 流程 */
+.flow-band{
+  margin-top:42px;background:var(--paper-hi);border:1px solid var(--rule);border-radius:14px;
+  padding:38px 36px;display:grid;grid-template-columns:1fr 30px 1.08fr 30px 1.25fr;gap:18px;align-items:center;
   box-shadow:var(--shadow);
 }
-.unknown-figure{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px}
-.unknown-figure b{font-family:var(--serif);font-size:64px;line-height:.9;color:var(--accent);letter-spacing:-.03em}
-.unknown-figure span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted);line-height:1.5;padding-bottom:6px}
-.unknown-panel h3{font-size:24px;line-height:1.45}
-.unknown-panel p{margin-top:12px;font-size:13.5px;line-height:1.9;color:var(--ink-2)}
-.unknown-panel .stamps{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.chip{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:4px 9px;border-radius:3px;border:1px solid}
-.chip.amber{color:var(--amber);border-color:#e3cda7;background:var(--amber-soft)}
-.chip.green{color:var(--ok);border-color:#cfdcbd;background:#f0f5e8}
+.flow-label{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+.flow-title{font-family:var(--serif);font-size:18px;margin-top:6px;line-height:1.35}
+.flow-desc{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.65}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:10.5px;color:var(--ink-2);background:var(--paper);border:1px solid var(--rule-soft);padding:3px 8px;border-radius:4px}
+.source-card{background:var(--accent-soft);border:1px solid #d3e2f0;border-radius:9px;padding:16px 18px}
+.source-card .flow-label{color:var(--accent)}
+.source-card .flow-title{color:var(--accent-deep);font-size:20px}
+.source-card .flow-desc{color:#3d617f}
+.arrow{color:#bdb4a3;display:flex;justify-content:center}
+.arrow svg{width:22px;height:22px}
 
-/* ========== 截图 ========== */
-.shot-btn{
-  display:block;width:100%;padding:0;border:1px solid var(--rule);border-radius:8px;
-  background:var(--paper-hi);cursor:zoom-in;overflow:hidden;position:relative;
-  box-shadow:var(--shadow);transition:transform .2s,border-color .2s;
+/* 产出物 */
+.outputs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.doc{
+  background:var(--paper-hi);border:1px solid var(--rule);border-radius:10px;padding:16px;
+  display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(21,24,27,.03);
+  transition:transform .2s,box-shadow .2s;
 }
-.shot-btn:hover{transform:translateY(-2px);border-color:#c9c1b0}
-.shot-btn img{width:100%;height:auto;display:block}
-.shot-btn::after{
-  content:"点击放大";position:absolute;right:10px;bottom:10px;
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--ink-2);
-  background:rgba(255,253,248,.9);border:1px solid var(--rule);border-radius:3px;padding:3px 7px;
-  opacity:0;transition:opacity .18s;
+.doc:hover{transform:translateY(-4px);box-shadow:0 24px 44px -34px rgba(21,24,27,.4)}
+.paper{
+  position:relative;flex:1;background:#fff;border:1px solid #ece5d8;border-radius:4px;
+  padding:16px 15px 18px;min-height:168px;
 }
-.shot-btn:hover::after{opacity:1}
-.shot-caption{margin-top:12px;font-size:11.5px;color:var(--faint);line-height:1.7}
+.paper::after{content:"";position:absolute;right:0;bottom:0;width:16px;height:16px;background:linear-gradient(135deg,#f1ece1 50%,#fff 50%);border-left:1px solid #ece5d8;border-top:1px solid #ece5d8}
+.paper-label{font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;color:#b0a794}
+.paper-title{font-family:var(--serif);font-size:14px;color:#2b2f33;margin-top:6px}
+.paper-lines{margin-top:13px;display:flex;flex-direction:column;gap:6px}
+.paper-lines i{display:block;height:4px;border-radius:2px;background:#eee8dc}
+.paper-lines i.w70{width:70%}
+.paper-lines i.w45{width:45%}
+.paper-lines i.w85{width:85%}
+.paper-lines i.accent{background:#d8e3ee}
+.doc-meta{padding:14px 4px 2px}
+.doc-meta .dm-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.doc-meta h3{font-size:16.5px}
+.doc-meta .dm-tag{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--faint)}
+.doc-meta p{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.65}
 
-/* ========== JD 章节 ========== */
-.jd-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:44px}
-.jd-copy h3{font-size:16px;margin-top:26px}
-.jd-copy h3:first-child{margin-top:0}
-.jd-copy p{margin-top:8px;font-size:13.5px;line-height:1.9;color:var(--ink-2)}
-.boundary{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
-.boundary div{padding:16px 18px;background:rgba(255,253,248,.65)}
-.boundary div + div{border-left:1px solid var(--rule-soft)}
-.boundary .tag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:2px 7px;border-radius:2px;margin-bottom:8px}
-.boundary .tag.ok{color:var(--ok);background:#eef4e5;border:1px solid #d3dfc3}
-.boundary .tag.no{color:#96302a;background:#f8e9e7;border:1px solid #ecd0cc}
-.boundary p{font-size:12.5px;line-height:1.7;color:var(--ink-2)}
-.jd-shot{position:sticky;top:104px}
+/* 隐私 */
+.privacy{background:var(--dark);color:#f3efe4;padding:96px 0;position:relative;overflow:hidden}
+.privacy .kicker{color:#8fb8dc}
+.privacy .kicker::before{background:#8fb8dc}
+.privacy .sec-title{color:#fffdf8}
+.privacy .sec-lead{color:rgba(243,239,228,.7)}
+.privacy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:46px}
+.privacy-item{border-top:1px solid rgba(255,255,255,.16);padding-top:20px}
+.privacy-item h3{color:#fffdf8;font-size:17px;margin-top:6px}
+.privacy-item p{color:rgba(243,239,228,.62);font-size:12px;margin-top:6px;line-height:1.7}
+.privacy-item .num{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:rgba(255,255,255,.38)}
+.privacy-link{display:inline-flex;align-items:center;gap:6px;margin-top:34px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:#9cc3e6}
+.privacy-link:hover{color:#d3e6f6}
+.privacy-stamp{
+  position:absolute;right:7%;top:88px;transform:rotate(6deg);
+  border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:7px 11px;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:rgba(255,255,255,.28);
+}
 
-/* ========== 深色章节 ========== */
-.section-dark{
-  background:var(--dark);color:#eee9dd;border-top:1px solid #24282c;
-  background-image:
-    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
-  background-size:64px 64px;
-}
-.section-dark .sec-kicker{color:#8fb6d8}
-.section-dark .sec-kicker::after{background:rgba(255,255,255,.14)}
-.section-dark .sec-title{color:#f6f2e8}
-.section-dark .sec-lead{color:#b9b4a8}
-.section-dark .sec-lead strong{color:#f0ecdf}
-.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:52px;border-top:1px solid rgba(255,255,255,.14)}
-.interview-item{padding:30px 34px 30px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-.interview-item:nth-child(even){border-left:1px solid rgba(255,255,255,.12);padding-left:34px;padding-right:0}
-.interview-item .stat{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#8fb6d8}
-.interview-item h3{font-size:19px;color:#f4f0e6;margin-top:10px}
-.interview-item p{margin-top:10px;font-size:13.5px;line-height:1.9;color:#b4afa3}
-.sample-note{
-  display:flex;align-items:flex-start;gap:14px;margin-top:38px;padding:18px 22px;
-  border:1px solid rgba(255,255,255,.16);border-radius:6px;background:rgba(255,255,255,.035);
-}
-.sample-note b{font-family:var(--mono);font-size:11px;color:#e0b170;white-space:nowrap;letter-spacing:.06em;padding-top:2px}
-.sample-note p{font-size:13px;line-height:1.85;color:#b9b4a8}
+/* 试用 */
+.trial{padding:110px 0 118px;text-align:center;position:relative}
+.trial .kicker{justify-content:center}
+.trial .kicker::before{display:none}
+.trial .sec-title{max-width:18em;margin-left:auto;margin-right:auto}
+.trial .sec-lead{max-width:38em;margin-left:auto;margin-right:auto}
+.trial-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+.trial-note{margin-top:18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--faint)}
 
-/* ========== 背调 ========== */
-.ref-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;margin-top:44px}
-.ref-list{list-style:none;margin:0;padding:0}
-.ref-list li{padding:18px 0;border-bottom:1px solid var(--rule-soft);display:grid;grid-template-columns:18px 1fr;gap:12px}
-.ref-list li:first-child{border-top:1px solid var(--rule)}
-.ref-list .tick{color:var(--accent);font-family:var(--mono);font-size:11px;padding-top:3px}
-.ref-list b{display:block;font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.6}
-.ref-list span{font-size:12.5px;color:var(--muted);line-height:1.8}
-.scan-card{
-  background:var(--paper-hi);border:1px solid var(--rule);border-radius:8px;
-  box-shadow:var(--shadow);overflow:hidden;
-}
-.scan-head{
-  display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--rule-soft);
-  font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);background:#f3efe6;
-}
-.scan-head i{width:6px;height:6px;border-radius:50%;background:#b4544a}
-.scan-body{padding:20px 20px 18px}
-.scan-input{
-  font-size:13px;line-height:1.75;color:var(--ink-2);padding:12px 14px;
-  border:1px solid var(--rule);border-radius:5px;background:#fbf9f3;
-}
-.scan-hit{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:12px;color:#96302a}
-.scan-hit em{
-  font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;
-  border:1px solid #e6c6c1;background:#f8e9e7;border-radius:2px;padding:2px 6px;
-}
-.scan-fix{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:12.5px;line-height:1.8;color:var(--ink-2)}
-.scan-fix em{font-style:normal;display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--ok);margin-bottom:6px}
-.scan-foot{font-size:10.5px;color:var(--faint);margin-top:16px;line-height:1.7}
-
-/* ========== 隐私 ========== */
-.privacy-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:48px;align-items:start}
-.fact{padding:18px 0;border-top:1px solid var(--rule-soft)}
-.fact:first-child{border-top:1px solid var(--rule)}
-.fact b{display:block;font-family:var(--serif);font-size:14.5px;font-weight:600;margin-bottom:5px}
-.fact p{font-size:12.5px;line-height:1.85;color:var(--muted)}
-.fact code{font-family:var(--mono);font-size:11px;background:#efeadd;border-radius:2px;padding:1px 5px;color:var(--ink-2);word-break:break-all}
-.paths{display:flex;flex-direction:column;gap:4px;margin:6px 0}
-.paths code{display:block;width:fit-content;white-space:nowrap;overflow-x:auto;max-width:100%;font-size:10.5px;padding:2px 6px}
-.diagram{
-  border:1px solid var(--rule);border-radius:8px;background:var(--paper-hi);
-  padding:26px 22px;box-shadow:var(--shadow);position:sticky;top:104px;
-}
-.diagram-title{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;margin-bottom:20px}
-.diagram-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.node{
-  flex:1;border:1px solid var(--rule);border-radius:5px;padding:11px 10px;background:#fbf9f3;text-align:center;
-}
-.node b{display:block;font-size:11.5px;font-weight:600;line-height:1.5}
-.node small{display:block;font-family:var(--mono);font-size:8.5px;color:var(--faint);margin-top:4px;letter-spacing:.02em;word-break:break-all}
-.node.core{border-color:#b9cfe3;background:var(--accent-soft)}
-.node.core b{color:var(--accent-deep)}
-.diagram-arrow{color:var(--faint);font-family:var(--mono);font-size:13px;flex:0 0 auto}
-.cloud-x{
-  margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;
-  border:1px dashed #d8c4c1;border-radius:5px;padding:9px;background:#faf1ef;
-  font-size:11px;color:#96302a;
-}
-.cloud-x s{font-family:var(--mono);text-decoration:none;font-size:14px}
-
-/* ========== 限制表 ========== */
-.table-wrap{margin-top:38px;border-top:1px solid var(--rule);overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:660px}
-th,td{text-align:left;padding:16px 18px 16px 0;border-bottom:1px solid var(--rule-soft);vertical-align:top}
-th{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--faint);font-weight:400;text-transform:uppercase;padding-top:12px;padding-bottom:12px}
-td:first-child{width:190px;font-family:var(--serif);font-size:14px;font-weight:600;color:var(--ink)}
-td:last-child{font-size:12.5px;line-height:1.85;color:var(--muted);padding-right:0}
-.not-doing{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.not-doing span{
-  font-size:11.5px;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;background:rgba(255,253,248,.6);
-}
-.not-doing span::before{content:"×";color:#a45a52;margin-right:6px;font-family:var(--mono)}
-
-/* ========== 试用 ========== */
-.trial{background:linear-gradient(180deg,rgba(24,95,165,.06),rgba(24,95,165,0) 55%)}
-.trial-panel{
-  margin-top:40px;border:1px solid var(--rule);border-radius:10px;background:var(--paper-hi);
-  box-shadow:var(--shadow);display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;
-}
-.trial-main{padding:38px 40px}
-.trial-main h3{font-size:24px;line-height:1.5}
-.trial-main > p{margin-top:12px;font-size:13.5px;line-height:1.9;color:var(--ink-2)}
-.trial-steps{list-style:none;margin:24px 0 0;padding:0;counter-reset:s}
-.trial-steps li{display:flex;gap:12px;padding:9px 0;font-size:13px;color:var(--ink-2);align-items:baseline}
-.trial-steps li::before{
-  counter-increment:s;content:counter(s);font-family:var(--mono);font-size:9.5px;color:var(--accent);
-  border:1px solid #c3d6e6;background:var(--accent-soft);border-radius:50%;width:18px;height:18px;
-  display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px;transform:translateY(2px);
-}
-.trial-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.trial-side{
-  border-left:1px solid var(--rule-soft);padding:38px 32px;background:#f2eee4;
-  display:flex;flex-direction:column;justify-content:space-between;gap:24px;
-}
-.trial-side .label{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
-.trial-side ul{list-style:none;margin:12px 0 0;padding:0}
-.trial-side li{font-size:12.5px;line-height:1.8;color:var(--ink-2);padding:8px 0;border-bottom:1px solid rgba(21,24,27,.07);display:flex;justify-content:space-between;gap:14px}
-.trial-side li span:last-child{font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
-.trial-side .fine{font-size:10.5px;color:var(--faint);line-height:1.7}
-
-/* ========== 页脚 ========== */
-.site-foot{border-top:1px solid var(--rule);padding:38px 0 44px;background:rgba(255,253,248,.35)}
-.foot-inner{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+/* 页脚 */
+.site-foot{border-top:1px solid var(--rule);padding:30px 0 38px;background:rgba(255,253,248,.5)}
+.foot-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .foot-brand{display:flex;align-items:center;gap:10px}
 .foot-brand img{width:24px;height:24px;border-radius:5px}
-.foot-brand b{font-family:var(--serif);font-size:13px;font-weight:600;display:block;line-height:1.3}
-.foot-brand small{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--faint)}
-.foot-meta{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:11.5px;color:var(--faint)}
-.foot-meta a{color:var(--muted)}
-.foot-meta a:hover{color:var(--ink)}
-.foot-note{margin-top:18px;font-size:10.5px;color:var(--faint);line-height:1.7}
+.foot-brand b{display:block;font-family:var(--serif);font-size:12.5px;font-weight:600;line-height:1.3}
+.foot-brand small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.2em;color:var(--faint);line-height:1.5}
+.foot-meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.foot-meta a{color:var(--ink-2)}
+.foot-meta a:hover{color:var(--accent)}
+.foot-note{margin-top:16px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--faint)}
 
-/* ========== 灯箱 ========== */
-.lightbox{
-  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
-  background:rgba(14,16,18,.92);padding:32px;
-}
-.lightbox.open{display:flex}
-.lightbox img{max-width:min(1500px,96vw);max-height:92vh;width:auto;height:auto;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.lightbox-close{
-  position:absolute;top:18px;right:20px;width:38px;height:38px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;
-  font-size:18px;line-height:1;cursor:pointer;
-}
-.lightbox-close:hover{background:rgba(255,255,255,.16)}
-
-/* ========== 动效 ========== */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+/* 入场 */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
-  .shot-btn,.btn{transition:none}
+  .btn,.doc{transition:none}
 }
 
-/* ========== 响应式 ========== */
-@media (max-width:1060px){
-  .head-nav{display:none}
-}
+/* ===== 响应式 ===== */
 @media (max-width:1040px){
   .hero-grid{gap:40px}
-  .hero::before{font-size:130px}
-  .workflow-grid,.jd-grid,.ref-grid,.privacy-grid{gap:40px}
-  .unknown-panel{padding:30px;gap:30px}
+  .hero-visual{min-height:420px}
+  .features{column-gap:40px}
 }
 @media (max-width:900px){
   .head-nav{display:none}
-  .shot-btn::after{opacity:.92}
-  .hero{padding:64px 0 56px}
-  .hero-grid{grid-template-columns:1fr;gap:44px}
-  .hero-visual{max-width:600px}
-  .hero .lead{max-width:none}
-  .principles-inner{grid-template-columns:1fr 1fr}
-  .principles-inner div:nth-child(3){border-left:0;padding-left:0}
-  .principles-inner div:nth-child(3),.principles-inner div:nth-child(4){border-top:1px solid var(--rule-soft)}
-  .problem-grid{grid-template-columns:1fr;gap:0}
-  .problem{padding:22px 0}
-  .problem + .problem{border-left:0;border-top:1px solid var(--rule-soft);padding-left:0}
-  .workflow-grid,.jd-grid,.ref-grid,.privacy-grid{grid-template-columns:1fr;gap:38px}
-  .workflow-aside,.jd-shot,.diagram{position:static}
-  .unknown-panel{grid-template-columns:1fr}
-  .interview-grid{grid-template-columns:1fr}
-  .interview-item:nth-child(even){border-left:0;padding-left:0}
-  .trial-panel{grid-template-columns:1fr}
-  .trial-side{border-left:0;border-top:1px solid var(--rule-soft)}
-  .foot-meta{margin-left:0;width:100%}
+  .hero{padding:70px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:46px}
+  .hero-visual{min-height:0;order:2}
+  .window{max-width:560px;margin:0 auto;transform:none}
+  .panel{padding:16px 18px 18px}
+  .principles-grid{grid-template-columns:1fr 1fr}
+  .principle:nth-child(3){border-left:0;padding-left:0}
+  .principle{border-top:1px solid var(--rule-soft);padding:20px 18px}
+  .principle:nth-child(-n+2){border-top:0}
+  .principle:first-child{padding-left:0}
+  .section{padding:78px 0}
+  .flow-band{grid-template-columns:1fr;gap:14px;padding:26px 22px}
+  .arrow{transform:rotate(90deg);padding:2px 0}
+  .outputs{grid-template-columns:1fr;gap:16px}
+  .paper{min-height:130px}
+  .privacy{padding:78px 0}
+  .privacy-grid{grid-template-columns:1fr;gap:0}
+  .privacy-item{padding:18px 0}
+  .privacy-stamp{display:none}
+  .trial{padding:82px 0 88px}
 }
-@media (max-width:640px){
-  body{font-size:15px}
+@media (max-width:620px){
   .wrap{padding:0 20px}
-  .head-inner{height:62px;gap:12px}
-  .brand b{font-size:13.5px}
-  .head-cta{padding:6px 10px;font-size:12px;margin-left:auto}
-  .hero{padding:48px 0 44px}
-  .hero h1{font-size:36px}
-  .hero .lead{font-size:15px;margin-top:18px}
-  .cta-row .btn{flex:1 1 100%}
-  .principles-inner div{padding:14px 0;flex-wrap:wrap}
-  .principles-inner div + div{padding-left:14px}
-  .principles-inner small{display:none}
-  .section{padding:64px 0}
-  .sec-title{font-size:27px}
-  .unknown-panel{padding:22px}
-  .unknown-figure b{font-size:48px}
-  .mock-body{padding:18px}
-  .mock-q li{grid-template-columns:1fr;gap:4px}
-  .mock-q .a{text-align:left;max-width:none}
-  .boundary{grid-template-columns:1fr}
-  .boundary div + div{border-left:0;border-top:1px solid var(--rule-soft)}
-  .table-wrap{overflow:visible;border-top:0}
-  table{min-width:0;width:100%}
-  thead{display:none}
-  tbody tr{display:block;padding:16px 0;border-bottom:1px solid var(--rule-soft)}
-  tbody tr:first-child{border-top:1px solid var(--rule)}
-  tbody td{display:block;border:0;padding:0}
-  tbody td:first-child{width:auto;margin-bottom:4px}
-  .diagram-row{flex-direction:column}
-  .diagram-arrow{transform:rotate(90deg)}
-  .node{width:100%}
-  .trial-main{padding:26px 22px}
-  .trial-side{padding:26px 22px}
-  .foot-inner{gap:14px}
-  .foot-meta{gap:12px;flex-wrap:wrap}
+  .head-inner{height:66px}
+  .brand b{font-size:14px}
+  .head-cta{padding:7px 11px;font-size:12px}
+  .hero h1{font-size:clamp(36px,10.5vw,48px)}
+  .hero .lead{font-size:15.5px}
+  .hero-actions .btn{flex:1 1 auto}
+  .window-body{grid-template-columns:64px 1fr}
+  .rail{padding:10px 6px}
+  .rail span{font-size:9.5px;padding:5px 6px}
+  .panel-title{font-size:18px}
+  .row{grid-template-columns:62px 1fr;gap:8px}
+  .row dd{font-size:10.5px}
+  .principles-grid{grid-template-columns:1fr 1fr}
+  .principle h3{font-size:14.5px}
+  .principle p{font-size:10.5px}
+  .sec-title{font-size:clamp(28px,8vw,36px)}
+  .features{grid-template-columns:1fr;margin-top:34px}
+  .feature{padding:22px 0}
+  .stamp{display:none}
+  .paper{min-height:118px}
+  .foot-inner{flex-direction:column;align-items:flex-start;gap:14px}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">跳到主要内容</a>
 
-<!-- ===== 顶部导航 ===== -->
-<header class="site-head">
+<header class="site-head" id="siteHead">
   <div class="wrap head-inner">
     <a class="brand" href="#top" aria-label="招聘分析与面试工具包 首页">
       <img src="assets/icon.png" alt="" width="30" height="30">
-      <span>
-        <b>招聘分析与面试工具包</b>
-        <small>HIRE INSIGHT</small>
-      </span>
+      <span><b>招聘分析与面试工具包</b><small>HIRE INSIGHT</small></span>
     </a>
     <nav class="head-nav" aria-label="页面导航">
-      <a href="#why">为什么</a>
-      <a href="#workflow">工作流</a>
-      <a href="#jd">JD 分工</a>
-      <a href="#interview">面试与校准</a>
-      <a href="#reference">背调</a>
-      <a href="#privacy">数据</a>
-      <a href="#limits">限制</a>
+      <a href="#product">产品</a>
+      <a href="#flow">流程</a>
+      <a href="#privacy">隐私</a>
       <a href="#trial">试用</a>
     </nav>
     <a class="head-cta" href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">
       GitHub
-      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h7v7M13 3 5 11"/></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M6 4h6v6"/></svg>
     </a>
   </div>
 </header>
 
-<main id="top">
-
-<!-- ===== 首屏 ===== -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="eyebrow"><span class="dot"></span>本地桌面工具 · macOS / Windows</div>
-      <h1>先把岗位想清楚，<br>再开始招人。</h1>
-      <p class="lead">把需求端给的模糊条件，澄清成一份能开招的岗位画像；再从同一份画像生成 JD、BEI 题库、五维锚点、背调清单和可打印的面试手册。</p>
-      <div class="hero-meta">
-        <span>数据只存本机</span>
-        <span>离线授权</span>
-        <span>无账号体系</span>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#trial">
-          申请试用
-          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="#workflow">看它怎么工作</a>
-      </div>
-      <p class="hero-note">初版已可用：导入分析、岗位画像、JD、面试、评分、背调、导出。</p>
-    </div>
-
-    <div class="hero-visual">
-      <!-- 决策卡示意：结构取自产品实际界面，内容为示例 -->
-      <div class="mock" role="img" aria-label="岗位画像决策卡示例：五个必答问题中两个未回答，标记为待确认">
-        <div class="win-bar">
-          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="win-title">岗位与 JD · 决策卡</span>
-          <span class="win-state">待澄清</span>
-        </div>
-        <div class="mock-body">
-          <div class="stamp">待确认 2 项</div>
-          <div class="mock-kicker">Decision Card / 一页纸</div>
-          <h3>后端开发工程师</h3>
-          <p class="mock-sub">技术中心 · 技术研发 · 21 题澄清</p>
-          <div class="mock-progress">
-            <span>24%</span>
-            <span class="mock-bar" aria-hidden="true"><i></i></span>
-            <span>关键项 3 / 5</span>
-          </div>
-          <ol class="mock-q">
-            <li><span class="q">这个岗位是新设、替补，还是扩编？</span><span class="a">替补</span></li>
-            <li><span class="q">入职 6 个月后，做到什么程度算成功？</span><span class="a">独立交付订单模块重构</span></li>
-            <li><span class="q">不达标最可能的原因是什么？</span><span class="a">技术栈不匹配，前三个月没有产出</span></li>
-            <li><span class="q">所有要求里只能保一条，你保哪条？</span><span class="a unknown">未回答 · 待确认</span></li>
-            <li><span class="q">哪些情况你会直接否决？</span><span class="a unknown">未回答 · 待确认</span></li>
-          </ol>
-          <div class="mock-weights" aria-label="五个评分维度">
-            <span>专业能力 20%</span><span>问题解决 20%</span><span>沟通协作 20%</span><span>驱动力 20%</span><span>文化匹配 20%</span>
-          </div>
-        </div>
-      </div>
-      <p class="hero-caption">决策卡 · 示例。答不上来的题不会被编一个答案。</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 四条原则 ===== -->
-<div class="principles" aria-label="产品原则">
-  <div class="wrap principles-inner">
-    <div><i>01</i><b>规则取内容</b><small>事实由代码抽取</small></div>
-    <div><i>02</i><b>AI 只改表达</b><small>不得增删条件</small></div>
-    <div><i>03</i><b>unknown 是产出物</b><small>不是失败</small></div>
-    <div><i>04</i><b>不接云服务</b><small>数据不出本机</small></div>
-  </div>
-</div>
-
-<!-- ===== 01 为什么 ===== -->
-<section class="section" id="why">
-  <div class="wrap">
-    <div class="sec-kicker reveal">01 / 问题</div>
-    <h2 class="sec-title reveal">招聘失败，通常不是简历不够。</h2>
-    <p class="sec-lead reveal">需求端给的往往不是 JD，而是一堆条件碎片：一句微信、一张需求表、一份别家的岗位说明。直接排版发出去，候选人看到的是一份谁都能套的说明；面试官拿到的是一句<strong>“沟通能力强”</strong>。</p>
-
-    <div class="problem-grid">
-      <article class="problem reveal">
-        <span class="idx">A / 需求</span>
-        <h3>没澄清就开招</h3>
-        <p>岗位是新设还是替补、六个月后什么算成功、哪条要求可以放弃——这些没人回答，面试只能凭感觉判断。</p>
-      </article>
-      <article class="problem reveal">
-        <span class="idx">B / 对外</span>
-        <h3>JD 是复制粘贴</h3>
-        <p>内部备忘原样对外，“15k，不能”“GEO 实操不做年限要求”也会被发出去；职责描述没有一个动词。</p>
-      </article>
-      <article class="problem reveal">
-        <span class="idx">C / 面试</span>
-        <h3>没有共同标尺</h3>
-        <p>五个面试官，五种“沟通能力强”。评分没有锚点，分歧无法复盘，最后只剩一句“感觉不太合适”。</p>
-      </article>
-    </div>
-
-    <p class="problem-quote reveal">这套工具的主干不是候选人列表，而是岗位画像。<br>招聘的源头问题，通常发生在简历到达之前。</p>
-  </div>
-</section>
-
-<!-- ===== 02 工作流 ===== -->
-<section class="section" id="workflow">
-  <div class="wrap">
-    <div class="workflow-grid">
-      <div class="workflow-aside">
-        <div class="sec-kicker reveal">02 / 工作流</div>
-        <h2 class="sec-title reveal">一份画像，<br>驱动后面所有产出。</h2>
-        <p class="sec-lead reveal">澄清、定标、出题、背调、导出都读同一份 job 记录。改一处，后面全部跟着变，不需要在四个模块里重复录入。</p>
-        <div class="aside-note reveal">
-          <b>五步，一条数据链</b>
-          <p>需求条件 → 澄清 → 定标 → 决策卡 → JD。面试题库、评分权重、背调关注点继续读同一份画像。</p>
-          <div class="aside-tags" aria-label="消费岗位画像的产出">
-            <span>JD</span><span>BEI 题库</span><span>五维锚点</span><span>评分权重</span><span>背调清单</span><span>面试手册</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="flow">
-        <div class="flow-step reveal">
-          <span class="flow-no">1</span>
-          <div>
-            <h3>需求条件</h3>
-            <p>粘贴需求端给的原始描述，抽出学历、年限、薪资、语言与关键词。如果对方给的是一份成型 JD，会识别【职位描述】【任职要求】结构并复用，而不是再解析一遍。</p>
-            <span class="flow-out">产出 · 结构化条件 + 待确认点</span>
-          </div>
-        </div>
-        <div class="flow-step reveal">
-          <span class="flow-no">2</span>
-          <div>
-            <h3>澄清需求</h3>
-            <p>15 条元问题、岗位族 4–6 条、本公司题库（从人工修订沉淀，初始为空）。每题都带“为什么问”和追问探针。答不上来点“不确定”，记成 unknown，进入待确认清单。</p>
-            <span class="flow-out">产出 · 答案 / 待确认清单</span>
-          </div>
-        </div>
-        <div class="flow-step reveal">
-          <span class="flow-no">3</span>
-          <div>
-            <h3>定标</h3>
-            <p>五维权重合计必须等于 100%，并设定否决项。权重决定后面的加权分和校准议程，不只是界面上的一组数字。</p>
-            <span class="flow-out">产出 · 权重 + 否决线</span>
-          </div>
-        </div>
-        <div class="flow-step reveal">
-          <span class="flow-no">4</span>
-          <div>
-            <h3>决策卡</h3>
-            <p>一页纸：五个必答问题、否决线、权重、待验证假设、待确认清单，可直接打印带去和需求方对齐。</p>
-            <span class="flow-out">产出 · 可打印决策卡</span>
-          </div>
-        </div>
-        <div class="flow-step reveal">
-          <span class="flow-no">5</span>
-          <div>
-            <h3>招聘 JD</h3>
-            <p>由需求条件、澄清答案和公司信息合成五段标准 JD。规则层负责取对内容，AI 负责把内部备忘改写成对外文案，生成后自动跑空话检测。</p>
-            <span class="flow-out">产出 · 可发布的 JD</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- unknown 与 70% 门槛 -->
-    <div class="unknown-panel reveal">
-      <div>
-        <div class="unknown-figure">
-          <b>70%</b>
-          <span>整体澄清门槛<br>关键项须全部答完</span>
-        </div>
-        <h3>“不确定”不是失败，<br>是带着去问需求方的清单。</h3>
-        <p>可开招的门槛是“5 个关键问题答完 + 整体澄清 ≥ 70%”。只看关键项，会出现“关键项答完、整体 24% 却显示可开招”的荒谬状态——剩下的预算、到岗时间、文化边界，恰恰是决策卡最空的地方。</p>
-        <div class="stamps">
-          <span class="chip amber">UNKNOWN · 待确认</span>
-          <span class="chip green">READY · 可开招</span>
-        </div>
-      </div>
-      <button class="shot-btn" type="button" data-full="assets/shot-clarify.jpg" aria-label="放大查看澄清需求界面">
-        <img src="assets/shot-clarify.jpg" width="1600" height="1242" loading="lazy" alt="澄清需求界面：关键问题已答完，但整体澄清只有 24%，提示建议补到 70% 再开招">
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 03 JD ===== -->
-<section class="section" id="jd">
-  <div class="wrap">
-    <div class="sec-kicker reveal">03 / 招聘 JD</div>
-    <h2 class="sec-title reveal">规则取内容，AI 改表达。</h2>
-    <p class="sec-lead reveal">规则层负责事实抽取和五段组装；AI 只负责把内部备忘改写成候选人能读的语言。改写后保留规则草稿，可以逐段对照。条件保真校验会拦下新增或删除事实的改写。</p>
-
-    <div class="jd-grid">
-      <div class="jd-copy">
-        <h3>五段结构，从画像里取</h3>
-        <p>业务介绍 / 职位描述 / 任职要求 / 加分项 / 薪酬福利。公司信息与福利模板全公司共用一份，薪酬数字按岗位的预算答案自动补进福利第一段。</p>
-
-        <h3>生成后扫一遍空话</h3>
-        <p>“较强的”“良好的”“优秀的”“团队合作精神”会被标出；职责描述要求动词起手。用真实 JD 样本验证过，即使写得不错的 JD 也常被抓出 1–2 处。</p>
-
-        <div class="boundary" aria-label="AI 改写的边界">
-          <div>
-            <span class="tag ok">可以改</span>
-            <p>语序、措辞、对外表达。把“15k，不能”写成候选人能理解的范围说明。</p>
-          </div>
-          <div>
-            <span class="tag no">不可以改</span>
-            <p>条件、数字、年限、必须项。AI 新增或删除事实，校验会拦下。</p>
-          </div>
-        </div>
-
-        <h3>没配 Key 也能用</h3>
-        <p>展示规则版草稿，按钮变成“复制草稿”，界面明确提示，不假装改写成功。模型从主进程调用，有 60 秒超时、限流与网络错误重试、JSON 结构校验；失败保留规则版并说明原因。</p>
-      </div>
-
-      <div class="jd-shot">
-        <button class="shot-btn" type="button" data-full="assets/shot-jd.jpg" aria-label="放大查看招聘 JD 生成界面">
-          <img src="assets/shot-jd.jpg" width="1352" height="1600" loading="lazy" alt="招聘 JD 生成界面：五段结构与公司信息，生成后提示会自动扫描空话">
-        </button>
-        <p class="shot-caption">招聘 JD · 规则草稿与 AI 改写后的成品共用同一份结构，可展开对照。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 04 面试与校准（深色） ===== -->
-<section class="section section-dark" id="interview">
-  <div class="wrap">
-    <div class="sec-kicker reveal">04 / 面试与校准</div>
-    <h2 class="sec-title reveal">同一份画像，<br>长出一套能用的面试材料。</h2>
-    <p class="sec-lead reveal">关键问题的答案会直接进题干和观察点，不同岗位拿到的题库真的不一样。不是一份通用题单换个标题。</p>
-
-    <div class="interview-grid">
-      <article class="interview-item reveal">
-        <span class="stat">BEI / 15 题</span>
-        <h3>BEI 题库</h3>
-        <p>五维各 3 题。每题含主问题、STAR 四层追问、观察点、不合格回答示例。可逐题改、删、加自定义题，改完保存到本地。</p>
-      </article>
-      <article class="interview-item reveal">
-        <span class="stat">ANCHOR / 1–5 分</span>
-        <h3>五维锚定表</h3>
-        <p>把“沟通能力强”翻译成 1–5 分的具体行为，逐格可编辑。面试官对着同一把尺子打分，而不是各凭感觉。</p>
-      </article>
-      <article class="interview-item reveal">
-        <span class="stat">SCORE / 加权</span>
-        <h3>评分与否决</h3>
-        <p>五维 1–5 分必须写行为证据；按岗位权重算加权分，输出 A / B / C 评级。触发否决项时，总分不参与评级，直接标“不予推进”。</p>
-      </article>
-      <article class="interview-item reveal">
-        <span class="stat">AGENDA / 时间盒</span>
-        <h3>校准议程</h3>
-        <p>按评分分歧度自动排议题：分歧案例优先、边界案例次之、否决项复核压轴，每一段带时间盒，开会不再从第一个人问到最后一个。</p>
-      </article>
-    </div>
-
-    <div class="sample-note reveal">
-      <b>样本 &lt; 5</b>
-      <p>不输出面试官一致性结论，只显示原始分布。两三个人的方差没有统计意义，算出来只会误导人。</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 05 背调 ===== -->
-<section class="section" id="reference">
-  <div class="wrap">
-    <div class="sec-kicker reveal">05 / 背调辅助</div>
-    <h2 class="sec-title reveal">建议式辅助，不做授权管理。</h2>
-    <p class="sec-lead reveal">从岗位画像生成要问的问题，敏感词实时扫描并给替代表达；白名单模板可编辑；流程提示固定展示。它不替你判断候选人，也不假装一张弹窗就是法律授权。</p>
-
-    <div class="ref-grid">
-      <ul class="ref-list reveal">
-        <li>
-          <span class="tick">01</span>
-          <div><b>问题从画像来</b><span>只能保的一条、失败风险、成功标准、文化边界、否决项——问到点上，而不是套一份通用背调表。</span></div>
-        </li>
-        <li>
-          <span class="tick">02</span>
-          <div><b>敏感词实时拦截</b><span>婚育、健康、宗教、年龄、籍贯、薪资流水等，命中就标红并给替代问法。想绕过也能看见自己正在绕过。</span></div>
-        </li>
-        <li>
-          <span class="tick">03</span>
-          <div><b>流程提示固定展示</b><span>联系人由候选人提供；联系前取得同意；只问岗位相关事实；记录用“谁 / 何时 / 做了什么 / 结果”。</span></div>
-        </li>
-        <li>
-          <span class="tick">04</span>
-          <div><b>没有授权弹窗</b><span>用户明确否决过“点一下就算授权”的设计。这里只做提示与过滤，不替代合规流程，也不接第三方背调数据源。</span></div>
-        </li>
-      </ul>
-
-      <div class="scan-card reveal" role="img" aria-label="敏感词扫描示例：婚育问题被拦截并给出替代表达">
-        <div class="scan-head"><i></i>敏感词扫描 · 实时</div>
-        <div class="scan-body">
-          <div class="scan-input">“候选人已婚未育，近期有生育计划吗？”</div>
-          <div class="scan-hit"><em>拦截</em>婚育状况与岗位无关</div>
-          <div class="scan-fix">
-            <em>替代表达</em>
-            这个岗位需要长期出差，你能接受吗？
-          </div>
-          <p class="scan-foot">只拦下不该问的问题，不判断候选人是否适合。</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 06 数据 ===== -->
-<section class="section" id="privacy">
-  <div class="wrap">
-    <div class="sec-kicker reveal">06 / 数据与隐私</div>
-    <h2 class="sec-title reveal">数据不出本机。</h2>
-    <p class="sec-lead reveal">没有云数据库、没有账号、没有遥测。程序默认不联网。唯一例外：你主动配置的<span class="nowrap">大模型接口</span>。</p>
-
-    <div class="privacy-grid">
-      <div class="reveal">
-        <div class="fact">
-          <b>存储位置固定</b>
-          <div class="paths">
-            <code title="macOS 数据文件">~/Library/Application Support/hire-insight/data.json</code>
-            <code title="Windows 数据文件">%APPDATA%\hire-insight\data.json</code>
-          </div>
-          <p>路径不跟随应用改名，升级不会搬走历史数据与授权。</p>
-        </div>
-        <div class="fact">
-          <b>敏感字段不进分析</b>
-          <p>姓名、手机、性别、年龄导入后标记为敏感字段，不进入分析与 AI 上下文，只保留在原始记录中供人工查阅。</p>
-        </div>
-        <div class="fact">
-          <b>API Key 只存本机</b>
-          <p>存在本机 <code>data.json</code> 的 <code>meta.ai</code>，主进程持有，界面只显示后四位。不写日志、不进源码、不进安装包。</p>
-        </div>
-        <div class="fact">
-          <b>授权离线验签</b>
-          <p>Ed25519 签名，程序只内置公钥；私钥在签发机，不进仓库与分发包。没有在线账号，也没有远程吊销。</p>
-        </div>
-        <div class="fact">
-          <b>模型可以换</b>
-          <p>默认智谱 GLM-4.7-Flash，OpenAI 兼容格式。换 DeepSeek、通义或本地 Ollama，只改接口地址与模型名。</p>
-        </div>
-      </div>
-
-      <div class="diagram reveal" aria-label="数据流示意：需求条件进入本机数据文件，产出文档，不经过云服务">
-        <div class="diagram-title">Data flow / 本机</div>
-        <div class="diagram-row">
-          <div class="node"><b>需求条件</b><small>粘贴 / 导入</small></div>
-          <span class="diagram-arrow">→</span>
-          <div class="node core"><b>本机 data.json</b><small>hire-insight</small></div>
-          <span class="diagram-arrow">→</span>
-          <div class="node"><b>JD · 题库 · 手册</b><small>本地文件</small></div>
-        </div>
-        <div class="cloud-x"><s>✕</s> 云数据库 / 远程鉴权 / 遥测</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 07 限制 ===== -->
-<section class="section" id="limits">
-  <div class="wrap">
-    <div class="sec-kicker reveal">07 / 边界</div>
-    <h2 class="sec-title reveal">它现在不做什么。</h2>
-    <p class="sec-lead reveal">初版是刻意收窄的。下面这些限制会直接影响使用方式，应该在开始用之前就知道。</p>
-
-    <div class="table-wrap reveal">
-      <table>
-        <thead>
-          <tr><th scope="col">限制</th><th scope="col">现在的做法</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>漏斗幸存者偏差</td><td>源数据没有“淘汰前阶段”列时，已淘汰者无法归位，只按仍在流程中的人计算，界面显式提示。补一列“淘汰阶段”重新导入即可还原。</td></tr>
-          <tr><td>存储规模</td><td>单文件 JSON。千人级候选人无压力，万人级需要换 SQLite；仓储层已做接口隔离，替换不影响上层。</td></tr>
-          <tr><td>评分导入</td><td>只有程序内录入，暂不支持历史评分 Excel 导入。</td></tr>
-          <tr><td>并发</td><td>单机单进程。同时开两个实例会互相覆盖。</td></tr>
-          <tr><td>自动更新</td><td>未做。升级需要重新分发安装包。</td></tr>
-          <tr><td>背调</td><td>不接第三方背调数据源，不做法律授权管理，只做建议、过滤与流程提示。</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="not-doing reveal" aria-label="明确不做的功能">
-      <span>自动淘汰候选人</span>
-      <span>云端简历库</span>
-      <span>背调授权弹窗</span>
-      <span>无人复核的 AI 决策</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 08 试用 ===== -->
-<section class="section trial" id="trial">
-  <div class="wrap">
-    <div class="sec-kicker reveal">08 / 试用</div>
-    <h2 class="sec-title reveal">内测中，按需签发授权码。</h2>
-    <p class="sec-lead reveal">提供 macOS（Apple Silicon）与 Windows（x64）安装包。授权码离线签发，默认按有效期，不绑定设备——换网卡、开 VPN、改主机名都不会让授权突然失效。需要绑机器时再提供机器码。</p>
-
-    <div class="trial-panel reveal">
-      <div class="trial-main">
-        <h3>不需要注册账号，<br>也不收集邮箱。</h3>
-        <p>在 GitHub 提一个 issue，说明使用场景和平台即可。收到安装包与授权码后，在激活页粘贴，全程离线。</p>
-        <ol class="trial-steps">
-          <li>说明使用场景（团队规模、招聘岗位类型）</li>
-          <li>说明平台（Apple Silicon / Windows x64）</li>
-          <li>收到安装包与授权码，离线激活</li>
-        </ol>
-        <div class="trial-actions">
-          <a class="btn btn-primary" href="https://github.com/QSCF6-live/hire-insight-site/issues/new?title=%E7%94%B3%E8%AF%B7%E8%AF%95%E7%94%A8&body=%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9A%0A%E5%B9%B3%E5%8F%B0%EF%BC%88Apple%20Silicon%20%2F%20Windows%20x64%EF%BC%89%EF%BC%9A%0A%E5%9B%A2%E9%98%9F%E8%A7%84%E6%A8%A1%E4%B8%8E%E5%B2%97%E4%BD%8D%E7%B1%BB%E5%9E%8B%EF%BC%9A" target="_blank" rel="noopener">
-            申请试用
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow reveal"><span class="dot"></span>HIRE INSIGHT · 本地招聘工具</div>
+        <h1 class="reveal">先把<span class="mark">岗位</span>想清楚，<br>再开始招人。</h1>
+        <p class="lead reveal">一份岗位画像，接着生成 JD、面试题、评分表和背调清单。数据只留在本机。</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#trial">申请试用
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a>
-          <a class="btn btn-ghost" href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">查看 GitHub 仓库</a>
+          <a class="btn btn-ghost" href="#product">看它怎么工作</a>
+        </div>
+        <p class="hero-note reveal">内测中 · macOS / Windows</p>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="visual-glow"></div>
+
+        <div class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span class="window-title">岗位画像 / JOB PROFILE</span></div>
+          <div class="window-body">
+            <div class="rail">
+              <span class="on">画像</span>
+              <span>JD</span>
+              <span>面试</span>
+              <span>背调</span>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-title">岗位画像</div>
+                  <div class="panel-sub">一个岗位，一份可复用的底稿</div>
+                </div>
+                <span class="badge">已就绪</span>
+              </div>
+              <div class="progress"><span></span></div>
+              <div class="progress-meta"><span>5 / 5 关键项已确认</span><span>100%</span></div>
+              <dl class="rows">
+                <div class="row"><dt>岗位目标</dt><dd>补上团队当前最缺的能力</dd></div>
+                <div class="row"><dt>成功标准</dt><dd>6 个月内独立负责一件事</dd></div>
+                <div class="row"><dt>必须项</dt><dd>3 条，均可验证</dd></div>
+                <div class="row"><dt>否决项</dt><dd>1 条底线</dd></div>
+              </dl>
+              <div class="chips"><span class="chip">招聘 JD</span><span class="chip">面试题库</span><span class="chip">评分表</span><span class="chip">背调清单</span></div>
+              <div class="stamp">LOCAL ONLY</div>
+            </div>
+          </div>
         </div>
       </div>
-      <aside class="trial-side">
-        <div>
-          <div class="label">当前版本</div>
-          <ul>
-            <li><span>版本</span><span>0.1.0 · 初版</span></li>
-            <li><span>macOS</span><span>Apple Silicon</span></li>
-            <li><span>Windows</span><span>x64</span></li>
-            <li><span>数据</span><span>仅本机</span></li>
-            <li><span>授权</span><span>离线签发</span></li>
-          </ul>
-        </div>
-        <p class="fine">内测阶段功能与界面仍会调整。已知限制见上一节，不承诺尚未实现的能力。</p>
-      </aside>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section class="principles" aria-label="产品原则">
+    <div class="wrap principles-grid">
+      <div class="principle reveal"><div class="num">01</div><h3>规则取内容</h3><p>事实由代码抽取</p></div>
+      <div class="principle reveal"><div class="num">02</div><h3>AI 只改表达</h3><p>条件不增不减</p></div>
+      <div class="principle reveal"><div class="num">03</div><h3>unknown 是产出</h3><p>不替你想答案</p></div>
+      <div class="principle reveal"><div class="num">04</div><h3>数据不出本机</h3><p>无云服务与遥测</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="product">
+    <div class="wrap">
+      <div class="kicker reveal">产品 / 01</div>
+      <h2 class="sec-title reveal">招聘的每一步，共用一份底稿。</h2>
+      <p class="sec-lead reveal">不用重复录入，也不会每个模块各说各话。</p>
+
+      <div class="features">
+        <article class="feature reveal">
+          <div class="fnum">01</div>
+          <div><h3>澄清需求</h3><p>把模糊条件问清楚，答不上来就留空。</p></div>
+        </article>
+        <article class="feature reveal">
+          <div class="fnum">02</div>
+          <div><h3>生成 JD</h3><p>规则取事实，AI 改表达；条件不增不减。</p></div>
+        </article>
+        <article class="feature reveal">
+          <div class="fnum">03</div>
+          <div><h3>结构化面试</h3><p>题库、锚点、加权评分，用同一把尺子。</p></div>
+        </article>
+        <article class="feature reveal">
+          <div class="fnum">04</div>
+          <div><h3>背调辅助</h3><p>从画像生成问题，敏感词实时过滤，只做辅助。</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flow" style="padding-top:0">
+    <div class="wrap">
+      <div class="kicker reveal">流程 / 02</div>
+      <h2 class="sec-title reveal">从一条需求，到一套材料。</h2>
+      <p class="sec-lead reveal">改一处，后面全部跟着变。</p>
+
+      <div class="flow-band reveal">
+        <div class="flow-col">
+          <div class="flow-label">Input</div>
+          <div class="flow-title">需求条件</div>
+          <div class="flow-desc">一段描述、一张需求表，或一份旧 JD。</div>
+          <div class="tags"><span class="tag">粘贴</span><span class="tag">导入</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M14 7l5 5-5 5"/></svg></div>
+        <div class="source-card">
+          <div class="flow-label">Source of truth</div>
+          <div class="flow-title">岗位画像</div>
+          <div class="flow-desc">澄清、定标，把条件变成可判断的答案。</div>
+          <div class="tags"><span class="tag">唯一数据源</span><span class="tag">可打印</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M14 7l5 5-5 5"/></svg></div>
+        <div class="flow-col">
+          <div class="flow-label">Output</div>
+          <div class="flow-title">一套可用的材料</div>
+          <div class="tags"><span class="tag">招聘 JD</span><span class="tag">面试题库</span><span class="tag">评分表</span><span class="tag">背调清单</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="outputs" style="padding-top:0">
+    <div class="wrap">
+      <div class="kicker reveal">产出 / 03</div>
+      <h2 class="sec-title reveal">拿得出手的材料。</h2>
+      <p class="sec-lead reveal">不是一份通用模板换个标题，而是从同一个岗位长出来的。</p>
+
+      <div class="outputs">
+        <article class="doc reveal">
+          <div class="paper">
+            <div class="paper-label">DOCUMENT / 01</div>
+            <div class="paper-title">招聘 JD</div>
+            <div class="paper-lines"><i class="accent"></i><i></i><i class="w85"></i><i class="w70"></i><i class="w45"></i></div>
+          </div>
+          <div class="doc-meta">
+            <div class="dm-head"><h3>招聘 JD</h3><span class="dm-tag">可直接发布</span></div>
+            <p>五段结构，规则取内容，AI 改表达。</p>
+          </div>
+        </article>
+
+        <article class="doc reveal">
+          <div class="paper">
+            <div class="paper-label">DOCUMENT / 02</div>
+            <div class="paper-title">面试手册</div>
+            <div class="paper-lines"><i class="accent"></i><i class="w85"></i><i></i><i class="w70"></i><i class="w45"></i></div>
+          </div>
+          <div class="doc-meta">
+            <div class="dm-head"><h3>面试手册</h3><span class="dm-tag">同一把尺子</span></div>
+            <p>BEI 题库、五维锚点、评分表与校准议程。</p>
+          </div>
+        </article>
+
+        <article class="doc reveal">
+          <div class="paper">
+            <div class="paper-label">DOCUMENT / 03</div>
+            <div class="paper-title">背调清单</div>
+            <div class="paper-lines"><i class="accent"></i><i class="w70"></i><i class="w85"></i><i class="w45"></i></div>
+          </div>
+          <div class="doc-meta">
+            <div class="dm-head"><h3>背调清单</h3><span class="dm-tag">只做辅助</span></div>
+            <p>画像问题、敏感词过滤与流程提示。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy">
+    <div class="privacy-stamp" aria-hidden="true">NO CLOUD</div>
+    <div class="wrap">
+      <div class="kicker reveal">隐私 / 04</div>
+      <h2 class="sec-title reveal">数据不出本机。</h2>
+      <p class="sec-lead reveal">没有云数据库，没有账号，没有遥测。</p>
+
+      <div class="privacy-grid">
+        <div class="privacy-item reveal"><div class="num">01</div><h3>本机存储</h3><p>岗位、候选人、评分只写本地 data.json。</p></div>
+        <div class="privacy-item reveal"><div class="num">02</div><h3>离线授权</h3><p>Ed25519 签名，程序只内置公钥。</p></div>
+        <div class="privacy-item reveal"><div class="num">03</div><h3>模型可选</h3><p>不配 API Key，也能用规则版。</p></div>
+      </div>
+
+      <a class="privacy-link reveal" href="https://github.com/QSCF6-live/hire-insight-site#readme" target="_blank" rel="noopener">查看实现说明
+        <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M6 4h6v6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="trial" id="trial">
+    <div class="wrap">
+      <div class="kicker reveal">试用 / 05</div>
+      <h2 class="sec-title reveal">内测中，按需签发授权码。</h2>
+      <p class="sec-lead reveal">在 GitHub 提 Issue 即可，说明场景与平台。无需注册，也不收邮箱。</p>
+      <div class="trial-actions reveal">
+        <a class="btn btn-primary" href="https://github.com/QSCF6-live/hire-insight-site/issues/new?title=%E7%94%B3%E8%AF%B7%E8%AF%95%E7%94%A8&body=%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9A%0A%E5%B9%B3%E5%8F%B0%EF%BC%88Apple%20Silicon%20%2F%20Windows%20x64%EF%BC%89%EF%BC%9A%0A%E5%9B%A2%E9%98%9F%E8%A7%84%E6%A8%A1%E4%B8%8E%E5%B2%97%E4%BD%8D%E7%B1%BB%E5%9E%8B%EF%BC%9A" target="_blank" rel="noopener">申请试用
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="trial-note reveal">macOS Apple Silicon · Windows x64 · 离线激活</p>
+    </div>
+  </section>
 </main>
 
-<!-- ===== 页脚 ===== -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-inner">
       <div class="foot-brand">
         <img src="assets/icon.png" alt="" width="24" height="24">
-        <div>
-          <b>招聘分析与面试工具包</b>
-          <small>HIRE INSIGHT</small>
-        </div>
+        <div><b>招聘分析与面试工具包</b><small>HIRE INSIGHT</small></div>
       </div>
       <div class="foot-meta">
         <span>本地运行 · 无云服务 · 无遥测</span>
@@ -1005,22 +583,22 @@ td:last-child{font-size:12.5px;line-height:1.85;color:var(--muted);padding-right
   </div>
 </footer>
 
-<!-- ===== 灯箱 ===== -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图">
-  <button class="lightbox-close" type="button" aria-label="关闭">×</button>
-  <img src="" alt="">
-</div>
-
 <script>
 (function () {
   'use strict';
-
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var head = document.getElementById('siteHead');
 
-  /* 滚动揭示 */
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function onScroll(){
+    if (!head) return;
+    head.classList.toggle('scrolled', window.scrollY > 8);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if (reduce || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function (el) { el.classList.add('in'); });
+    els.forEach(function (el) { el.classList.add('in'); });
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -1029,15 +607,12 @@ td:last-child{font-size:12.5px;line-height:1.85;color:var(--muted);padding-right
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
   }
 
-  /* 导航高亮 */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.head-nav a'));
-  var sections = navLinks.map(function (a) {
-    return document.querySelector(a.getAttribute('href'));
-  }).filter(Boolean);
+  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
   if ('IntersectionObserver' in window && sections.length) {
     var navIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -1049,41 +624,6 @@ td:last-child{font-size:12.5px;line-height:1.85;color:var(--muted);padding-right
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(function (s) { navIo.observe(s); });
   }
-
-  /* 截图放大 */
-  var lightbox = document.getElementById('lightbox');
-  var lightboxImg = lightbox.querySelector('img');
-  var closeBtn = lightbox.querySelector('.lightbox-close');
-  var lastFocus = null;
-
-  function openLightbox(src, alt) {
-    lastFocus = document.activeElement;
-    lightboxImg.src = src;
-    lightboxImg.alt = alt || '';
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    closeBtn.focus();
-  }
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-    lightboxImg.src = '';
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
-  Array.prototype.slice.call(document.querySelectorAll('[data-full]')).forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var img = btn.querySelector('img');
-      openLightbox(btn.getAttribute('data-full'), img ? img.alt : '');
-    });
-  });
-  closeBtn.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', function (e) {
-    if (e.target === lightbox) closeLightbox();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
-  });
 })();
 </script>
 </body>
