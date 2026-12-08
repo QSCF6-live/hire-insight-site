@@ -6,5 +6,18 @@
   "recommendedModel": "GLM-4.7-Flash",
   "deprecatedModels": [],
   "notes": [],
-  "source": "remote"
+  "source": "remote",
+  "downloads": {
+    "macArm64": {
+      "url": "https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-0.2.0-arm64.dmg",
+      "size": 127470795,
+      "sha256": "f7d067c1ce226299eb8e44888b213f2733ec98dfe852ddac53841c4615da03e2"
+    },
+    "macX64": null,
+    "winX64": {
+      "url": "https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-setup-0.2.0.exe",
+      "size": 99896871,
+      "sha256": "620705aa16a92f78757404410d7ff2bc5a8e26a6451f0eedf7ab2c923067618a"
+    }
+  }
 }
