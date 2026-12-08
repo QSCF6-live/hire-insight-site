@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>招聘分析与面试工具包 — 先把岗位想清楚，再开始招人</title>
-<meta name="description" content="本地运行的招聘工具：用一份岗位画像，生成 JD、面试题、评分表与背调清单。数据只留在本机，不接云服务。">
-<meta name="theme-color" content="#f6f3ec">
+<meta name="description" content="本地运行的招聘工具：把需求澄清成一份岗位画像，再由同一份画像生成 JD、BEI 题库、五维锚点、评分校准与背调清单。数据只留在本机。">
+<meta name="theme-color" content="#f2f5fb">
 <link rel="canonical" href="https://qscf6-live.github.io/hire-insight-site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="招聘分析与面试工具包">
@@ -22,608 +22,812 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"招聘分析与面试工具包","alternateName":"HIRE INSIGHT","applicationCategory":"BusinessApplication","applicationSubCategory":"Recruiting","operatingSystem":"macOS, Windows 10, Windows 11","description":"本地运行的招聘工具：用一份岗位画像，生成 JD、面试题、评分表与背调清单。","url":"https://qscf6-live.github.io/hire-insight-site/","inLanguage":"zh-CN","featureList":["岗位画像与需求澄清","招聘 JD 生成","BEI 题库与评分锚点","评分校准","背调敏感词过滤","本地数据存储"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"招聘分析与面试工具包","alternateName":"HIRE INSIGHT","applicationCategory":"BusinessApplication","applicationSubCategory":"Recruiting","operatingSystem":"macOS, Windows 10, Windows 11","softwareVersion":"0.1.0","description":"本地运行的招聘工具：把需求澄清成一份岗位画像，再由同一份画像生成 JD、BEI 题库、五维锚点、评分校准与背调清单。","url":"https://qscf6-live.github.io/hire-insight-site/","inLanguage":"zh-CN","featureList":["招聘漏斗与渠道效率分析","岗位画像与需求澄清","招聘 JD 生成与空话检测","BEI 题库与五维评分锚点","加权评分与校准议程","背调敏感词过滤","Markdown / Word / PDF 导出","本地数据存储与离线授权"]}
 </script>
 <style>
 :root{
-  --paper:#f6f3ec;
-  --paper-hi:#fffdf8;
-  --paper-dim:#f1ece1;
-  --ink:#15181b;
-  --ink-2:#3e4349;
-  --muted:#706b61;
-  --faint:#968f82;
-  --rule:#ddd6c7;
-  --rule-soft:#eae4d7;
-  --accent:#185fa5;
-  --accent-deep:#0f4677;
-  --accent-soft:#e9f1f8;
-  --ok:#4f6b2f;
-  --dark:#14171a;
-  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong",Georgia,"Times New Roman",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-  --mono:"SF Mono","JetBrains Mono","IBM Plex Mono",Menlo,Consolas,monospace;
-  --shadow:0 1px 2px rgba(21,24,27,.04),0 22px 50px -30px rgba(21,24,27,.3);
+  --bg:#f2f5fb; --card:#ffffff; --surface-2:#f7f9fd;
+  --line:#e3e9f3; --line-strong:#d2dbea;
+  --text:#141c2e; --muted:#5c6a82; --faint:#93a0b6;
+  --accent:#2f6fed; --accent-strong:#1f55c9; --accent-soft:#edf3ff; --accent-soft-2:#dfeaff;
+  --ok:#16803a; --ok-soft:#e9f7ee; --warn:#b54708; --warn-soft:#fff6e8; --danger:#d92d20; --danger-soft:#fff0ee;
+  --radius:16px; --radius-md:12px; --radius-sm:10px;
+  --shadow-xs:0 1px 1px rgba(20,28,46,.03);
+  --shadow-sm:0 1px 2px rgba(20,28,46,.04),0 4px 12px rgba(20,28,46,.03);
+  --shadow-md:0 2px 4px rgba(20,28,46,.04),0 14px 34px rgba(20,28,46,.08);
+  --shadow-lg:0 24px 70px rgba(20,28,46,.12);
+  --maxw:1180px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--sans);font-size:16px;line-height:1.75;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  background-image:
-    radial-gradient(900px 520px at 88% -10%,rgba(24,95,165,.07),transparent 62%),
-    radial-gradient(700px 420px at -8% 34%,rgba(154,95,22,.045),transparent 60%);
-  background-repeat:no-repeat;
+  margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
-::selection{background:#cfe0ef;color:#0b2c4a}
-a{color:var(--accent);text-decoration:none}
-a:hover{color:var(--accent-deep)}
-img{max-width:100%;display:block}
-h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--ink);margin:0;letter-spacing:-.015em}
-p{margin:0;text-wrap:pretty}
-.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 32px}
-.mono{font-family:var(--mono)}
-.skip{position:absolute;left:-9999px;top:10px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:100}
-.skip:focus{left:12px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.01em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--card);padding:8px 14px;border-radius:8px;box-shadow:var(--shadow-sm)}
+.skip:focus{left:12px;z-index:99}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
 
-/* ===== 顶部 ===== */
-.site-head{
-  position:sticky;top:0;z-index:50;
-  background:rgba(246,243,236,.94);
-  border-bottom:1px solid var(--rule-soft);
-  transition:box-shadow .2s;
-}
-.site-head.scrolled{box-shadow:0 10px 30px -24px rgba(21,24,27,.35)}
-.head-inner{height:76px;display:flex;align-items:center;gap:30px}
-.brand{display:flex;align-items:center;gap:11px;color:var(--ink);flex:0 0 auto}
-.brand img{width:30px;height:30px;border-radius:7px;box-shadow:0 1px 2px rgba(21,24,27,.18)}
-.brand b{display:block;font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.2;letter-spacing:0}
-.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--faint);line-height:1.5}
-.head-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
-.head-nav a{color:var(--ink-2);font-size:13px;padding:7px 11px;border-radius:7px;white-space:nowrap;transition:background .15s,color .15s}
-.head-nav a:hover{background:rgba(21,24,27,.045);color:var(--ink)}
-.head-nav a[aria-current="true"]{color:var(--accent);background:var(--accent-soft)}
-.head-cta{
-  display:inline-flex;align-items:center;gap:6px;margin-left:8px;
-  padding:8px 14px;border:1px solid var(--rule);border-radius:8px;
-  font-size:12.5px;color:var(--ink);background:var(--paper-hi);
-  transition:border-color .15s,background .15s;
-}
-.head-cta:hover{border-color:var(--ink);color:var(--ink);background:#fff}
-.head-cta svg{width:12px;height:12px}
+/* ---------- 顶栏 ---------- */
+.nav{position:sticky;top:0;z-index:40;background:rgba(242,245,251,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.nav.scrolled{border-bottom-color:var(--line);box-shadow:var(--shadow-xs)}
+.nav-in{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650}
+.brand img{width:30px;height:30px;border-radius:8px}
+.brand b{font-size:15px;display:block;line-height:1.25}
+.brand span{font-size:10.5px;letter-spacing:.14em;color:var(--faint);display:block;line-height:1.1}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:7px 12px;border-radius:9px;font-size:13.5px;color:var(--muted);transition:background .16s,color .16s}
+.nav-links a:hover{background:var(--accent-soft);color:var(--accent-strong)}
+.nav-cta{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:10px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 1px 2px rgba(31,85,201,.25);transition:background .16s,transform .16s}
+.nav-cta:hover{background:var(--accent-strong);transform:translateY(-1px)}
+.nav-toggle{display:none;margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);align-items:center;justify-content:center;cursor:pointer}
+.nav-toggle i{display:block;width:16px;height:1.6px;background:var(--muted);position:relative}
+.nav-toggle i::before,.nav-toggle i::after{content:"";position:absolute;left:0;width:16px;height:1.6px;background:var(--muted)}
+.nav-toggle i::before{top:-5px}.nav-toggle i::after{top:5px}
 
-/* ===== 首屏 ===== */
-.hero{position:relative;padding:92px 0 70px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:9px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;color:var(--muted);
-  text-transform:uppercase;
-}
-.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(24,95,165,.12)}
-.hero h1{font-size:clamp(40px,4.7vw,64px);line-height:1.1;letter-spacing:-.025em;margin-top:22px;text-wrap:balance}
-.hero h1 .mark{color:var(--accent);position:relative;white-space:nowrap}
-.hero h1 .mark::after{
-  content:"";position:absolute;left:0;right:0;bottom:.06em;height:.09em;
-  background:rgba(24,95,165,.18);border-radius:2px;
-}
-.hero .lead{margin-top:26px;font-size:17px;line-height:1.85;color:var(--ink-2);max-width:29em}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 20px;border-radius:8px;font-size:13.5px;line-height:1;border:1px solid transparent;
-  transition:background .15s,border-color .15s,transform .15s;
-}
-.btn svg{width:14px;height:14px}
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px -16px rgba(24,95,165,.8)}
-.btn-primary:hover{background:var(--accent-deep);color:#fff;transform:translateY(-1px)}
-.btn-ghost{border-color:var(--rule);background:var(--paper-hi);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--ink);color:var(--ink);background:#fff}
-.hero-note{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint)}
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:12px;font-size:14.5px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 1px 2px rgba(31,85,201,.25),0 8px 22px rgba(47,111,237,.18)}
+.btn.primary:hover{background:var(--accent-strong);transform:translateY(-1px)}
+.btn.ghost{background:var(--card);border-color:var(--line-strong);color:var(--text)}
+.btn.ghost:hover{border-color:#b9c8e4;background:#fbfdff}
+.btn small{font-weight:500;opacity:.8;font-size:12.5px}
 
-/* 产品窗口 */
-.hero-visual{position:relative;min-height:460px;display:flex;align-items:center;justify-content:center}
-.visual-glow{
-  position:absolute;inset:8% -6% 4% 6%;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(24,95,165,.14),rgba(24,95,165,.04) 58%,transparent 72%);
-  filter:blur(8px);
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:64px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:520px;background:radial-gradient(60% 60% at 50% 0%,rgba(47,111,237,.13),transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;color:var(--muted);box-shadow:var(--shadow-xs)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.hero h1{margin-top:20px;font-size:clamp(32px,5vw,54px);font-weight:700;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent-strong)}
+.hero-lead{margin-top:16px;max-width:640px;font-size:17px;color:var(--muted)}
+.hero-actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{margin-top:14px;font-size:12.5px;color:var(--faint)}
+.trust{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+.trust span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);font-size:12.5px;font-weight:500}
+.trust span::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+.shot{margin:34px 0 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow-lg);overflow:hidden}
+.shot-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:linear-gradient(180deg,#fbfcfe,#f3f6fb);border-bottom:1px solid var(--line)}
+.shot-bar i{width:9px;height:9px;border-radius:50%;background:#d9e1ee}
+.shot-bar span{margin-left:10px;font-size:11.5px;color:var(--faint)}
+.shot img{width:100%}
+
+/* ---------- 通用区块 ---------- */
+.sec{padding:76px 0}
+.sec.alt{background:linear-gradient(180deg,#fff,var(--bg))}
+.sec-head{max-width:720px}
+.sec-head .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--accent-strong);background:var(--accent-soft);padding:4px 10px;border-radius:7px}
+.sec-head h2{margin-top:14px;font-size:clamp(24px,3.2vw,34px);font-weight:700}
+.sec-head p{margin-top:12px;font-size:16px;color:var(--muted)}
+.grid3{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);transition:border-color .18s,box-shadow .18s,transform .18s}
+.card:hover{border-color:#cfdcf3;box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.card h3{font-size:16px;font-weight:650}
+.card p{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.card .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-strong);font-size:12.5px;font-weight:700;margin-bottom:12px}
+.card .kv{margin-top:12px;font-size:12.5px;color:var(--faint)}
+
+/* ---------- 流程 ---------- */
+.flow{margin-top:36px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:18px 16px;box-shadow:var(--shadow-xs)}
+.step b{display:block;font-size:14.5px}
+.step span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.step i{position:absolute;top:16px;right:14px;font-style:normal;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.flow-note{margin-top:14px;padding:14px 18px;border-radius:var(--radius-md);background:var(--accent-soft);color:var(--accent-strong);font-size:13.5px}
+.downstream{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.downstream span{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
+/* ---------- 功能行 ---------- */
+.feature{margin-top:44px;display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.feature + .feature{margin-top:56px}
+.feature.rev{grid-template-columns:.95fr 1.05fr}
+.feature.rev .feature-shot{order:-1}
+.feature-shot{border-radius:var(--radius);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow-md);overflow:hidden}
+.feature-shot img{width:100%}
+.feature-text .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--accent-strong);background:var(--accent-soft);padding:4px 10px;border-radius:7px}
+.feature-text h3{margin-top:14px;font-size:22px;font-weight:700}
+.feature-text p{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.feature-text ul{margin-top:16px;display:grid;gap:9px}
+.feature-text li{position:relative;padding-left:20px;font-size:13.5px;color:var(--muted)}
+.feature-text li::before{content:"";position:absolute;left:4px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.55}
+.feature-text li b{color:var(--text);font-weight:600}
+
+/* ---------- 材料示例 ---------- */
+.tabs{margin-top:32px;display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{height:36px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13.5px;font-weight:500;cursor:pointer;transition:all .16s}
+.tabs button:hover{border-color:#cfdcf3;color:var(--text)}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.panel{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:26px}
+.panel[hidden]{display:none}
+.doc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.doc-head h3{font-size:18px}
+.doc-head .meta{font-size:12.5px;color:var(--faint)}
+.doc-head .pill{margin-left:auto;padding:4px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:12px;font-weight:600}
+.doc-grid{margin-top:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.doc-block{padding:16px;border-radius:var(--radius-md);background:var(--surface-2);border:1px solid var(--line)}
+.doc-block h4{font-size:12.5px;font-weight:650;color:var(--faint);letter-spacing:.04em}
+.doc-block .val{margin-top:8px;font-size:14px}
+.doc-block ol{margin-top:8px;display:grid;gap:8px;counter-reset:q}
+.doc-block ol li{position:relative;padding-left:24px;font-size:13.5px;color:var(--text);counter-increment:q}
+.doc-block ol li::before{content:counter(q);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:6px;background:var(--accent-soft);color:var(--accent-strong);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.doc-block .q{margin-top:4px;font-size:12.5px;color:var(--faint)}
+.weight{margin-top:10px;display:grid;gap:7px}
+.weight div{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.weight b{width:64px;font-weight:500;color:var(--text)}
+.weight i{flex:1;height:6px;border-radius:4px;background:#e6ecf6;overflow:hidden}
+.weight i u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#7ea8f8,var(--accent))}
+.weight em{width:38px;text-align:right;font-style:normal;font-variant-numeric:tabular-nums;color:var(--faint)}
+.jd-sec{margin-top:16px}
+.jd-sec h4{font-size:13px;font-weight:650;color:var(--accent-strong)}
+.jd-sec ol{margin-top:8px;display:grid;gap:6px;counter-reset:j}
+.jd-sec ol li{position:relative;padding-left:22px;font-size:13.5px;counter-increment:j}
+.jd-sec ol li::before{content:counter(j)".";position:absolute;left:0;color:var(--faint);font-variant-numeric:tabular-nums}
+.jd-sec p{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.callout{margin-top:16px;padding:13px 16px;border-radius:var(--radius-md);border-left:3px solid var(--warn);background:var(--warn-soft);font-size:13px;color:#7a3d06}
+.callout b{font-weight:650}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-soft);color:#14532d}
+.callout.info{border-left-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong)}
+.qcard{padding:18px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--surface-2)}
+.qcard + .qcard{margin-top:12px}
+.qcard .qhead{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--faint)}
+.qcard .qhead .tag{padding:3px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent-strong);font-weight:600}
+.qcard .qtext{margin-top:10px;font-size:14.5px;font-weight:500}
+.qcard .probes{margin-top:10px;display:grid;gap:6px}
+.qcard .probes li{position:relative;padding-left:20px;font-size:13px;color:var(--muted)}
+.qcard .probes li::before{content:"→";position:absolute;left:0;color:var(--faint)}
+.qcard .two{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qcard .two div{padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.qcard .two b{display:block;font-size:11.5px;color:var(--faint);font-weight:600;margin-bottom:4px}
+.anchor-table{margin-top:16px;display:grid;gap:8px}
+.anchor-row{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;padding:11px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:13.5px}
+.anchor-row b{display:inline-flex;align-items:center;justify-content:center;height:24px;border-radius:7px;background:var(--accent-soft);color:var(--accent-strong);font-size:12px}
+.table-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mini-table{width:100%;min-width:560px;border-collapse:collapse;font-size:13px}
+.mini-table th{text-align:left;font-weight:600;color:var(--faint);font-size:11.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.mini-table td{padding:10px;border-bottom:1px solid #eef2f8}
+.mini-table tr:last-child td{border-bottom:none}
+.grade{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600}
+.grade.A{background:var(--ok-soft);color:var(--ok)}
+.grade.B{background:var(--accent-soft);color:var(--accent-strong)}
+.grade.C{background:#f1f3f7;color:var(--muted)}
+.grade.REJECT{background:var(--danger-soft);color:var(--danger)}
+.evidence{font-size:12.5px;color:var(--muted)}
+.ref-list{margin-top:14px;display:grid;gap:8px}
+.ref-list li{padding:11px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:13.5px}
+.ref-list li span{display:block;margin-top:4px;font-size:11.5px;color:var(--faint)}
+.hit{margin-top:6px;font-size:12.5px;color:var(--danger)}
+
+/* ---------- 原则 / 隐私 ---------- */
+.principle{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.principle div{padding:20px;border-radius:var(--radius-md);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-xs)}
+.principle b{display:block;font-size:14.5px}
+.principle span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.principle i{font-style:normal;font-size:11px;color:var(--accent-strong);letter-spacing:.1em;font-weight:700}
+
+/* ---------- 限制 ---------- */
+.limits{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.limits div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);font-size:13.5px}
+.limits div:last-child{border-bottom:none}
+.limits b{font-weight:600}
+.limits span{color:var(--muted)}
+
+/* ---------- 试用 ---------- */
+.trial{padding:38px;border-radius:22px;background:linear-gradient(135deg,#fff,var(--accent-soft));border:1px solid var(--line);box-shadow:var(--shadow-md)}
+.trial h2{font-size:clamp(22px,3vw,30px)}
+.trial p{margin-top:10px;color:var(--muted);font-size:15px;max-width:640px}
+.trial-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.trial-meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--faint)}
+.trial-meta span{padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.dl-note{margin-top:14px;font-size:12.5px;color:var(--warn);min-height:18px}
+
+/* ---------- 页脚 ---------- */
+footer{margin-top:40px;padding:34px 0 46px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px}
+.foot-in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.foot-in a{color:var(--muted)}
+.foot-in a:hover{color:var(--accent-strong)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1000px){
+  .grid3,.grid4,.principle{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .feature,.feature.rev{grid-template-columns:1fr}
+  .feature.rev .feature-shot{order:0}
 }
-.window{
-  position:relative;width:100%;max-width:520px;background:var(--paper-hi);
-  border:1px solid var(--rule);border-radius:12px;overflow:hidden;
-  box-shadow:0 2px 4px rgba(21,24,27,.05),0 40px 70px -44px rgba(21,24,27,.42);
-  transform:rotate(-.8deg);
+@media (max-width:720px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;padding:12px 24px 18px;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .nav-toggle{display:inline-flex}
+  .nav-cta{display:none}
+  .sec{padding:56px 0}
+  .hero{padding:44px 0 28px}
+  .grid3,.grid4,.principle,.flow,.doc-grid,.qcard .two{grid-template-columns:1fr}
+  .limits div{grid-template-columns:1fr;gap:4px}
+  .trial{padding:26px 22px}
+  .shot-bar span{display:none}
 }
-.window-bar{height:40px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid var(--rule-soft);background:var(--paper-dim)}
-.window-bar i{width:8px;height:8px;border-radius:50%;display:block}
-.window-bar i:nth-child(1){background:#d8a196}
-.window-bar i:nth-child(2){background:#d9c08b}
-.window-bar i:nth-child(3){background:#a8bf9b}
-.window-title{margin-left:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--faint)}
-.window-body{display:grid;grid-template-columns:86px 1fr}
-.rail{background:#f4f0e6;border-right:1px solid var(--rule-soft);padding:14px 9px;display:flex;flex-direction:column;gap:4px}
-.rail span{font-size:10.5px;color:var(--muted);padding:6px 8px;border-radius:5px}
-.rail span.on{background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
-.panel{padding:18px 20px 20px}
-.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.panel-title{font-family:var(--serif);font-size:21px;line-height:1.25}
-.badge{
-  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
-  font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ok);
-  background:#eef3e5;border:1px solid #dbe4cd;padding:3px 8px;border-radius:999px;
-}
-.badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ok)}
-.panel-sub{margin-top:4px;font-size:10.5px;color:var(--muted)}
-.progress{margin-top:18px;height:4px;border-radius:3px;background:var(--rule-soft);overflow:hidden}
-.progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),#3f82bf);border-radius:3px}
-.progress-meta{display:flex;justify-content:space-between;margin-top:7px;font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.03em}
-.rows{margin:14px 0 0;border-top:1px solid var(--rule-soft)}
-.row{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
-.row dt{font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:var(--faint);line-height:1.9}
-.row dd{margin:0;font-size:11.5px;line-height:1.6;color:var(--ink-2)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.chip{font-family:var(--mono);font-size:8.5px;letter-spacing:.03em;color:var(--accent-deep);background:var(--accent-soft);border:1px solid #d6e4f1;padding:3px 7px;border-radius:4px}
-.stamp{
-  position:absolute;right:16px;bottom:14px;transform:rotate(-6deg);
-  border:1.5px solid rgba(24,95,165,.3);border-radius:4px;padding:4px 8px;
-  font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:rgba(24,95,165,.62);
-}
-
-/* ===== 原则条 ===== */
-.principles{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:rgba(255,253,248,.55)}
-.principles-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.principle{padding:26px 24px;border-left:1px solid var(--rule-soft)}
-.principle:first-child{border-left:0;padding-left:0}
-.principle .num{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--faint)}
-.principle h3{font-size:16px;margin-top:6px;line-height:1.35}
-.principle p{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.6}
-
-/* ===== 通用章节 ===== */
-.section{padding:104px 0}
-.kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.17em;color:var(--accent);text-transform:uppercase}
-.kicker::before{content:"";width:22px;height:1px;background:var(--accent);opacity:.6}
-.sec-title{font-size:clamp(31px,4vw,45px);line-height:1.15;margin-top:14px;letter-spacing:-.02em;text-wrap:balance}
-.sec-lead{margin-top:16px;font-size:15.5px;color:var(--ink-2);max-width:34em;line-height:1.8}
-
-/* 产品 */
-.features{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;margin-top:46px}
-.feature{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:26px 0 28px;border-top:1px solid var(--rule)}
-.feature .fnum{font-family:var(--mono);font-size:10px;color:var(--faint);padding-top:5px}
-.feature h3{font-size:20px;line-height:1.3}
-.feature p{margin-top:7px;font-size:13px;line-height:1.75;color:var(--ink-2);max-width:25em}
-.feature:hover h3{color:var(--accent-deep)}
-
-/* 流程 */
-.flow-band{
-  margin-top:42px;background:var(--paper-hi);border:1px solid var(--rule);border-radius:14px;
-  padding:38px 36px;display:grid;grid-template-columns:1fr 30px 1.08fr 30px 1.25fr;gap:18px;align-items:center;
-  box-shadow:var(--shadow);
-}
-.flow-label{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
-.flow-title{font-family:var(--serif);font-size:18px;margin-top:6px;line-height:1.35}
-.flow-desc{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.65}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tag{font-size:10.5px;color:var(--ink-2);background:var(--paper);border:1px solid var(--rule-soft);padding:3px 8px;border-radius:4px}
-.source-card{background:var(--accent-soft);border:1px solid #d3e2f0;border-radius:9px;padding:16px 18px}
-.source-card .flow-label{color:var(--accent)}
-.source-card .flow-title{color:var(--accent-deep);font-size:20px}
-.source-card .flow-desc{color:#3d617f}
-.arrow{color:#bdb4a3;display:flex;justify-content:center}
-.arrow svg{width:22px;height:22px}
-
-/* 产出物 */
-.outputs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
-.doc{
-  background:var(--paper-hi);border:1px solid var(--rule);border-radius:10px;padding:16px;
-  display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(21,24,27,.03);
-  transition:transform .2s,box-shadow .2s;
-}
-.doc:hover{transform:translateY(-4px);box-shadow:0 24px 44px -34px rgba(21,24,27,.4)}
-.paper{
-  position:relative;flex:1;background:#fff;border:1px solid #ece5d8;border-radius:4px;
-  padding:16px 15px 18px;min-height:168px;
-}
-.paper::after{content:"";position:absolute;right:0;bottom:0;width:16px;height:16px;background:linear-gradient(135deg,#f1ece1 50%,#fff 50%);border-left:1px solid #ece5d8;border-top:1px solid #ece5d8}
-.paper-label{font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;color:#b0a794}
-.paper-title{font-family:var(--serif);font-size:14px;color:#2b2f33;margin-top:6px}
-.paper-lines{margin-top:13px;display:flex;flex-direction:column;gap:6px}
-.paper-lines i{display:block;height:4px;border-radius:2px;background:#eee8dc}
-.paper-lines i.w70{width:70%}
-.paper-lines i.w45{width:45%}
-.paper-lines i.w85{width:85%}
-.paper-lines i.accent{background:#d8e3ee}
-.doc-meta{padding:14px 4px 2px}
-.doc-meta .dm-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.doc-meta h3{font-size:16.5px}
-.doc-meta .dm-tag{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--faint)}
-.doc-meta p{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.65}
-
-/* 隐私 */
-.privacy{background:var(--dark);color:#f3efe4;padding:96px 0;position:relative;overflow:hidden}
-.privacy .kicker{color:#8fb8dc}
-.privacy .kicker::before{background:#8fb8dc}
-.privacy .sec-title{color:#fffdf8}
-.privacy .sec-lead{color:rgba(243,239,228,.7)}
-.privacy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:46px}
-.privacy-item{border-top:1px solid rgba(255,255,255,.16);padding-top:20px}
-.privacy-item h3{color:#fffdf8;font-size:17px;margin-top:6px}
-.privacy-item p{color:rgba(243,239,228,.62);font-size:12px;margin-top:6px;line-height:1.7}
-.privacy-item .num{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:rgba(255,255,255,.38)}
-.privacy-link{display:inline-flex;align-items:center;gap:6px;margin-top:34px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:#9cc3e6}
-.privacy-link:hover{color:#d3e6f6}
-.privacy-stamp{
-  position:absolute;right:7%;top:88px;transform:rotate(6deg);
-  border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:7px 11px;
-  font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:rgba(255,255,255,.28);
-}
-
-/* 试用 */
-.trial{padding:110px 0 118px;text-align:center;position:relative}
-.trial .kicker{justify-content:center}
-.trial .kicker::before{display:none}
-.trial .sec-title{max-width:18em;margin-left:auto;margin-right:auto}
-.trial .sec-lead{max-width:38em;margin-left:auto;margin-right:auto}
-.trial-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
-.trial-note{margin-top:18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--faint)}
-
-/* 页脚 */
-.site-foot{border-top:1px solid var(--rule);padding:30px 0 38px;background:rgba(255,253,248,.5)}
-.foot-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.foot-brand{display:flex;align-items:center;gap:10px}
-.foot-brand img{width:24px;height:24px;border-radius:5px}
-.foot-brand b{display:block;font-family:var(--serif);font-size:12.5px;font-weight:600;line-height:1.3}
-.foot-brand small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.2em;color:var(--faint);line-height:1.5}
-.foot-meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
-.foot-meta a{color:var(--ink-2)}
-.foot-meta a:hover{color:var(--accent)}
-.foot-note{margin-top:16px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--faint)}
-
-/* 入场 */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s ease}
-.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
-  .btn,.doc{transition:none}
-}
-
-/* ===== 响应式 ===== */
-@media (max-width:1040px){
-  .hero-grid{gap:40px}
-  .hero-visual{min-height:420px}
-  .features{column-gap:40px}
-}
-@media (max-width:900px){
-  .head-nav{display:none}
-  .hero{padding:70px 0 56px}
-  .hero-grid{grid-template-columns:1fr;gap:46px}
-  .hero-visual{min-height:0;order:2}
-  .window{max-width:560px;margin:0 auto;transform:none}
-  .panel{padding:16px 18px 18px}
-  .principles-grid{grid-template-columns:1fr 1fr}
-  .principle:nth-child(3){border-left:0;padding-left:0}
-  .principle{border-top:1px solid var(--rule-soft);padding:20px 18px}
-  .principle:nth-child(-n+2){border-top:0}
-  .principle:first-child{padding-left:0}
-  .section{padding:78px 0}
-  .flow-band{grid-template-columns:1fr;gap:14px;padding:26px 22px}
-  .arrow{transform:rotate(90deg);padding:2px 0}
-  .outputs{grid-template-columns:1fr;gap:16px}
-  .paper{min-height:130px}
-  .privacy{padding:78px 0}
-  .privacy-grid{grid-template-columns:1fr;gap:0}
-  .privacy-item{padding:18px 0}
-  .privacy-stamp{display:none}
-  .trial{padding:82px 0 88px}
-}
-@media (max-width:620px){
-  .wrap{padding:0 20px}
-  .head-inner{height:66px}
-  .brand b{font-size:14px}
-  .head-cta{padding:7px 11px;font-size:12px}
-  .hero h1{font-size:clamp(36px,10.5vw,48px)}
-  .hero .lead{font-size:15.5px}
-  .hero-actions .btn{flex:1 1 auto}
-  .window-body{grid-template-columns:64px 1fr}
-  .rail{padding:10px 6px}
-  .rail span{font-size:9.5px;padding:5px 6px}
-  .panel-title{font-size:18px}
-  .row{grid-template-columns:62px 1fr;gap:8px}
-  .row dd{font-size:10.5px}
-  .principles-grid{grid-template-columns:1fr 1fr}
-  .principle h3{font-size:14.5px}
-  .principle p{font-size:10.5px}
-  .sec-title{font-size:clamp(28px,8vw,36px)}
-  .features{grid-template-columns:1fr;margin-top:34px}
-  .feature{padding:22px 0}
-  .stamp{display:none}
-  .paper{min-height:118px}
-  .foot-inner{flex-direction:column;align-items:flex-start;gap:14px}
+  *{transition:none!important;animation:none!important}
 }
 </style>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">跳到主要内容</a>
 
-<header class="site-head" id="siteHead">
-  <div class="wrap head-inner">
-    <a class="brand" href="#top" aria-label="招聘分析与面试工具包 首页">
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="招聘分析与面试工具包">
       <img src="assets/icon.png" alt="" width="30" height="30">
-      <span><b>招聘分析与面试工具包</b><small>HIRE INSIGHT</small></span>
+      <span><b>招聘分析与面试工具包</b><span>HIRE INSIGHT</span></span>
     </a>
-    <nav class="head-nav" aria-label="页面导航">
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
       <a href="#product">产品</a>
       <a href="#flow">流程</a>
+      <a href="#materials">材料</a>
       <a href="#privacy">隐私</a>
+      <a href="#limits">限制</a>
       <a href="#trial">试用</a>
     </nav>
-    <a class="head-cta" href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">
-      GitHub
-      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M6 4h6v6"/></svg>
-    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false"><i></i></button>
+    <a class="nav-cta" href="#trial">申请试用</a>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow reveal"><span class="dot"></span>HIRE INSIGHT · 本地招聘工具</div>
-        <h1 class="reveal">先把<span class="mark">岗位</span>想清楚，<br>再开始招人。</h1>
-        <p class="lead reveal">一份岗位画像，接着生成 JD、面试题、评分表和背调清单。数据只留在本机。</p>
-        <div class="hero-actions reveal">
-          <a class="btn btn-primary" href="#trial">申请试用
-            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#product">看它怎么工作</a>
-        </div>
-        <p class="hero-note reveal">内测中 · macOS / Windows</p>
-      </div>
 
-      <div class="hero-visual reveal" aria-hidden="true">
-        <div class="visual-glow"></div>
-
-        <div class="window">
-          <div class="window-bar"><i></i><i></i><i></i><span class="window-title">岗位画像 / JOB PROFILE</span></div>
-          <div class="window-body">
-            <div class="rail">
-              <span class="on">画像</span>
-              <span>JD</span>
-              <span>面试</span>
-              <span>背调</span>
-            </div>
-            <div class="panel">
-              <div class="panel-head">
-                <div>
-                  <div class="panel-title">岗位画像</div>
-                  <div class="panel-sub">一个岗位，一份可复用的底稿</div>
-                </div>
-                <span class="badge">已就绪</span>
-              </div>
-              <div class="progress"><span></span></div>
-              <div class="progress-meta"><span>5 / 5 关键项已确认</span><span>100%</span></div>
-              <dl class="rows">
-                <div class="row"><dt>岗位目标</dt><dd>补上团队当前最缺的能力</dd></div>
-                <div class="row"><dt>成功标准</dt><dd>6 个月内独立负责一件事</dd></div>
-                <div class="row"><dt>必须项</dt><dd>3 条，均可验证</dd></div>
-                <div class="row"><dt>否决项</dt><dd>1 条底线</dd></div>
-              </dl>
-              <div class="chips"><span class="chip">招聘 JD</span><span class="chip">面试题库</span><span class="chip">评分表</span><span class="chip">背调清单</span></div>
-              <div class="stamp">LOCAL ONLY</div>
-            </div>
-          </div>
-        </div>
-      </div>
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i>本地运行的招聘工具 · macOS / Windows · v0.1.0</span>
+    <h1>先把<em>岗位</em>想清楚，<br>再开始招人。</h1>
+    <p class="hero-lead">一份岗位画像，接着生成 JD、面试题、评分表和背调清单。数据只留在本机，不接云服务。</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#trial" data-dl>下载 macOS 版 <small>Apple Silicon</small></a>
+      <a class="btn ghost" href="#trial">申请授权码</a>
+      <a class="btn ghost" href="#flow">看它怎么工作</a>
     </div>
-  </section>
-
-  <section class="principles" aria-label="产品原则">
-    <div class="wrap principles-grid">
-      <div class="principle reveal"><div class="num">01</div><h3>规则取内容</h3><p>事实由代码抽取</p></div>
-      <div class="principle reveal"><div class="num">02</div><h3>AI 只改表达</h3><p>条件不增不减</p></div>
-      <div class="principle reveal"><div class="num">03</div><h3>unknown 是产出</h3><p>不替你想答案</p></div>
-      <div class="principle reveal"><div class="num">04</div><h3>数据不出本机</h3><p>无云服务与遥测</p></div>
+    <p class="hero-note" id="dlHint">内测中：安装包与授权码按 Issue 中的平台信息单独发放。</p>
+    <div class="trust">
+      <span>本地运行</span><span>数据不出本机</span><span>不配 API Key 也能用</span><span>无遥测</span>
     </div>
-  </section>
+    <figure class="shot">
+      <div class="shot-bar"><i></i><i></i><i></i><span>招聘分析与面试工具包 · 数据概览</span></div>
+      <img src="assets/shot-dashboard.jpg" alt="数据概览页：招聘漏斗、最大卡点提示与阶段转化条" width="1600" height="1188">
+    </figure>
+  </div>
+</section>
 
-  <section class="section" id="product">
-    <div class="wrap">
-      <div class="kicker reveal">产品 / 01</div>
-      <h2 class="sec-title reveal">招聘的每一步，共用一份底稿。</h2>
-      <p class="sec-lead reveal">不用重复录入，也不会每个模块各说各话。</p>
-
-      <div class="features">
-        <article class="feature reveal">
-          <div class="fnum">01</div>
-          <div><h3>澄清需求</h3><p>把模糊条件问清楚，答不上来就留空。</p></div>
-        </article>
-        <article class="feature reveal">
-          <div class="fnum">02</div>
-          <div><h3>生成 JD</h3><p>规则取事实，AI 改表达；条件不增不减。</p></div>
-        </article>
-        <article class="feature reveal">
-          <div class="fnum">03</div>
-          <div><h3>结构化面试</h3><p>题库、锚点、加权评分，用同一把尺子。</p></div>
-        </article>
-        <article class="feature reveal">
-          <div class="fnum">04</div>
-          <div><h3>背调辅助</h3><p>从画像生成问题，敏感词实时过滤，只做辅助。</p></div>
-        </article>
-      </div>
+<!-- ===== 为什么 ===== -->
+<section class="sec alt" id="product">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">为什么</span>
+      <h2>招聘失败，通常不是简历不够。</h2>
+      <p>需求没澄清、JD 复制粘贴、面试没有共同标尺——这三件事决定了大半结果，而它们都发生在面试之前。</p>
     </div>
-  </section>
-
-  <section class="section" id="flow" style="padding-top:0">
-    <div class="wrap">
-      <div class="kicker reveal">流程 / 02</div>
-      <h2 class="sec-title reveal">从一条需求，到一套材料。</h2>
-      <p class="sec-lead reveal">改一处，后面全部跟着变。</p>
-
-      <div class="flow-band reveal">
-        <div class="flow-col">
-          <div class="flow-label">Input</div>
-          <div class="flow-title">需求条件</div>
-          <div class="flow-desc">一段描述、一张需求表，或一份旧 JD。</div>
-          <div class="tags"><span class="tag">粘贴</span><span class="tag">导入</span></div>
-        </div>
-        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M14 7l5 5-5 5"/></svg></div>
-        <div class="source-card">
-          <div class="flow-label">Source of truth</div>
-          <div class="flow-title">岗位画像</div>
-          <div class="flow-desc">澄清、定标，把条件变成可判断的答案。</div>
-          <div class="tags"><span class="tag">唯一数据源</span><span class="tag">可打印</span></div>
-        </div>
-        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M14 7l5 5-5 5"/></svg></div>
-        <div class="flow-col">
-          <div class="flow-label">Output</div>
-          <div class="flow-title">一套可用的材料</div>
-          <div class="tags"><span class="tag">招聘 JD</span><span class="tag">面试题库</span><span class="tag">评分表</span><span class="tag">背调清单</span></div>
-        </div>
-      </div>
+    <div class="grid3">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>需求是碎片，不是 JD</h3>
+        <p>需求端给的是「3 年以上、懂增长、预算 25-35K」这种条件碎片。把这段话排版一下发出去，等于把内部备忘当成对外文案。</p>
+        <p class="kv">程序先把条件澄清成岗位画像，再由画像生成 JD。</p>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>JD 里的空话</h3>
+        <p>「较强的沟通能力」「良好的团队合作精神」这类要求无法验证，合适的人看到会直接走开。</p>
+        <p class="kv">生成后自动跑空话检测，标出不可验证的表述并给改法。</p>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>面试官各打各的分</h3>
+        <p>「沟通能力强」在不同人心里是 2 分和 5 分。没有锚点，校准会只能吵感觉。</p>
+        <p class="kv">五维 1-5 分锚定到具体行为，评分必须写行为证据。</p>
+      </article>
     </div>
-  </section>
+    <div class="grid3" style="margin-top:16px">
+      <article class="card">
+        <span class="num">04</span>
+        <h3>数据散在 Excel 里</h3>
+        <p>渠道效率、阶段转化、卡在哪一环，全靠手工透视表，结论还常常对不上。</p>
+        <p class="kv">导入 xlsx / csv 后直接出漏斗、渠道效率与周趋势。</p>
+      </article>
+      <article class="card">
+        <span class="num">05</span>
+        <h3>漏斗会骗人</h3>
+        <p>源数据没有「淘汰前阶段」时，已淘汰的人无法归位，转化率会被高估。</p>
+        <p class="kv">界面显式提示幸存者偏差，补一列即可还原真实漏斗。</p>
+      </article>
+      <article class="card">
+        <span class="num">06</span>
+        <h3>材料各写各的</h3>
+        <p>JD 一版、面试题一版、评分表又一版，改了岗位要求，后面三份都得重写。</p>
+        <p class="kv">题库、锚点、权重、背调全部读同一份岗位画像。</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-  <section class="section" id="outputs" style="padding-top:0">
-    <div class="wrap">
-      <div class="kicker reveal">产出 / 03</div>
-      <h2 class="sec-title reveal">拿得出手的材料。</h2>
-      <p class="sec-lead reveal">不是一份通用模板换个标题，而是从同一个岗位长出来的。</p>
+<!-- ===== 流程 ===== -->
+<section class="sec" id="flow">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">流程</span>
+      <h2>从一条需求，到一套材料。</h2>
+      <p>五步把模糊条件变成可判断的答案；后面所有材料都从这一份底稿长出来，改一处，全部跟着变。</p>
+    </div>
+    <ol class="flow">
+      <li class="step"><i>01</i><b>需求条件</b><span>粘贴需求端的原始描述、一张需求表，或一份旧 JD。抽出学历、年限、薪资、语言等硬事实。</span></li>
+      <li class="step"><i>02</i><b>澄清需求</b><span>三层问题逐题问：元问题、岗位族、本公司沉淀。答不上来点「不确定」，自动进待确认清单。</span></li>
+      <li class="step"><i>03</i><b>定标</b><span>五维权重合计必须等于 100%，再加否决项——哪些情况连面试机会都不给。</span></li>
+      <li class="step"><i>04</i><b>决策卡</b><span>一页纸：五个必答问题、否决线、权重、待验证假设、待确认清单，可直接打印。</span></li>
+      <li class="step"><i>05</i><b>招聘 JD</b><span>五段标准 JD：业务介绍 / 职位描述 / 任职要求 / 加分项 / 薪酬福利，生成后跑空话检测。</span></li>
+    </ol>
+    <p class="flow-note">可开招的门槛是「5 个关键问题答完 + 整体澄清 ≥ 70%」。只看关键项会出现「进度 24% 却显示可开招」的荒谬状态。</p>
+    <div class="downstream">
+      <span>BEI 题库 15 题</span><span>五维锚定表</span><span>加权评分与评级</span><span>校准议程</span><span>背调辅助清单</span><span>Markdown / Word / PDF 导出</span>
+    </div>
+  </div>
+</section>
 
-      <div class="outputs">
-        <article class="doc reveal">
-          <div class="paper">
-            <div class="paper-label">DOCUMENT / 01</div>
-            <div class="paper-title">招聘 JD</div>
-            <div class="paper-lines"><i class="accent"></i><i></i><i class="w85"></i><i class="w70"></i><i class="w45"></i></div>
-          </div>
-          <div class="doc-meta">
-            <div class="dm-head"><h3>招聘 JD</h3><span class="dm-tag">可直接发布</span></div>
-            <p>五段结构，规则取内容，AI 改表达。</p>
-          </div>
-        </article>
+<!-- ===== 功能 ===== -->
+<section class="sec alt" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">功能</span>
+      <h2>招聘的每一步，共用一份底稿。</h2>
+      <p>不用重复录入，也不会每个模块各说各话。</p>
+    </div>
 
-        <article class="doc reveal">
-          <div class="paper">
-            <div class="paper-label">DOCUMENT / 02</div>
-            <div class="paper-title">面试手册</div>
-            <div class="paper-lines"><i class="accent"></i><i class="w85"></i><i></i><i class="w70"></i><i class="w45"></i></div>
-          </div>
-          <div class="doc-meta">
-            <div class="dm-head"><h3>面试手册</h3><span class="dm-tag">同一把尺子</span></div>
-            <p>BEI 题库、五维锚点、评分表与校准议程。</p>
-          </div>
-        </article>
-
-        <article class="doc reveal">
-          <div class="paper">
-            <div class="paper-label">DOCUMENT / 03</div>
-            <div class="paper-title">背调清单</div>
-            <div class="paper-lines"><i class="accent"></i><i class="w70"></i><i class="w85"></i><i class="w45"></i></div>
-          </div>
-          <div class="doc-meta">
-            <div class="dm-head"><h3>背调清单</h3><span class="dm-tag">只做辅助</span></div>
-            <p>画像问题、敏感词过滤与流程提示。</p>
-          </div>
-        </article>
+    <div class="feature">
+      <div class="feature-shot"><img src="assets/shot-jobs.jpg" alt="岗位与 JD 页：岗位卡、澄清进度与就绪状态" width="1400" height="764" loading="lazy"></div>
+      <div class="feature-text">
+        <span class="tag">岗位画像</span>
+        <h3>一个岗位，一份可复用的底稿</h3>
+        <p>需求条件、澄清答案、五维权重与否决项存在同一份岗位记录里。BEI 出题、评分权重、背调关注点都从它读。</p>
+        <ul>
+          <li><b>关键问题的答案会直接进题干</b>，不同岗位拿到的题库真的不一样</li>
+          <li>「不确定」不是失败：自动进待确认清单，带着去问需求方</li>
+          <li>澄清进度与就绪状态在岗位列表上一眼可见</li>
+        </ul>
       </div>
     </div>
-  </section>
 
-  <section class="privacy" id="privacy">
-    <div class="privacy-stamp" aria-hidden="true">NO CLOUD</div>
-    <div class="wrap">
-      <div class="kicker reveal">隐私 / 04</div>
-      <h2 class="sec-title reveal">数据不出本机。</h2>
-      <p class="sec-lead reveal">没有云数据库，没有账号，没有遥测。</p>
-
-      <div class="privacy-grid">
-        <div class="privacy-item reveal"><div class="num">01</div><h3>本机存储</h3><p>岗位、候选人、评分只写本地 data.json。</p></div>
-        <div class="privacy-item reveal"><div class="num">02</div><h3>离线授权</h3><p>Ed25519 签名，程序只内置公钥。</p></div>
-        <div class="privacy-item reveal"><div class="num">03</div><h3>模型可选</h3><p>不配 API Key，也能用规则版。</p></div>
+    <div class="feature rev">
+      <div class="feature-shot"><img src="assets/shot-interview.jpg" alt="面试工具包页：BEI 题库，含主问题、STAR 追问、观察点与不合格回答" width="1400" height="912" loading="lazy"></div>
+      <div class="feature-text">
+        <span class="tag">面试工具包</span>
+        <h3>题目从岗位画像生成</h3>
+        <p>五维各 3 题，共 15 题。每题含主问题、STAR 四层追问、观察点与不合格回答示例，可逐题改、删、加自定义题。</p>
+        <ul>
+          <li><b>五维锚定表</b>把「沟通能力强」翻译成 1-5 分的具体行为</li>
+          <li><b>校准议程</b>按评分分歧度自动排议题，带时间盒</li>
+          <li>没有画像就生成不了有用的题——这是提醒，不是 bug</li>
+        </ul>
       </div>
-
-      <a class="privacy-link reveal" href="https://github.com/QSCF6-live/hire-insight-site#readme" target="_blank" rel="noopener">查看实现说明
-        <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M6 4h6v6"/></svg>
-      </a>
     </div>
-  </section>
 
-  <section class="trial" id="trial">
-    <div class="wrap">
-      <div class="kicker reveal">试用 / 05</div>
-      <h2 class="sec-title reveal">内测中，按需签发授权码。</h2>
-      <p class="sec-lead reveal">在 GitHub 提 Issue 即可，说明场景与平台。无需注册，也不收邮箱。</p>
-      <div class="trial-actions reveal">
-        <a class="btn btn-primary" href="https://github.com/QSCF6-live/hire-insight-site/issues/new?title=%E7%94%B3%E8%AF%B7%E8%AF%95%E7%94%A8&body=%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9A%0A%E5%B9%B3%E5%8F%B0%EF%BC%88Apple%20Silicon%20%2F%20Windows%20x64%EF%BC%89%EF%BC%9A%0A%E5%9B%A2%E9%98%9F%E8%A7%84%E6%A8%A1%E4%B8%8E%E5%B2%97%E4%BD%8D%E7%B1%BB%E5%9E%8B%EF%BC%9A" target="_blank" rel="noopener">申请试用
-          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">GitHub</a>
+    <div class="feature">
+      <div class="feature-shot"><img src="assets/shot-scoring.jpg" alt="评分与校准页：五维打分、行为证据与校准汇总" width="1400" height="912" loading="lazy"></div>
+      <div class="feature-text">
+        <span class="tag">评分与校准</span>
+        <h3>没有证据的分数不算数</h3>
+        <p>五维 1-5 分录入，必须写行为证据；触发否决项时总分不参与评级。按岗位权重算加权分，输出 A / B / C 评级。</p>
+        <ul>
+          <li>多人评分按候选人聚合：均分、分差、分歧最大的维度</li>
+          <li><b>样本少于 5 人不给一致性结论</b>，只显示原始分布</li>
+          <li>校准会上只认「谁、做了什么、结果如何」</li>
+        </ul>
       </div>
-      <p class="trial-note reveal">macOS Apple Silicon · Windows x64 · 离线激活</p>
     </div>
-  </section>
+
+    <div class="feature rev">
+      <div class="feature-shot"><img src="assets/shot-reference.jpg" alt="背调辅助页：流程提示、建议问题与敏感词检查" width="1400" height="912" loading="lazy"></div>
+      <div class="feature-text">
+        <span class="tag">背调辅助</span>
+        <h3>建议式辅助，不是第三方背调</h3>
+        <p>从岗位画像生成问题：只能保的一条、失败风险、成功标准、文化边界、否决项。联系人由候选人提供，联系前先取得同意。</p>
+        <ul>
+          <li><b>敏感词实时扫描</b>：婚育、健康、宗教、年龄、籍贯、薪资流水会被拦下并给替代表达</li>
+          <li>白名单模板 + 自定义问题，编辑后保存到本地</li>
+          <li>流程提示固定展示：只问与岗位胜任相关的事实</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-shot"><img src="assets/shot-export.jpg" alt="文档导出页：Markdown 预览与三种导出格式" width="1400" height="764" loading="lazy"></div>
+      <div class="feature-text">
+        <span class="tag">文档导出</span>
+        <h3>三种格式，同一份内容</h3>
+        <p>Markdown、Word、PDF 从同一份结构化内容渲染，不维护三套模板，不会出现改了一处忘了另外两处。</p>
+        <ul>
+          <li>内容包括岗位决策卡、JD 摘要、BEI 题库、五维锚定表、校准议程、背调清单</li>
+          <li>Markdown 便于版本对比和再生成，Word 便于面试官直接编辑</li>
+          <li>PDF 内置 Chromium 渲染，中文字体与分页可控</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="feature-shot"><img src="assets/shot-import.jpg" alt="数据导入页：步骤条与选择文件卡片" width="1400" height="764" loading="lazy"></div>
+      <div class="feature-text">
+        <span class="tag">数据导入与分析</span>
+        <h3>把 Excel 变成可追因的指标</h3>
+        <p>表头叫法不统一也能导入：模糊映射表头，阶段与学历自动归一，CSV 自动识别 GBK，逐行校验并给出问题清单。</p>
+        <ul>
+          <li>漏斗、渠道效率、岗位对比、周趋势一次出齐</li>
+          <li>漏斗口径存在幸存者偏差时，界面会明确提示</li>
+          <li>姓名、手机、性别、年龄标记为敏感字段，不进分析与 AI 上下文</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:48px">
+      <article class="card">
+        <h3>候选人</h3>
+        <p>按岗位、渠道、阶段筛选与排序，敏感字段只在原始记录里供人工查阅。</p>
+        <img src="assets/shot-candidates.jpg" data-eager alt="候选人页：筛选栏与表格" width="1400" height="912" style="margin-top:14px;border-radius:10px;border:1px solid var(--line)">
+      </article>
+      <article class="card">
+        <h3>AI 设置</h3>
+        <p>默认用智谱 GLM-4.7-Flash，接口兼容 OpenAI 格式，换 DeepSeek、通义或本地 Ollama 只改模型名和接口地址。Key 只存本机，界面只显示后四位。</p>
+        <img src="assets/shot-settings.jpg" data-eager alt="AI 设置页：模型、接口地址与 Key" width="1400" height="912" style="margin-top:14px;border-radius:10px;border:1px solid var(--line)">
+      </article>
+      <article class="card">
+        <h3>问题自检</h3>
+        <p>授权、网络、数据文件、AI 模型、模型版本、版本更新逐项检查，失败项给建议，模型不在推荐清单时可一键切换。</p>
+        <img src="assets/shot-diagnose.jpg" data-eager alt="问题自检页：逐项结果与建议" width="1400" height="912" style="margin-top:14px;border-radius:10px;border:1px solid var(--line)">
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 材料示例 ===== -->
+<section class="sec" id="materials">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">材料</span>
+      <h2>拿得出手的材料。</h2>
+      <p>不是一份通用模板换个标题，而是从同一个岗位长出来的。下面是程序对一个示例岗位的真实产出。</p>
+    </div>
+
+    <div class="tabs" role="tablist" id="matTabs">
+      <button role="tab" class="on" data-tab="card">岗位决策卡</button>
+      <button role="tab" data-tab="jd">招聘 JD</button>
+      <button role="tab" data-tab="bei">BEI 题库</button>
+      <button role="tab" data-tab="anchor">五维锚定表</button>
+      <button role="tab" data-tab="reference">背调清单</button>
+      <button role="tab" data-tab="scoring">评分与校准</button>
+    </div>
+
+    <div class="panel" id="panel-card" role="tabpanel"></div>
+    <div class="panel" id="panel-jd" role="tabpanel" hidden></div>
+    <div class="panel" id="panel-bei" role="tabpanel" hidden></div>
+    <div class="panel" id="panel-anchor" role="tabpanel" hidden></div>
+    <div class="panel" id="panel-reference" role="tabpanel" hidden></div>
+    <div class="panel" id="panel-scoring" role="tabpanel" hidden></div>
+
+    <!-- demo:start -->
+<script id="demo-data" type="application/json">{"job":{"title":"产品经理（增长方向）","dept":"产品部","headcount":2,"family":"产品"},"progress":{"total":20,"answered":20,"unknown":0,"skipped":0,"unanswered":0,"handled":20,"percent":100,"criticalMissing":[],"criticalDone":true,"readiness":"ready"},"readiness":"ready","card":{"oneLiner":"6 个月内把注册到激活的转化率从 12% 提到 18%，并沉淀出一套能复用的实验流程。","mustAnswer":[{"text":"这个岗位是新设、替补，还是扩编？","value":"新设岗位。增长组目前只有 1 名产品经理，注册转化这条线没人负责。"},{"text":"这个人入职 6 个月后，做到什么程度算成功？","value":"6 个月内把注册到激活的转化率从 12% 提到 18%，并沉淀出一套能复用的实验流程。"},{"text":"如果 6 个月后不达标，最可能的原因是什么？","value":"只会接需求、不会自己定义问题；实验做完了不复盘，结论不可复用。"},{"text":"所有要求里，如果只能保一条，你保哪条？","value":"能独立负责一条增长实验线，并拿出可量化的结果。"},{"text":"有哪些情况你会直接否决，连面试机会都不给？","value":"简历里的项目数据与面试讲述明显对不上。"}],"vetoes":["简历里的项目数据与面试讲述明显对不上"],"dimensions":[{"label":"专业能力","weight":30},{"label":"问题解决","weight":25},{"label":"沟通协作","weight":15},{"label":"驱动力","weight":15},{"label":"文化匹配","weight":15}],"assumptions":["只会接需求、不会自己定义问题","实验做完了不复盘，结论不可复用。"],"pendingCount":0},"raw":"增长组目前只有 1 位产品经理，注册转化这条线暂时空缺，目标是在 2027 年 Q1 把链路跑起来。\n负责注册到激活链路的转化优化，基于数据定位流失环节并提出实验方案\n搭建增长实验的评估口径，与数据分析同学对齐指标定义\n推进实验上线与复盘，输出可复用的方法论\n3 年以上互联网产品经验，有增长或转化相关项目经历\n本科及以上学历\n熟练使用 SQL，能自己取数\n英语可作为工作语言\n具备良好的沟通能力与团队合作精神\n有过从 0 到 1 搭建实验平台的经验优先\n自己写过小工具或脚本的优先\n预算 25-35K，15 薪，双休","parsed":{"mode":"requirement","facts":{"education":"本科","years":3,"salary":"25-35K","salaryMin":25000,"salaryMax":35000,"languages":["英语"]},"keywords":["SQL","英语"],"description":["负责注册到激活链路的转化优化","搭建增长实验的评估口径","推进实验上线与复盘","输出可复用的方法论"],"requirements":["3 年以上互联网产品经验","本科及以上学历","熟练使用 SQL","英语可作为工作语言","具备良好的沟通能力与团队合作精神"],"bonus":["有过从 0 到 1 搭建实验平台的经验优先","自己写过小工具或脚本的优先"]},"jd":{"text":"【业务介绍】\n我们是一家做效率工具的中小团队，产品面向个人和小团队，靠自然增长和口碑获客。团队 60 人左右，研发为主，没有冗长的审批链，一个想法从提出到上线通常在一周内。\n\n【职位描述】\n1. 负责注册到激活链路的转化优化\n2. 搭建增长实验的评估口径\n3. 推进实验上线与复盘\n4. 输出可复用的方法论\n\n【任职要求】\n1. 能独立负责一条增长实验线，并拿出可量化的结果。\n2. 3 年以上互联网产品经验\n3. 本科及以上学历\n4. 熟练使用 SQL\n5. 英语可作为工作语言\n6. 具备良好的沟通能力与团队合作精神\n\n【加分项】\n1. 有过从 0 到 1 搭建实验平台的经验优先\n2. 自己写过小工具或脚本的优先\n\n【薪酬福利】\n1. 月薪 25-35K，可根据能力与经验一人一议\n2. 六险一金，公积金按全额基数\n3. 每年 10 天带薪年假 + 5 天带薪病假\n4. 每周两天可远程办公\n5. 年度体检与学习基金","sections":{"business":"我们是一家做效率工具的中小团队，产品面向个人和小团队，靠自然增长和口碑获客。团队 60 人左右，研发为主，没有冗长的审批链，一个想法从提出到上线通常在一周内。","description":["负责注册到激活链路的转化优化","搭建增长实验的评估口径","推进实验上线与复盘","输出可复用的方法论"],"requirements":["能独立负责一条增长实验线，并拿出可量化的结果。","3 年以上互联网产品经验","本科及以上学历","熟练使用 SQL","英语可作为工作语言","具备良好的沟通能力与团队合作精神"],"bonus":["有过从 0 到 1 搭建实验平台的经验优先","自己写过小工具或脚本的优先"],"benefits":["月薪 25-35K，可根据能力与经验一人一议","六险一金，公积金按全额基数","每年 10 天带薪年假 + 5 天带薪病假","每周两天可远程办公","年度体检与学习基金"],"missing":[],"notes":["你提到有些条件「看起来加分、实际不看重」：「大厂背景、做过千万级用户产品——我们其实不看重，写进 JD 只会把合适的人挡在门外。」。这些别写进 JD，写了会把合适的人挡在门外。","你标记了这些能力可以入职后培养：「我们的数据仓库和实验平台可以入职后学；但独立设计实验、定义指标必须进来就会。」。检查任职要求里有没有把它们写成硬门槛——写成门槛会把能培养的人挡在门外。","「最不能接受的工作方式：不能接受只做执行、不复盘；也不能接受用「感觉」替代数据。」值得写进 JD。反向描述比正面列要求更能筛掉不对味的人。","「每周两天在成都办公室，其余远程；季度末会有一次封闭复盘，周末加班。」必须写进福利或工作方式部分。隐瞒这些是 offer 阶段反悔的头号原因。","「六个月不达标最可能因为：只会接需求、不会自己定义问题；实验做完了不复盘，结论不可复用。」——这条最好变成一条可验证的任职要求，否则面试里没法提前验证。"]},"lint":[{"section":"requirements","sectionLabel":"任职要求","index":5,"text":"具备良好的沟通能力与团队合作精神","issue":"「良好的」不可验证","hint":"换成能验证的说法：做过什么、能说明哪一段、结果数据是多少。"}]},"bei":{"total":15,"source":{"answersUsed":["m_one_thing","m_failure","m_culture","m_success","m_veto"],"hints":["SQL","英语","3 年以上相关经验","本科背景"],"success":"6 个月内把注册到激活的转化率从 12% 提到 18%，并沉淀出一套能复…"},"questions":[{"id":"professional_1","dimension":"professional","dimensionLabel":"专业能力","text":"请讲一个你亲自操盘过的项目，重点说清楚你本人负责哪一部分、结果数据是多少。尤其说说和「能独立负责一条增长实验线，并拿出可量化的结果」相关的部分。","probes":["当时目标是什么？谁定的？","你具体做了哪些动作？请按时间顺序说。","结果用什么指标衡量？数字是多少？","如果重来一次，哪一环你会改？"],"observe":"能否说出具体指标和自己的贡献边界；把团队成果全算自己头上的，要追问。","bad":"只讲\"参与了\"\"负责过\"，说不出自己的动作和结果数字。","basis":"成功标准：6 个月内把注册到激活的转化率从 12% 提到 18%，并沉淀出一套能复…"},{"id":"professional_2","dimension":"professional","dimensionLabel":"专业能力","text":"讲一次你在「能独立负责一条增长实验线，并拿出可量化的结果」上明显达不到要求、后来怎么处理的经历。","probes":["差距是怎么发现的？","你做了哪些补救动作？","最后结果如何？谁认可了这个结果？","后来有没有形成固定做法？"],"observe":"是否承认差距并给出可验证的补救过程；把失败全推给外部的要追问。","bad":"把问题归咎于需求方、协作方或\"时间不够\"，全程没有自省动作。","basis":""},{"id":"professional_3","dimension":"professional","dimensionLabel":"专业能力","text":"如果只能保一条要求，你希望面试官重点验证哪一条？请用一个你过去做过的案例证明它。","probes":["这条要求对应的真实场景是什么？","案例里你在哪个节点起了决定作用？","有没有反例——你不这么做会怎样？"],"observe":"候选人对核心要求的理解是否和岗位画像一致；不一致时记录分歧点。","bad":"答\"我都符合\"，但举不出具体案例，或回答的要求和岗位核心要求无关。","basis":""},{"id":"problem_1","dimension":"problem","dimensionLabel":"问题解决","text":"讲一个你遇到过的棘手问题：目标、约束条件、你做的取舍，最后的结果。","probes":["当时有哪几种可选方案？","为什么选了这个？放弃了什么？","关键判断依据是什么数据或事实？","结果和预期差多少？"],"observe":"是否明确说出取舍和依据；只讲\"我努力协调\"的属于过程叙述，不是问题解决。","bad":"描述了一堆困难，但说不清自己的判断依据和取舍。","basis":"成功标准：6 个月内把注册到激活的转化率从 12% 提到 18%，并沉淀出一套能复…"}]},"anchors":{"dimensions":[{"key":"professional","label":"专业能力","weight":30,"anchors":{"1":"说不清自己做过什么，举不出可验证的结果数字。","2":"能描述做过的事，但说不清本人贡献边界和结果。","3":"能说清目标、自己的动作和结果，数据基本可信。","4":"在 3 的基础上，能说明关键判断和取舍，结果明显优于常规水平。","5":"在 4 的基础上，形成可复用的方法或标准，能被别人沿用。"}},{"key":"problem","label":"问题解决","weight":25,"anchors":{"1":"遇到问题只描述困难，没有自己的判断和动作。","2":"能给出方案，但说不出为什么选它、放弃了什么。","3":"能说清问题、备选方案、取舍依据和结果。","4":"在模糊信息下仍能做出合理判断，并主动验证关键假设。","5":"能识别别人没看到的风险，推动系统性解决，事后可复盘。"}},{"key":"communication","label":"沟通协作","weight":15,"anchors":{"1":"无法复述对方立场，把分歧归咎于对方\"不懂\"。","2":"能表达自己，但没有确认对方是否理解。","3":"能复述对方诉求，清楚说明自己的让步与底线。","4":"在冲突中推动达成共识，兼顾关系与结果。","5":"主动同步风险与坏消息，带方案沟通，形成稳定协作机制。"}},{"key":"drive","label":"驱动力","weight":15,"anchors":{"1":"只做被要求的事，遇到阻力立即放弃或转嫁。","2":"愿意做额外工作，但动机主要是规避眼前的压力。","3":"主动推动过至少一件非分内的事，并拿到结果。","4":"在阻力下坚持正确方向，能解释坚持的依据。","5":"持续创造超出岗位边界的价值，且取舍标准清晰。"}},{"key":"culture","label":"文化匹配","weight":15,"anchors":{"1":"与岗位明确记录的文化边界直接冲突，本人不认为有问题。","2":"偏好与团队工作方式差异明显，且不可协商。","3":"主要工作方式匹配，差异部分可以协商。","4":"主动适应团队节奏，并在关键点上补位。","5":"成为团队工作方式的正面样本，影响他人。"}}]},"agenda":{"title":"产品经理（增长方向）","blocks":[{"time":"5 分钟","title":"对齐标准","detail":"复述「产品经理（增长方向）」的五个必答问题和否决线。有未答关键项的，先补完再评人。"},{"time":"6 分钟","title":"分歧案例：周明远","detail":"加权分 3.85 / 2.9，最大分差 0.95。请两位面试官各讲一条行为证据，不看对方的评语。"},{"time":"4 分钟","title":"边界案例：周明远","detail":"均分 3.38，处在可要可不要的区间。请对照锚定表逐维确认，不凭整体印象。"},{"time":"3 分钟","title":"否决项复核（1 人）","detail":"孙以宁。确认否决证据是否具体、是否和岗位边界一致。"},{"time":"5 分钟","title":"沉淀到本地问题库","detail":"这次反复追问才问出来的问题，确认后加入第三层问题库；下次同岗位族直接复用。"}]},"reference":{"notes":["联系人由候选人提供；联系前先取得候选人明确同意，并说明只用于本次岗位评估。","只问与岗位胜任相关的事实和行为，不问婚育、健康、宗教、年龄、籍贯等与岗位无关的信息。","记录时用「谁、何时、做了什么、结果如何」，不要写「我觉得他……」这类主观判断。","背调信息只作为辅助证据，和面试表现冲突时要回来复核，不能直接当结论。"],"flagged":0,"questions":[{"id":"tpl_1","text":"他在你团队里负责的具体工作是哪一块？请举一个他主导的项目。","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_2","text":"这个项目里他本人的贡献是什么？结果有没有可衡量的数据？","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_3","text":"他最擅长的三项能力是什么？请各配一个具体例子。","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_4","text":"他明显不擅长或需要支持的地方是什么？团队当时怎么处理的？","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_5","text":"他和同事/合作方发生过分歧吗？最后是怎么推进的？","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_6","text":"他在压力下交付的状态怎么样？请举一次紧急任务的例子。","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_7","text":"如果再合作一次，你会在哪些事情上提前和他对齐？","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_8","text":"他是否有过需要复核的行为记录（如数据造假、严重违约）？请只答事实。","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}}],"screenDemo":{"input":"请问她结婚了吗？有没有孩子？","result":{"ok":false,"level":"high","hits":[{"word":"结婚","type":"婚育状况","suggestion":"这项与岗位能力无关，建议删掉，改问「这段时间的工作安排是否稳定」。"},{"word":"孩子","type":"家庭状况","suggestion":"删除。改问「往返办公地点的通勤安排」。"}]}}},"scoring":{"summary":{"candidates":3,"boundaryCases":1,"dividedCases":1,"vetoCases":1},"groups":[{"candidateName":"周明远","count":2,"avg":3.38,"spread":0.95,"anyVeto":false,"consistency":{"level":"insufficient","text":"只有 2 位面试官评分，只呈现原始分布，不给一致性结论。"},"byDim":[{"key":"problem","label":"问题解决","values":[4,2],"spread":2},{"key":"professional","label":"专业能力","values":[4,3],"spread":1}],"reviews":[{"interviewer":"张敏 · 一面","weighted":3.85,"grade":"B","scores":[{"label":"专业能力","score":4},{"label":"问题解决","score":4},{"label":"沟通协作","score":3},{"label":"驱动力","score":4},{"label":"文化匹配","score":4}],"evidence":"主导过注册流程改版，把首日激活从 9% 提到 14%；能说清楚实验怎么排、为什么先做这一步。"},{"interviewer":"李哲 · 二面","weighted":2.9,"grade":"C","scores":[{"label":"专业能力","score":3},{"label":"问题解决","score":2},{"label":"沟通协作","score":3},{"label":"驱动力","score":3},{"label":"文化匹配","score":4}],"evidence":"增长方法论清楚，但对「实验失败后怎么办」答得偏笼统，只说了会复盘。"}]},{"candidateName":"林舒窈","count":2,"avg":4.22,"spread":0.15,"anyVeto":false,"consistency":{"level":"insufficient","text":"只有 2 位面试官评分，只呈现原始分布，不给一致性结论。"},"byDim":[{"key":"professional","label":"专业能力","values":[5,4],"spread":1},{"key":"drive","label":"驱动力","values":[4,5],"spread":1}],"reviews":[{"interviewer":"张敏 · 一面","weighted":4.3,"grade":"A","scores":[{"label":"专业能力","score":5},{"label":"问题解决","score":4},{"label":"沟通协作","score":4},{"label":"驱动力","score":4},{"label":"文化匹配","score":4}],"evidence":"从 0 到 1 搭过实验平台，讲得出指标口径怎么统一；离职原因也交代得清楚。"},{"interviewer":"李哲 · 二面","weighted":4.15,"grade":"B","scores":[{"label":"专业能力","score":4},{"label":"问题解决","score":4},{"label":"沟通协作","score":4},{"label":"驱动力","score":5},{"label":"文化匹配","score":4}],"evidence":"对结果负责的意识强，追问了两次都能给出具体数字。"}]},{"candidateName":"孙以宁","count":1,"avg":3,"spread":0,"anyVeto":true,"consistency":{"level":"insufficient","text":"只有 1 位面试官评分，只呈现原始分布，不给一致性结论。"},"byDim":[{"key":"professional","label":"专业能力","values":[3],"spread":0},{"key":"problem","label":"问题解决","values":[3],"spread":0}],"reviews":[{"interviewer":"张敏 · 一面","weighted":3,"grade":"REJECT","scores":[{"label":"专业能力","score":3},{"label":"问题解决","score":3},{"label":"沟通协作","score":3},{"label":"驱动力","score":3},{"label":"文化匹配","score":3}],"evidence":"简历写「提升转化 30%」，追问后说不清分母和统计口径，前后对不上。"}]}]},"bundle":{"blocks":115,"markdownHead":"# 产品经理（增长方向） · 面试工具包\n\n生成时间：2026/12/8 11:35:02\n\n岗位族：product　部门：产品部　招聘人数：2\n\n## 一、岗位决策卡\n\n开招状态：可开招　澄清进度：100%\n\n### 五个必答问题\n\nQ：这个岗位是新设、替补，还是扩编？\n\nA：新设岗位。增长组目前只有 1 名产品经理，注册转化这条线没人负责。\n\nQ：这个人入职 6 个月后，做到什么程度算成功？\n\nA：6 个月内把注册到激活的转化率从 12% 提到 18%，并沉淀出一套能复用的实验流程。\n\nQ：如果 6 个月后不达标，最可能的原因是什么？\n\nA：只会接需求、不会自己定义问题；实验做完了不复盘，结论不可复用。\n\nQ：所有要求里，如果只能保一条，你保哪条？\n"}}</script>
+<!-- demo:end -->
+  </div>
+</section>
+
+<!-- ===== 设计原则 ===== -->
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">原则</span>
+      <h2>它刻意不做的事。</h2>
+      <p>工具的价值有一半来自「不替你编」。</p>
+    </div>
+    <div class="principle">
+      <div><i>01</i><b>规则取内容</b><span>学历、年限、薪资、语言等硬事实由代码抽取，不靠模型猜。</span></div>
+      <div><i>02</i><b>AI 只改表达</b><span>把内部备忘改写成对外文案，条件不增不减，可展开对照规则草稿核对。</span></div>
+      <div><i>03</i><b>unknown 是产出</b><span>抽不出来说明需求本身不清楚，答不上来就留空并进待确认清单。</span></div>
+      <div><i>04</i><b>数据不出本机</b><span>没有云数据库、没有账号、没有遥测；模型调用由你主动配置。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 隐私 ===== -->
+<section class="sec" id="privacy">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">隐私</span>
+      <h2>数据不出本机。</h2>
+      <p>招聘数据是候选人最敏感的信息之一，所以它默认不上云。</p>
+    </div>
+    <div class="grid4">
+      <article class="card"><h3>本机存储</h3><p>岗位、候选人、评分只写本地 <code>data.json</code>，单文件原子写入，不上传。</p></article>
+      <article class="card"><h3>离线授权</h3><p>Ed25519 签名，程序只内置公钥，验签不需要联网、不需要服务器。</p></article>
+      <article class="card"><h3>模型可选</h3><p>不配 API Key 也能用：需求抽取、澄清、决策卡、规则版 JD 都正常，只有 JD 文案美化会跳过。</p></article>
+      <article class="card"><h3>敏感字段隔离</h3><p>姓名、手机、性别、年龄被标记为敏感字段，导入后不进入分析与 AI 上下文。</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 限制 ===== -->
+<section class="sec alt" id="limits">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">限制</span>
+      <h2>当前已知的限制。</h2>
+      <p>先说清楚，比让你踩坑之后再发现要好。</p>
+    </div>
+    <div class="limits">
+      <div><b>漏斗存在幸存者偏差</b><span>源数据没有「淘汰前阶段」列时，已淘汰者无法归位，漏斗只按在流程中的人算。界面会显式提示，补一列即可还原。</span></div>
+      <div><b>存储是单文件 JSON</b><span>千人级候选人无压力，万人级需要换 SQLite。仓储层已做接口隔离，替换不影响上层。</span></div>
+      <div><b>评分只能程序内录入</b><span>暂不支持把历史评分 Excel 导进来。</span></div>
+      <div><b>单机单进程</b><span>不做多用户并发写，同时开两个实例会互相覆盖。</span></div>
+      <div><b>没有自动更新</b><span>升级需要重新分发安装包。</span></div>
+      <div><b>安装包平台</b><span>目前提供 macOS Apple Silicon 安装包；Windows x64 可构建，暂未随内测分发。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 试用 ===== -->
+<section class="sec" id="trial">
+  <div class="wrap">
+    <div class="trial">
+      <h2>内测中，按需签发授权码。</h2>
+      <p>在 GitHub 提 Issue 即可，说明使用场景与平台。无需注册，也不收邮箱。授权按有效期控制，可选绑定设备。</p>
+      <div class="trial-actions">
+        <a class="btn primary" href="#trial" data-dl>下载 macOS 版 <small>Apple Silicon</small></a>
+        <a class="btn ghost" href="https://github.com/QSCF6-live/hire-insight-site/issues/new?title=%E7%94%B3%E8%AF%B7%E8%AF%95%E7%94%A8&body=%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9A%0A%E5%B9%B3%E5%8F%B0%EF%BC%88Apple%20Silicon%20%2F%20Windows%20x64%EF%BC%89%EF%BC%9A%0A%E5%9B%A2%E9%98%9F%E8%A7%84%E6%A8%A1%E4%B8%8E%E5%B2%97%E4%BD%8D%E7%B1%BB%E5%9E%8B%EF%BC%9A" target="_blank" rel="noopener">申请授权码</a>
+        <a class="btn ghost" href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="trial-meta">
+        <span>macOS Apple Silicon</span><span>Windows x64 暂未分发</span><span>离线激活</span><span>数据只存本机</span>
+      </div>
+      <p class="dl-note" id="dlNote"></p>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-inner">
-      <div class="foot-brand">
-        <img src="assets/icon.png" alt="" width="24" height="24">
-        <div><b>招聘分析与面试工具包</b><small>HIRE INSIGHT</small></div>
-      </div>
-      <div class="foot-meta">
-        <span>本地运行 · 无云服务 · 无遥测</span>
-        <a href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">GitHub</a>
-        <span>© 2026</span>
-      </div>
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <b style="color:var(--text)">招聘分析与面试工具包</b> · HIRE INSIGHT<br>
+      本地运行 · 无云服务 · 无遥测
     </div>
-    <p class="foot-note">本站为静态页面，不加载第三方脚本、字体或统计代码。</p>
+    <div>
+      <a href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="#top">回到顶部</a> · © 2026
+    </div>
+    <div style="flex-basis:100%">本站为静态页面，不加载第三方脚本、字体或统计代码。界面截图来自程序真实界面，数据为演示用示例。</div>
   </div>
 </footer>
 
 <script>
+/* ===== 下载链接：发布 GitHub Release 后把下面改成实际地址（留空则提示「暂未发布」） ===== */
+var DOWNLOAD_MAC = '';
+
 (function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var head = document.getElementById('siteHead');
-
-  function onScroll(){
-    if (!head) return;
-    head.classList.toggle('scrolled', window.scrollY > 8);
-  }
-  onScroll();
+  var nav = document.getElementById('nav');
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if (reduce || !('IntersectionObserver' in window)) {
-    els.forEach(function (el) { el.classList.add('in'); });
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+  });
+
+  /* 下载按钮 */
+  var dlButtons = document.querySelectorAll('[data-dl]');
+  var dlNote = document.getElementById('dlNote');
+  if (DOWNLOAD_MAC) {
+    dlButtons.forEach(function (b) {
+      b.setAttribute('href', DOWNLOAD_MAC);
+      b.setAttribute('target', '_blank');
+      b.setAttribute('rel', 'noopener');
+    });
   } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
+    dlButtons.forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        dlNote.textContent = 'macOS 安装包尚未发布到公开下载，请先申请授权码，我们按平台单独发放。';
+        document.getElementById('trial').scrollIntoView({ behavior: 'smooth' });
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    els.forEach(function (el) { io.observe(el); });
+    });
   }
 
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.head-nav a'));
-  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
-  if ('IntersectionObserver' in window && sections.length) {
-    var navIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach(function (a) {
-          a.setAttribute('aria-current', a.getAttribute('href') === '#' + entry.target.id ? 'true' : 'false');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(function (s) { navIo.observe(s); });
-  }
+  /* ===== 材料示例：读取注入的演示数据 ===== */
+  var el = document.getElementById('demo-data');
+  var data = null;
+  try { data = el ? JSON.parse(el.textContent) : null; } catch (err) { data = null; }
+  if (!data) return;
+
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  };
+  var set = function (id, html) { var p = document.getElementById('panel-' + id); if (p) p.innerHTML = html; };
+
+  /* 决策卡 */
+  (function () {
+    var c = data.card;
+    var html = '<div class="doc-head"><h3>' + esc(data.job.title) + ' · 岗位决策卡</h3>'
+      + '<span class="meta">' + esc(data.job.dept) + ' · 招聘 ' + esc(data.job.headcount) + ' 人</span>'
+      + '<span class="pill">澄清 ' + esc(data.progress.percent) + '% · 可开招</span></div>';
+    html += '<div class="doc-grid">';
+    html += '<div class="doc-block"><h4>五个必答问题</h4><ol>'
+      + c.mustAnswer.map(function (q) {
+        return '<li>' + esc(q.text) + '<div class="q">答：' + esc(q.value) + '</div></li>';
+      }).join('') + '</ol></div>';
+    html += '<div class="doc-block"><h4>否决线</h4><ol>'
+      + c.vetoes.map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('')
+      + '</ol><h4 style="margin-top:16px">待验证假设</h4><ol>'
+      + c.assumptions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('')
+      + '</ol></div>';
+    html += '</div>';
+    html += '<div class="doc-block" style="margin-top:14px"><h4>五维权重（合计 100%）</h4><div class="weight">'
+      + c.dimensions.map(function (d) {
+        return '<div><b>' + esc(d.label) + '</b><i><u style="width:' + Number(d.weight) + '%"></u></i><em>' + esc(d.weight) + '%</em></div>';
+      }).join('') + '</div></div>';
+    html += '<div class="callout info">可开招的门槛是「5 个关键问题答完 + 整体澄清 ≥ 70%」。这份画像待确认 ' + esc(c.pendingCount) + ' 条。</div>';
+    set('card', html);
+  })();
+
+  /* 招聘 JD */
+  (function () {
+    var text = String(data.jd.text || '');
+    var blocks = text.split(/\n(?=【)/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var html = '<div class="doc-head"><h3>' + esc(data.job.title) + ' · 招聘 JD</h3>'
+      + '<span class="meta">由「需求条件 + 澄清答案 + 公司信息」合成</span>'
+      + '<span class="pill">五段结构</span></div>';
+    blocks.forEach(function (b) {
+      var m = b.match(/^【(.+?)】\n?([\s\S]*)$/);
+      if (!m) return;
+      var title = m[1];
+      var body = m[2].trim();
+      html += '<div class="jd-sec"><h4>' + esc(title) + '</h4>';
+      if (/^\d+\./.test(body)) {
+        var items = body.split('\n').map(function (l) { return l.replace(/^\d+\.\s*/, '').trim(); }).filter(Boolean);
+        html += '<ol>' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ol>';
+      } else {
+        html += '<p>' + esc(body) + '</p>';
+      }
+      html += '</div>';
+    });
+    var hits = (data.jd.lint || []);
+    if (hits.length) {
+      html += '<div class="callout"><b>空话检测标出 ' + hits.length + ' 处：</b>'
+        + hits.map(function (h) {
+          return '<div style="margin-top:6px">「' + esc(h.text) + '」——' + esc(h.issue) + '。' + esc(h.hint) + '</div>';
+        }).join('') + '</div>';
+    } else {
+      html += '<div class="callout ok">空话检测通过：任职要求里没有不可验证的表述。</div>';
+    }
+    html += '<div class="callout info">规则层负责取对内容，AI 只负责把内部备忘改写成对外文案，不允许新增或删除事实条件。</div>';
+    set('jd', html);
+  })();
+
+  /* BEI 题库 */
+  (function () {
+    var html = '<div class="doc-head"><h3>' + esc(data.job.title) + ' · BEI 题库</h3>'
+      + '<span class="meta">共 ' + esc(data.bei.total) + ' 题 · 用了 ' + esc(data.bei.source.answersUsed.length) + ' 条画像答案</span>'
+      + '<span class="pill">五维各 3 题</span></div>';
+    html += '<div class="callout info" style="margin-top:16px">本题库的验证目标：<b>' + esc(data.bei.source.success || '') + '</b></div>';
+    data.bei.questions.forEach(function (q, i) {
+      html += '<div class="qcard" style="margin-top:12px"><div class="qhead"><span class="tag">' + esc(q.dimensionLabel)
+        + '</span>第 ' + (i + 1) + ' 题</div><div class="qtext">' + esc(q.text) + '</div><ul class="probes">'
+        + (q.probes || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('')
+        + '</ul><div class="two"><div><b>观察点</b>' + esc(q.observe) + '</div><div><b>不合格回答</b>' + esc(q.bad) + '</div></div>'
+        + (q.basis ? '<div class="q" style="margin-top:10px;font-size:12px;color:var(--faint)">依据：' + esc(q.basis) + '</div>' : '')
+        + '</div>';
+    });
+    html += '<div class="callout info">题目可以逐题改、删、加自定义题，改完保存到本地。</div>';
+    set('bei', html);
+  })();
+
+  /* 五维锚定表 */
+  (function () {
+    var d = data.anchors.dimensions[0];
+    var html = '<div class="doc-head"><h3>' + esc(data.job.title) + ' · 五维锚定表</h3>'
+      + '<span class="meta">5 维 × 5 级 · 可逐格编辑</span>'
+      + '<span class="pill">权重 ' + esc(d.weight) + '%</span></div>';
+    html += '<div class="anchor-table">';
+    [1, 2, 3, 4, 5].forEach(function (n) {
+      html += '<div class="anchor-row"><b>' + n + ' 分</b><div>' + esc(d.anchors[n] || '') + '</div></div>';
+    });
+    html += '</div>';
+    html += '<div class="doc-grid" style="margin-top:16px">'
+      + data.anchors.dimensions.slice(1).map(function (x) {
+        return '<div class="doc-block"><h4>' + esc(x.label) + ' · 权重 ' + esc(x.weight) + '%</h4><div class="val" style="font-size:13px;color:var(--muted)">'
+          + esc(x.anchors[3] || '') + '</div><div class="q">3 分标准示例</div></div>';
+      }).join('') + '</div>';
+    html += '<div class="callout info">把「沟通能力强」翻译成 1-5 分的具体行为，解决「凭感觉否人」。</div>';
+    set('anchor', html);
+  })();
+
+  /* 背调清单 */
+  (function () {
+    var r = data.reference;
+    var html = '<div class="doc-head"><h3>' + esc(data.job.title) + ' · 背调辅助清单</h3>'
+      + '<span class="meta">白名单模板 + 岗位画像</span>'
+      + '<span class="pill">' + (r.flagged ? esc(r.flagged) + ' 题含敏感词' : '全部通过敏感词检查') + '</span></div>';
+    html += '<div class="doc-block" style="margin-top:16px"><h4>流程提示（发给联系人前先看一遍）</h4><ol>'
+      + r.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ol></div>';
+    html += '<ul class="ref-list">'
+      + r.questions.map(function (q) {
+        return '<li>' + esc(q.text) + '<span>' + esc(q.origin) + '</span></li>';
+      }).join('') + '</ul>';
+    var sd = r.screenDemo;
+    if (sd && sd.result && sd.result.hits && sd.result.hits.length) {
+      html += '<div class="callout"><b>敏感词实时扫描示例</b><div style="margin-top:6px">输入：「' + esc(sd.input) + '」</div>'
+        + sd.result.hits.map(function (h) {
+          return '<div class="hit">⚠ ' + esc(h.type) + '「' + esc(h.word) + '」：' + esc(h.suggestion) + '</div>';
+        }).join('') + '</div>';
+    }
+    html += '<div class="callout info">这是建议式辅助，不是第三方背调，也不是法律授权。联系人由候选人提供，联系前先取得同意。</div>';
+    set('reference', html);
+  })();
+
+  /* 评分与校准 */
+  (function () {
+    var s = data.scoring;
+    var html = '<div class="doc-head"><h3>' + esc(data.job.title) + ' · 评分与校准</h3>'
+      + '<span class="meta">' + esc(s.summary.candidates) + ' 位候选人 · 分歧 ' + esc(s.summary.dividedCases)
+      + ' · 否决 ' + esc(s.summary.vetoCases) + '</span><span class="pill">加权评分</span></div>';
+    s.groups.forEach(function (g) {
+      html += '<div class="doc-block" style="margin-top:16px"><h4>' + esc(g.candidateName) + ' · ' + esc(g.count)
+        + ' 人评分 · 均分 ' + esc(g.avg) + ' · 分差 ' + esc(g.spread) + '</h4>';
+      html += '<div class="table-wrap"><table class="mini-table"><thead><tr><th>面试官</th>'
+        + (g.reviews[0] ? g.reviews[0].scores.map(function (x) { return '<th>' + esc(x.label) + '</th>'; }).join('') : '')
+        + '<th>加权</th><th>评级</th></tr></thead><tbody>'
+        + g.reviews.map(function (r) {
+          return '<tr><td>' + esc(r.interviewer) + '</td>'
+            + r.scores.map(function (x) { return '<td>' + esc(x.score) + '</td>'; }).join('')
+            + '<td>' + esc(r.weighted) + '</td><td><span class="grade ' + esc(r.grade) + '">'
+            + (r.grade === 'REJECT' ? '否决' : esc(r.grade)) + '</span></td></tr>'
+            + '<tr><td colspan="' + (r.scores.length + 3) + '" style="padding-top:0"><div class="evidence">证据：' + esc(r.evidence) + '</div></td></tr>';
+        }).join('') + '</tbody></table></div>';
+      html += '<div class="callout ' + (g.anyVeto ? '' : 'info') + '" style="margin-top:12px">' + esc(g.consistency.text)
+        + (g.byDim[0] && g.byDim[0].spread > 0 ? '<div style="margin-top:6px">分歧最大维度：' + esc(g.byDim[0].label)
+          + '（分差 ' + esc(g.byDim[0].spread) + '），校准会上优先对照锚点。</div>' : '') + '</div></div>';
+    });
+    if (data.agenda && data.agenda.blocks) {
+      html += '<div class="doc-block" style="margin-top:16px"><h4>校准议程（按分歧度排序，带时间盒）</h4><ol>'
+        + data.agenda.blocks.map(function (b) {
+          return '<li><b>' + esc(b.time) + ' · ' + esc(b.title) + '</b><div class="q">' + esc(b.detail) + '</div></li>';
+        }).join('') + '</ol></div>';
+    }
+    set('scoring', html);
+  })();
+
+  /* 页签切换 */
+  var tabs = document.getElementById('matTabs');
+  tabs.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-tab]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-tab');
+    tabs.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === btn); });
+    ['card', 'jd', 'bei', 'anchor', 'reference', 'scoring'].forEach(function (k) {
+      var p = document.getElementById('panel-' + k);
+      if (p) p.hidden = (k !== id);
+    });
+  });
 })();
 </script>
 </body>
