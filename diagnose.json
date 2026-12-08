@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-07",
-  "latestVersion": "0.1.0",
-  "downloadUrl": "https://qscf6-live.github.io/hire-insight-site/",
-  "releaseNotes": "",
+  "updatedAt": "2026-12-08",
+  "latestVersion": "0.2.0",
+  "downloadUrl": "https://github.com/QSCF6-live/hire-insight-site/releases/tag/v0.2.0",
+  "releaseNotes": "新用户引导与隐私告知；BOSS 智能筛选与官网明细双通道导入、渠道日报、筛选复盘。",
   "recommendedModel": "GLM-4.7-Flash",
   "deprecatedModels": [],
   "notes": [],
