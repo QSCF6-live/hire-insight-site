@@ -13,7 +13,11 @@
       "size": 127456337,
       "sha256": "f38bb1da9840600932bc1ed0cdda6bdd00698b5ada74ef7bf78c651d98ff9d07"
     },
-    "macX64": null,
+    "macX64": {
+      "url": "https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-0.2.0-x64.dmg",
+      "size": 132044669,
+      "sha256": "2e9270fea838998abec6d1ecd3700abef3c31895d4d49f429cdef99b0da501cf"
+    },
     "winX64": {
       "url": "https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-setup-0.2.0.exe",
       "size": 99897042,
