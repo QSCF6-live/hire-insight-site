@@ -582,7 +582,7 @@ footer{margin-top:40px;padding:34px 0 46px;border-top:1px solid var(--line);colo
       <div><b>存储是单文件 JSON</b><span>千人级候选人无压力，万人级需要换 SQLite。仓储层已做接口隔离，替换不影响上层。</span></div>
       <div><b>评分只能程序内录入</b><span>暂不支持把历史评分 Excel 导进来。</span></div>
       <div><b>单机单进程</b><span>不做多用户并发写，同时开两个实例会互相覆盖。</span></div>
-      <div><b>没有自动更新</b><span>升级需要重新分发安装包。</span></div>
+      <div><b>升级要点一下</b><span>程序自己发现新版并在顶栏提示，点一下就把安装包下好并打开；不做静默替换，装不装由你决定。</span></div>
       <div><b>安装包平台</b><span>macOS 为 Apple Silicon（arm64），Windows 为 x64。Intel Mac 暂时装不了，需要另出 x64 包。</span></div>
     </div>
   </div>
@@ -616,7 +616,9 @@ footer{margin-top:40px;padding:34px 0 46px;border-top:1px solid var(--line);colo
       <li class="step"><i>03</i><b>确认说明，填授权码</b><span>首次打开先看数据处理说明并勾选；再粘贴授权码，离线校验即可用。不联网也能装、也能激活。</span></li>
     </ol>
 
-    <p class="flow-note">为什么会被拦：没有购买 Apple Developer 与 Windows 代码签名证书，系统无法确认发布者。上面的 SHA-256 可以核对文件是否完整：<code style="font-size:12px">shasum -a 256 文件名</code>。下载即表示同意《软件许可协议》，数据处理方式见 <a href="#privacy" style="text-decoration:underline">隐私</a> 一节。</p>
+    <p class="flow-note">为什么会被拦：没有购买 Apple Developer 与 Windows 代码签名证书，系统无法确认发布者。上面的 SHA-256 可以核对文件是否完整：<code style="font-size:12px">shasum -a 256 文件名</code>。</p>
+
+    <p class="flow-note">安装包里没有协议页。第一次打开会用一屏说清数据存在哪、什么时候联网，勾选一次就能进；《隐私说明》与《软件许可协议》全文随时在「设置 → 隐私与协议」里查。以后发新版，旧版程序顶栏会出现 <b>v0.2.1 可更新</b>，点进去下载并打开安装包即可，数据不用重新导入。</p>
   </div>
 </section>
 
