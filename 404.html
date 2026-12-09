@@ -9,38 +9,47 @@
 <link rel="icon" type="image/png" href="https://qscf6-live.github.io/hire-insight-site/assets/favicon.png?v=2">
 <style>
 :root{
-  --bg:#f5f2ea;--card:#fffdf8;--surface-2:#ebe6da;--line:rgba(17,24,39,.14);--line-strong:rgba(17,24,39,.24);
-  --text:#111827;--muted:#5f6b7a;--faint:#8b95a4;
-  --accent:#2f6fed;--accent-strong:#1e4fcf;--accent-soft:#e8efff;
+  --bg:#f5f2ea;--card:#fffdf8;--surface-2:#ece7dc;--line:rgba(16,28,51,.14);--line-strong:rgba(16,28,51,.24);
+  --text:#101c33;--muted:#5f6a7a;--faint:#8b95a4;
+  --accent:#2f6fed;--accent-strong:#1e4fcf;--accent-soft:#e9effb;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);
 }
 *{box-sizing:border-box}
 body{
   margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
   background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.8;
   padding:48px 24px;
-  background-image:radial-gradient(900px 480px at 86% -8%,rgba(47,111,237,.11),transparent 62%);
-  background-repeat:no-repeat;
 }
 .card{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px;box-shadow:0 2px 4px rgba(20,28,46,.04),0 14px 34px rgba(20,28,46,.08)}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
 .brand img{width:30px;height:30px;border-radius:8px}
-.brand span{font-size:14.5px;font-weight:650}
-.code{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
-h1{font-weight:700;font-size:clamp(26px,4.4vw,34px);line-height:1.3;margin:10px 0 0;letter-spacing:-.01em}
+.brand span{font-size:14.5px;font-weight:600}
+.code{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--faint)}
+h1{font-weight:700;font-size:clamp(26px,4.4vw,34px);line-height:1.3;margin:10px 0 0;letter-spacing:0}
 p{margin:14px 0 0;color:var(--muted);font-size:15px}
 .rule{height:1px;background:var(--line);margin:26px 0}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 a.btn{
   display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 18px;border-radius:11px;
   font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line-strong);color:var(--text);background:var(--card);
-  transition:background .16s,border-color .16s;
+  transition:background-color .16s var(--ease),border-color .16s var(--ease),transform .12s var(--ease);
 }
 a.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-a.btn:hover{border-color:#b9c8e4;background:var(--surface-2)}
-a.btn.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+
+
+a.btn:active{transform:scale(.985)}
+a.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .note{margin-top:26px;font-size:12px;color:var(--faint)}
+
+@media (hover:hover) and (pointer:fine){
+  a.btn:hover{border-color:#b9c8e4;background:var(--surface-2)}
+  a.btn.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+}
+@media (prefers-reduced-motion:reduce){
+  a.btn:active{transform:none}
+}
 </style>
 </head>
 <body>
