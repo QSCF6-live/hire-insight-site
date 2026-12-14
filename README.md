@@ -20,7 +20,7 @@
 
 ## 技术说明
 
-- 单页 `index.html`，CSS与少量交互脚本全部内联，零第三方字体、脚本和统计代码。
+- 单页 `index.html`，CSS与少量交互脚本全部内联，零第三方字体、脚本和统计代码。材料示例默认显示预览，可展开完整内容；安装步骤收在 `details` 里。折叠只在JS可用时启用。
 - 界面截图在 `assets/shot-*.jpg`，由应用真实界面截图（演示数据）压缩而来；首屏用岗位工作台，局域网区用手机面试间。
 - 材料示例的数据由 `scripts/make-site-demo.js` 用 `electron/core` 的真实模块生成，并通过 `<!-- demo:start -->`/`<!-- demo:end -->` 标记注入 `index.html`；改完示例岗位或答案后重跑该脚本即可。
 - 下载按钮直接指向GitHub Release `v0.2.0` 的安装包；页面上同时展示三个安装包的SHA-256，发布新版本时需同步更新链接、大小、哈希和JSON-LD的 `softwareVersion`。
