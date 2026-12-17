@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>招聘分析与面试工具包｜先把岗位想清楚，再开始招人</title>
-<meta name="description" content="本地招聘决策工具：粘贴一段招聘需求，生成岗位画像、JD、15道BEI面试题、五维评分表和背调清单。两个真实海外运营岗已用这套材料完成面试与终评，数据默认只存本机。">
+<title>招聘分析与面试工具包｜把岗位想清楚，把标准定下来</title>
+<meta name="description" content="本地招聘决策工具：粘贴一段招聘需求，问清条件，生成岗位画像、JD、15道面试题、五维评分表和背调清单。两个真实海外运营岗已用它跑完面试，数据默认只留在本机。">
 <meta name="theme-color" content="#1d5286">
 <link rel="canonical" href="https://qscf6-live.github.io/hire-insight-site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="招聘分析与面试工具包">
-<meta property="og:title" content="招聘分析与面试工具包｜先把岗位想清楚，再开始招人">
-<meta property="og:description" content="把一段招聘需求，变成岗位画像、JD、15道面试题、评分表和背调清单。两个真实海外运营岗已用它跑完一面、二面与终评。">
+<meta property="og:title" content="招聘分析与面试工具包｜把岗位想清楚，把标准定下来">
+<meta property="og:description" content="粘贴一段招聘需求，问清条件，生成岗位画像、JD、15道面试题、评分表和背调清单。数据默认只存在你的电脑里。">
 <meta property="og:url" content="https://qscf6-live.github.io/hire-insight-site/">
 <meta property="og:image" content="https://qscf6-live.github.io/hire-insight-site/assets/social-card.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="招聘分析与面试工具包">
-<meta name="twitter:description" content="先把岗位想清楚，再开始招人。本地运行，默认不上云。">
+<meta name="twitter:description" content="把岗位想清楚，把标准定下来。本地运行，默认不上云。">
 <meta name="twitter:image" content="https://qscf6-live.github.io/hire-insight-site/assets/social-card.png?v=7">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
@@ -27,491 +27,348 @@
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
-  --paper:#f6f2e9; --paper-2:#ece6d9; --surface:#fffdf8;
-  --ink:#111c2e; --ink-2:#2a3648; --muted:#58626f; --faint:#7d8794;
-  --line:rgba(17,28,46,.14); --line-soft:rgba(17,28,46,.08);
-  --blue:#1f56d6; --blue-deep:#1a47b8; --blue-soft:#e8eefb; --blue-line:#cbd8f4; --blue-light:#bcd0ff;
-  --danger:#a3342a;
-  --navy:#152a45; --navy-2:#1c3554;
-  --max:1200px;
-  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
-  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --paper:#f5f2ea; --paper-2:#ece7dc; --surface:#fffdf8;
+  --ink:#101c33; --ink-2:#1b2a44; --muted:#5f6a7a; --faint:#8b95a4;
+  --line:rgba(16,28,51,.14); --line-soft:rgba(16,28,51,.08);
+  --blue:#2f6fed; --blue-deep:#1e4fcf; --blue-soft:#e9effb;
+  --blue-light:#a9c4ff; --white-soft:#f7faff; --danger:#a3342a;
+  --hero:#1d5286; --hero-2:#1a4777;
+  --radius:22px; --max:1180px;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --ease:cubic-bezier(0.22,1,0.36,1);
+  --ease:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-break:strict}
+html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-break:strict}
 h1,h2,h3,h4,p{margin:0}
-h1,h2,h3,h4{line-height:1.2;letter-spacing:0}
+h1,h2,h3,h4{line-height:1.18;letter-spacing:0}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
-button{font:inherit}
+button{font:inherit;color:inherit}
 ul,ol{margin:0;padding:0;list-style:none}
-code{font-family:var(--mono);font-size:.9em;background:rgba(17,28,46,.06);border:1px solid var(--line-soft);border-radius:4px;padding:1px 5px}
+code{font-family:var(--mono);font-size:.9em;background:rgba(17,24,39,.06);border:1px solid var(--line-soft);border-radius:5px;padding:1px 5px}
 ::selection{background:#bcd0ff;color:var(--ink)}
-.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 32px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 28px}
 .skip{position:absolute;left:-9999px;top:10px;z-index:99;background:#fff;color:#111;padding:10px 16px;border-radius:8px}
-.skip:focus{left:16px}
-:focus-visible{outline:2px solid var(--blue-deep);outline-offset:3px}
+.skip:focus{left:14px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 [hidden]{display:none!important}
-.ic{display:inline-block;width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
 
 /* ===== 顶栏 ===== */
-.nav{position:fixed;left:0;right:0;top:0;z-index:60;color:#fff;transition:background-color .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease)}
+.nav{position:sticky;top:0;z-index:60;color:#fff;background:var(--hero);transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);border-bottom:1px solid transparent}
 .nav-in{height:72px;display:flex;align-items:center;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand img{width:32px;height:32px;border-radius:8px;flex:none}
-.brand b{display:block;font-size:15px;font-weight:600;line-height:1.3;white-space:nowrap}
-.brand small{display:block;font:11px/1.3 var(--mono);letter-spacing:0;color:rgba(255,255,255,.6);margin-top:2px}
-.nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
-.nav-links a{font-size:14px;color:rgba(255,255,255,.74);padding:8px 12px;border-radius:8px;transition:color .16s var(--ease),background-color .16s var(--ease)}
-.nav-cta{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:10px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand img{width:32px;height:32px;border-radius:9px;flex:none}
+.brand b{display:block;font-size:14px;font-weight:600;line-height:1.25;white-space:nowrap}
+.brand small{display:block;font:9px/1.2 var(--mono);letter-spacing:.14em;color:rgba(255,255,255,.58);margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav-links a{font-size:13px;color:rgba(255,255,255,.76);padding:8px 12px;border-radius:8px;transition:color .16s var(--ease),background-color .16s var(--ease)}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-cta{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 18px;border-radius:10px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;transition:background-color .16s var(--ease),color .16s var(--ease),transform .12s var(--ease)}
 .nav-cta:active{transform:scale(.98)}
-.nav-toggle{display:none;width:40px;height:40px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:transparent;color:#fff;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
-.nav-toggle i{display:block;width:16px;height:1.5px;background:currentColor;transition:transform .2s var(--ease)}
-.nav.solid{background:rgba(246,242,233,.94);color:var(--ink);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.nav.solid .brand small{color:var(--faint)}
-.nav.solid .nav-links a{color:var(--muted)}
-.nav.solid .nav-cta{background:var(--blue-deep);color:#fff}
-.nav.solid .nav-toggle{border-color:var(--line);color:var(--ink)}
-.nav.open{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+.nav-toggle{display:none;width:38px;height:38px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:transparent;color:#fff;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.nav-toggle i{display:block;width:16px;height:1.5px;background:currentColor;transition:transform .2s var(--ease),opacity .2s}
+.nav.scrolled{background:rgba(245,242,234,.95);color:var(--ink);border-bottom-color:var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav.scrolled .brand small{color:var(--faint)}
+.nav.scrolled .nav-links a{color:var(--muted)}
+.nav.scrolled .nav-links a:hover{color:var(--ink);background:rgba(16,28,51,.05)}
+.nav.scrolled .nav-cta{background:var(--blue-deep);color:#fff}
+.nav.scrolled .nav-toggle{border-color:var(--line);color:var(--ink)}
+.nav.open{background:var(--paper);color:var(--ink);border-bottom-color:var(--line)}
 .nav.open .brand small{color:var(--faint)}
 .nav.open .nav-links a{color:var(--muted)}
 .nav.open .nav-cta{background:var(--blue-deep);color:#fff}
 .nav.open .nav-toggle{border-color:var(--line);color:var(--ink)}
 
 /* ===== 按钮 ===== */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:1px solid transparent;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease),transform .12s var(--ease)}
 .btn:active{transform:scale(.985)}
 .btn.light{background:#fff;color:var(--ink)}
-.btn.ghost-light{background:transparent;color:#e9eef7;border-color:rgba(255,255,255,.28)}
+.btn.ghost-light{background:transparent;color:#e6edf8;border-color:rgba(255,255,255,.3)}
+.btn.ghost-light:hover{background:rgba(255,255,255,.08)}
 .btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-deep)}
 .btn.outline{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn small{font-size:12px;font-weight:500;opacity:.72;margin-left:2px}
-.hero-actions .btn.light{gap:4px}
-.hero-actions .btn.light small{margin-left:0}
+.btn.outline:hover{border-color:var(--ink)}
+.btn small{font-size:11.5px;font-weight:500;opacity:.72;margin-left:2px}
 
 /* ===== Hero ===== */
-.hero{position:relative;background:var(--navy);color:#f3f6fb;padding:128px 0 0;overflow:hidden}
-.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(520px,1.1fr);gap:56px;align-items:center;padding-bottom:56px}
-.hero-copy{max-width:560px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:12px/1.4 var(--mono);letter-spacing:0;color:#9db4d4}
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--blue-light)}
-.hero h1{margin-top:24px;font-family:var(--serif);font-size:clamp(44px,5.4vw,72px);line-height:1.12;letter-spacing:-.01em;font-weight:700;color:#fff}
+.hero{position:relative;background:var(--hero);color:#f7faff;padding:46px 0 54px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 82%)}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.82fr) minmax(560px,1.18fr);gap:48px;align-items:center}
+.hero-copy{padding:14px 0 6px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:11px/1.2 var(--mono);letter-spacing:.02em;color:#a9bfe2}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--blue-light)}
+.hero h1{margin-top:22px;font-size:clamp(44px,5.3vw,70px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
 .hero h1 em{font-style:normal;color:var(--blue-light)}
-.hero-lead{margin-top:24px;max-width:520px;font-size:16px;line-height:1.85;color:#c9d6e8}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:13px;line-height:1.6;color:#a9bcd6}
-.hero-meta span{display:inline-flex;align-items:center;gap:8px}
-.hero-meta span::before{content:"";width:4px;height:4px;border-radius:50%;background:#7fa0cc}
-.hero-stage{position:relative;min-width:0}
-.stage-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;font:12px/1.4 var(--mono);color:#8fa5c4}
-.stage-top b{font-weight:500;color:#c2d2e8}
-.window{border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 24px 48px rgba(4,12,24,.34)}
-.window-bar{display:flex;align-items:center;gap:8px;height:36px;padding:0 16px;background:var(--paper-2);border-bottom:1px solid var(--line)}
-.window-bar i{width:8px;height:8px;border-radius:50%;background:rgba(17,28,46,.22)}
-.window-bar span{flex:1 1 auto;min-width:0;font:12px/1 var(--sans);color:var(--muted);margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.window-bar b{margin-left:auto;font:12px/1 var(--mono);color:var(--blue-deep);font-weight:500}
-.window img{width:100%;display:block}
-.stage-caption{margin-top:12px;font-size:12.5px;line-height:1.7;color:#93a8c4}
-.hero-strip{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.14)}
-.hero-strip .wrap{display:flex;align-items:center;gap:8px 0;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
-.hero-strip span{font:12px/1.2 var(--mono);letter-spacing:0;color:#b7c7dd;padding:0 16px;border-right:1px solid rgba(255,255,255,.14)}
-.hero-strip span:first-child{padding-left:0}
-.hero-strip span:last-child{border-right:0}
-.hero-strip b{color:#f1f5fb;font-weight:500}
+.hero-lead{margin-top:20px;max-width:500px;font-size:16px;line-height:1.75;color:#d1deee}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:12px;color:#b3c5dc}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue-light)}
+
+/* 首屏动效舞台 */
+.hero-stage{min-width:0}
+.stage-cap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font:10.5px/1.2 var(--mono);color:#9cb1d0}
+.stage-cap b{font-weight:500;color:#cad9ee}
+.story{background:var(--surface);color:var(--ink);border:1px solid rgba(255,255,255,.18);border-radius:18px;overflow:hidden;box-shadow:0 26px 54px rgba(8,20,40,.24)}
+.story-bar{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;background:#eef2f8;border-bottom:1px solid var(--line-soft)}
+.story-bar i{width:7px;height:7px;border-radius:50%;background:#c4ccd8}
+.story-bar span{margin-left:8px;font:10.5px/1 var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.story-bar b{margin-left:auto;font:10.5px/1 var(--mono);color:var(--blue-deep);font-weight:500}
+.story-body{position:relative;display:grid;padding:22px 24px 18px;min-height:374px}
+.scene{grid-area:1/1;display:flex;flex-direction:column;opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease),transform .4s var(--ease);pointer-events:none}
+.scene.on{opacity:1;transform:none;pointer-events:auto}
+.scene-label{font:10px/1.2 var(--mono);letter-spacing:.04em;color:var(--blue-deep);margin-bottom:12px}
+.demand-card{padding:18px 18px 16px;border:1px solid var(--line);border-radius:14px;background:#f8f6ef}
+.demand-top{display:flex;align-items:center;gap:8px;font:10px/1.2 var(--mono);color:var(--muted);margin-bottom:10px}
+.demand-top i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.demand-card p{font-size:15px;line-height:1.75;color:var(--ink-2)}
+.demand-card p::after{content:"";display:inline-block;width:1px;height:1em;margin-left:3px;vertical-align:-2px;background:var(--blue);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.demand-tags,.ask-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.demand-tags span,.ask-chips span{padding:5px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep);font-size:11px}
+.scene-hint{display:flex;align-items:center;gap:9px;margin-top:14px;color:var(--muted);font-size:12px}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.ask-card{padding:17px 18px;border:1px solid var(--line);border-radius:14px;background:#f8f6ef}
+.ask-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font:10.5px/1.2 var(--mono);color:var(--muted)}
+.ask-meta b{color:var(--blue-deep);font-weight:600}
+.ask-q{margin-top:13px;font-size:17px;font-weight:650;line-height:1.5}
+.ask-a{margin-top:10px;padding-left:12px;border-left:2px solid var(--blue);font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.ask-chips span{background:#edf1f7;color:var(--muted)}
+.ask-chips span:last-child{background:var(--blue-soft);color:var(--blue-deep)}
+.profile-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.profile-head small{display:block;font:10px/1.2 var(--mono);color:var(--muted);letter-spacing:.02em}
+.profile-head b{display:block;margin-top:4px;font-size:18px}
+.ready{padding:5px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep);font:10.5px/1.2 var(--mono);white-space:nowrap}
+.out-list{display:grid;gap:6px;margin-top:12px}
+.out-list li{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid var(--line-soft);border-radius:10px;background:#fbf9f3;font-size:13px}
+.out-list li i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-style:normal;font-size:10px;flex:none}
+.out-list li small{margin-left:auto;color:var(--muted);font-size:11px}
+.scene-foot{margin-top:11px;color:var(--muted);font:11px/1.5 var(--mono)}
+.story-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:#fbf9f3}
+.story-tab{position:relative;padding:11px 12px 12px;border:0;border-right:1px solid var(--line-soft);background:transparent;text-align:left;cursor:pointer;color:var(--muted)}
+.story-tab:last-child{border-right:0}
+.story-tab b{display:block;font-size:11.5px;font-weight:600;color:var(--ink-2)}
+.story-tab span{display:block;margin-top:2px;font:9.5px/1.2 var(--mono);color:var(--faint)}
+.story-tab.on b{color:var(--blue-deep)}
+.tab-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(16,28,51,.06);overflow:hidden}
+.tab-bar i{display:block;height:100%;width:0;background:var(--blue)}
+.story-tab.on .tab-bar i{animation:grow 5.2s linear forwards}
+.story.paused .story-tab.on .tab-bar i{animation-play-state:paused}
+@keyframes grow{to{width:100%}}
 
 /* ===== 章节 ===== */
-.section{padding:96px 0}
-.kicker{display:inline-flex;align-items:center;gap:12px;font:12px/1.4 var(--mono);letter-spacing:0;color:var(--blue-deep)}
-.kicker::before{content:"";width:20px;height:1px;background:currentColor}
-.section h2{margin-top:16px;font-family:var(--serif);font-size:clamp(32px,3.8vw,48px);line-height:1.22;letter-spacing:-.01em;font-weight:700;max-width:860px}
-.section-head{max-width:860px}
-.section-head > p{margin-top:16px;max-width:620px;font-size:16px;line-height:1.8;color:var(--muted)}
-.split-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(260px,.7fr);gap:48px;align-items:end;max-width:none}
-.split-head h2{margin-top:16px}
-.split-head > p{margin:0 0 4px;font-size:16px;line-height:1.85;color:var(--muted)}
-.small-note{margin-top:32px;font-size:13px;color:var(--faint)}
+.section{padding:82px 0}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:11px/1.2 var(--mono);letter-spacing:.04em;color:var(--blue-deep)}
+.kicker::before{content:"";width:22px;height:1px;background:currentColor}
+.section h2{margin-top:14px;font-size:clamp(30px,3.8vw,48px);line-height:1.14;letter-spacing:-.02em;font-weight:700;max-width:860px}
+.section-head{max-width:820px}
+.section-head p{margin-top:14px;max-width:620px;color:var(--muted);font-size:15.5px}
+.head-row{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:34px}
+.head-row .section-head{max-width:680px}
+.head-row>p{max-width:360px;margin:0 0 4px;color:var(--muted);font-size:14px}
 
-/* ===== 是什么 ===== */
-.what{background:var(--paper)}
-.fact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
-.fact{border-top:1px solid var(--line);padding-top:20px}
-.fact .n{font:12px/1.4 var(--mono);letter-spacing:0;color:var(--blue-deep);font-variant-numeric:tabular-nums}
-.fact h3{margin-top:16px;font-size:19px;line-height:1.5;font-weight:600}
-.fact p{margin-top:8px;font-size:15px;line-height:1.8;color:var(--muted)}
+/* reveal */
+.js .fx{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .fx.in{opacity:1;transform:none}
+.js .fx[data-delay="1"]{transition-delay:.08s}
+.js .fx[data-delay="2"]{transition-delay:.16s}
 
-/* ===== 问题 ===== */
-.problem{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.problem-list{margin-top:40px;border-top:1px solid var(--line)}
-.problem-row{display:grid;grid-template-columns:48px minmax(0,560px) minmax(0,1fr);gap:32px;align-items:start;padding:24px 0;border-bottom:1px solid var(--line-soft)}
-.problem-row .num{font:12px/1.6 var(--mono);color:var(--faint);padding-top:4px;font-variant-numeric:tabular-nums}
-.problem-row h3{font-size:19px;line-height:1.5;font-weight:600}
-.problem-row .pain{margin-top:8px;font-size:15px;line-height:1.8;color:var(--muted)}
-.problem-row .fix{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.8;color:var(--ink-2);max-width:420px}
-.problem-row .fix b{display:inline-block;flex:none;font:12px/1.6 var(--sans);font-weight:600;color:var(--blue-deep);border:1px solid var(--blue-line);background:var(--blue-soft);border-radius:6px;padding:0 8px;margin-top:2px;white-space:nowrap}
-.problem-row .fix span{display:block}
+/* 三张亮点卡 */
+.why{background:var(--paper)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.fcard{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:22px;display:flex;flex-direction:column;min-height:365px}
+.fvis{height:172px;border-radius:14px;background:#f2eee4;border:1px solid var(--line-soft);padding:16px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.fcard h3{margin-top:18px;font-size:22px;letter-spacing:-.02em}
+.fcard p{margin-top:9px;color:var(--muted);font-size:14px;line-height:1.72}
+.chip{padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.5;border:1px solid var(--line)}
+.chip-bad{background:#fff;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(163,52,42,.55)}
+.chip-good{background:var(--blue-soft);border-color:#cfdcf7;color:var(--ink);font-weight:600}
+.chip-good b{color:var(--blue-deep)}
+.vis-arrow{font:12px/1 var(--mono);color:var(--blue-deep);padding-left:4px}
+.js .fcard:not(.in) .chip-bad{opacity:0;transform:translateY(8px)}
+.js .fcard:not(.in) .chip-good{opacity:0;transform:translateX(-10px)}
+.js .fcard:not(.in) .score-row,.js .fcard:not(.in) .diff-pill{opacity:0;transform:translateY(8px)}
+.js .fcard .chip,.js .fcard .score-row,.js .fcard .diff-pill{transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.js .fcard.in .chip-bad{opacity:.68;transform:none}
+.js .fcard.in .chip-good{opacity:1;transform:none;transition-delay:.3s}
+.score-row{display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--ink-2)}
+.score-row>span{width:28px;color:var(--muted)}
+.dots{display:flex;gap:4px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid #b8c4d6;background:#fff}
+.dots i.on{background:var(--blue);border-color:var(--blue)}
+.score-row b{margin-left:auto;font:10.5px/1 var(--mono);color:var(--blue-deep)}
+.diff-pill{align-self:flex-start;padding:5px 9px;border-radius:999px;background:#fff1e8;color:#9a4520;font-size:10.5px;border:1px solid #f1d4c2}
+.mini-phone{width:96px;margin:0 auto;padding:8px 7px 9px;border:1.5px solid var(--ink);border-radius:16px;background:#fff}
+.mp-bar{width:28px;height:3px;border-radius:99px;background:var(--ink);opacity:.3;margin:0 auto 8px}
+.mini-phone span{display:block;text-align:center;font-size:9px;color:var(--muted)}
+.mp-dots{display:flex;justify-content:center;gap:4px;margin:9px 0 10px}
+.mp-dots i{width:10px;height:10px;border-radius:50%;background:var(--blue-soft);border:1px solid #c8d5ee}
+.mp-dots i:nth-child(-n+4){background:var(--blue);border-color:var(--blue)}
+.mp-btn{display:block;text-align:center;padding:5px 0;border-radius:6px;background:var(--ink);color:#fff;font-size:8.5px}
+.phone-side{display:none}
+.note-line{margin-top:20px;color:var(--muted);font-size:12px}
 
-/* ===== 怎么用 ===== */
-.how{background:var(--paper)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:1px solid var(--line)}
-.step{padding:24px 24px 0 0;border-right:1px solid var(--line-soft)}
-.step:last-child{border-right:0;padding-right:0}
-.step .n{font:12px/1.4 var(--mono);letter-spacing:0;color:var(--blue-deep);font-variant-numeric:tabular-nums}
-.step h3{margin-top:16px;font-size:18px;line-height:1.5;font-weight:600}
-.step p{margin-top:8px;font-size:14.5px;line-height:1.8;color:var(--muted);max-width:230px}
-.transform{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.18fr) 40px minmax(0,1.15fr);gap:12px;align-items:stretch;margin-top:40px;padding:24px;background:var(--paper-2);border:1px solid var(--line);border-radius:20px}
-.t-note,.t-profile{display:flex;flex-direction:column;justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
-.t-note small,.t-profile small{display:block;font:12px/1.4 var(--sans);letter-spacing:0;color:var(--faint)}
-.t-note b{display:block;margin-top:8px;font-size:15px;line-height:1.6;font-weight:600}
-.t-note em{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--faint)}
-.t-profile{border-left:3px solid var(--blue-deep)}
-.t-profile b{display:block;margin-top:8px;font-size:16px;font-weight:600;letter-spacing:0;color:var(--ink)}
-.t-profile .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.t-profile .tags span{font-size:12px;line-height:1.4;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
-.t-profile .ready{margin-top:12px;font:12px/1.4 var(--mono);color:var(--blue-deep);font-variant-numeric:tabular-nums}
-.t-arrow{display:grid;place-items:center;color:var(--faint)}
-.t-arrow .ic{width:20px;height:20px}
-.t-out{display:flex;flex-wrap:wrap;gap:8px;align-content:center;min-width:0}
-.t-out span{font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+/* 真实界面 */
+.demo{background:#fffdf8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.demo-shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;align-items:start}
+.demo-tabs{display:grid;gap:8px}
+.demo-tab{display:flex;align-items:flex-start;gap:11px;padding:14px 15px;border:1px solid transparent;border-radius:14px;background:transparent;text-align:left;cursor:pointer;transition:background-color .18s var(--ease),border-color .18s var(--ease)}
+.demo-tab:hover{background:rgba(16,28,51,.035)}
+.demo-tab.on{background:var(--blue-soft);border-color:#cfdcf7}
+.demo-tab .n{font:10px/1.4 var(--mono);color:var(--faint)}
+.demo-tab b{display:block;font-size:14px;color:var(--ink)}
+.demo-tab small{display:block;margin-top:3px;font-size:11px;color:var(--muted);line-height:1.5}
+.demo-tab.on .n,.demo-tab.on b{color:var(--blue-deep)}
+.shot-frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 42px rgba(16,28,51,.09)}
+.shot-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 13px;background:#f3efe5;border-bottom:1px solid var(--line)}
+.shot-bar i{width:7px;height:7px;border-radius:50%;background:#c7c2b7}
+.shot-bar span{margin-left:8px;font:10px/1 var(--mono);color:var(--muted)}
+.shot-bar b{margin-left:auto;font:10px/1 var(--mono);color:var(--blue-deep);font-weight:500}
+.shot-panel{display:none}
+.shot-panel.on{display:block}
+.shot-panel img{width:100%;height:auto}
+.shot-cap{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.6}
 
-/* ===== 材料 ===== */
-@media (min-width:821px){.out-tabs{position:sticky;top:96px}}
-.outputs{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.outputs-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.7fr);gap:52px;align-items:end}
-.outputs-head h2{margin-top:16px}
-.outputs-head > p{margin-bottom:4px;font-size:16px;line-height:1.85;color:var(--muted)}
-.out-shell{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start;margin-top:40px}
-.out-tabs{display:flex;flex-direction:column;gap:4px}
-.out-tab{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;width:100%;padding:12px 16px;border:1px solid transparent;border-radius:10px;background:transparent;text-align:left;cursor:pointer;color:var(--ink-2);transition:background-color .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease)}
-.out-tab .n{grid-row:1 / span 2;font:12px/1.6 var(--mono);color:var(--faint);padding-top:2px;font-variant-numeric:tabular-nums}
-.out-tab b{font-size:15px;font-weight:600;letter-spacing:0;line-height:1.5}
-.out-tab small{display:block;margin-top:2px;font-size:13px;line-height:1.6;color:var(--muted)}
-.out-tab.on{background:var(--surface);border-color:var(--line);color:var(--ink);box-shadow:inset 3px 0 0 var(--blue-deep)}
-.out-tab.on .n{color:var(--blue-deep)}
-.out-tab.on small{color:var(--muted)}
-.out-preview{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.preview-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 24px;background:var(--paper);border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.4;color:var(--muted)}
-.preview-bar b{color:var(--ink);font-weight:600}
-.preview-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--blue-deep);flex:none}
-.preview-bar .right{margin-left:auto;color:var(--faint)}
-.out-panel{padding:24px 28px 28px}
-.out-panel-viewport{position:relative}
-.js .out-panel-viewport{--out-preview-h:400px;max-height:var(--out-preview-h);overflow:hidden}
-.js .out-preview.is-expanded .out-panel-viewport{max-height:none;overflow:visible}
-.js .out-panel-viewport::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(to bottom,rgba(255,253,248,0),var(--surface) 88%);pointer-events:none;transition:opacity .16s var(--ease)}
-.js .out-preview.is-expanded .out-panel-viewport::after{opacity:0}
-.out-preview-foot{display:none}
-.js .out-preview-foot{display:flex;align-items:center;justify-content:center;border-top:1px solid var(--line-soft);background:var(--paper)}
-.out-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:0 20px;border:0;background:transparent;color:var(--ink-2);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.out-toggle .chev{width:16px;height:16px;color:var(--faint);transition:transform .18s var(--ease)}
-.out-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+/* 真实案例 */
+.cases{background:var(--paper-2)}
+.case-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.case-stats div{padding:20px 18px;border-right:1px solid var(--line)}
+.case-stats div:last-child{border-right:0}
+.case-stats b{display:block;font-family:var(--mono);font-size:clamp(32px,4vw,50px);line-height:1;font-weight:600;letter-spacing:-.04em;color:var(--blue-deep)}
+.case-stats span{display:block;margin-top:8px;color:var(--muted);font-size:12px}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.case-card{padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.case-tag{display:inline-flex;padding:5px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep);font-size:10.5px}
+.case-card h3{margin-top:14px;font-size:21px;line-height:1.4;letter-spacing:-.02em}
+.case-card p{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.75}
+.case-foot{margin-top:17px;color:var(--muted);font-size:13px}
+.case-foot b{color:var(--ink)}
+.handoff{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:26px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.handoff p{font-size:14px;color:var(--muted)}
+.handoff b{color:var(--ink)}
+.h-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--blue-deep);white-space:nowrap}
+.h-link:hover{text-decoration:underline;text-underline-offset:4px}
 
-/* 材料内文 */
-.doc-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
-.doc-head h3{font-size:19px;font-weight:600;letter-spacing:0;line-height:1.5}
-.doc-head .meta{font-size:13px;color:var(--muted)}
-.pill{display:inline-flex;align-items:center;border:1px solid var(--blue-line);background:var(--blue-soft);color:var(--blue-deep);font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;line-height:1.6}
-.doc-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px}
-.doc-block h4,.anchor-feature h4,.jd-block h4,.qcard h4{font-size:13px;line-height:1.5;letter-spacing:0;color:var(--muted);font-weight:600}
-.qa{display:flex;flex-direction:column;gap:0;margin-top:8px}
-.qa li{padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:14px;line-height:1.7}
-.qa li:last-child{border-bottom:0}
-.qa .q{font-weight:600}
-.qa .a{margin-top:4px;color:var(--muted);font-size:13.5px;line-height:1.75}
-.plain{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.plain li{font-size:13.5px;line-height:1.75;color:var(--ink-2);padding-left:16px;position:relative}
-.plain li::before{content:"";position:absolute;left:0;top:.85em;width:6px;height:1px;background:var(--faint)}
-.weight{margin-top:12px;display:flex;flex-direction:column;gap:8px}
-.weight > div{display:grid;grid-template-columns:72px minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:13px;color:var(--muted)}
-.weight b{color:var(--ink-2);font-weight:600}
-.weight i{display:block;height:6px;background:var(--paper-2);border-radius:3px;overflow:hidden}
-.weight u{display:block;height:100%;background:var(--blue-deep);border-radius:3px;text-decoration:none}
-.weight em{font-style:normal;text-align:right;font:12px/1.4 var(--mono);color:var(--faint);font-variant-numeric:tabular-nums}
-.callout{margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--paper);border:1px solid var(--line-soft);font-size:13px;line-height:1.8;color:var(--muted)}
-.callout b{color:var(--ink-2)}
-.callout.info{background:var(--paper);border-color:var(--line);border-left:2px solid var(--blue-deep);color:var(--ink-2)}
-.callout.ok{background:var(--paper);border-color:var(--line);color:var(--muted)}
-.callout .hit{margin-top:4px;color:var(--danger)}
-.jd-block{margin-top:16px}
-.jd-block h4{margin-bottom:8px}
-.jd-block p{font-size:14px;line-height:1.85;color:var(--ink-2)}
-.jd-block ol{display:flex;flex-direction:column;gap:4px;padding-left:20px;list-style:decimal;font-size:14px;line-height:1.8;color:var(--ink-2)}
-.qcard{margin-top:16px;padding:16px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface)}
-.qhead{display:flex;align-items:center;gap:8px;font:12px/1.4 var(--mono);color:var(--faint)}
-.qhead .tag{font:12px/1.4 var(--sans);font-weight:600;color:var(--blue-deep);background:var(--blue-soft);border-radius:6px;padding:2px 6px}
-.qtext{margin-top:8px;font-size:14.5px;line-height:1.75;font-weight:600}
-.probes{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding-left:20px;list-style:disc;font-size:13.5px;line-height:1.7;color:var(--muted)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
-.two > div{font-size:13px;line-height:1.7;color:var(--muted)}
-.two b{display:block;font-size:13px;color:var(--ink-2);margin-bottom:2px;font-weight:600}
-.anchor-feature{margin-top:4px}
-.anchor-list{margin-top:8px;display:flex;flex-direction:column;gap:0}
-.anchor-list > div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;line-height:1.7;color:var(--muted)}
-.anchor-list > div:last-child{border-bottom:0}
-.anchor-list b{font:12px/1.8 var(--mono);color:var(--blue-deep);font-weight:500}
-.anchor-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.anchor-mini > div{padding:12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface)}
-.anchor-mini h5{margin:0;font-size:13.5px;font-weight:600}
-.anchor-mini p{margin-top:4px;font-size:13px;line-height:1.7;color:var(--muted)}
-.anchor-mini span{display:inline-block;margin-top:4px;font:12px/1.4 var(--mono);color:var(--faint)}
-.ref-list{display:flex;flex-direction:column;gap:0;margin-top:12px;border-top:1px solid var(--line-soft)}
-.ref-list li{display:flex;gap:12px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;line-height:1.7;color:var(--ink-2)}
-.ref-list span{flex:none;font-size:12px;color:var(--faint);padding-top:3px}
-.score-block{padding:16px 0;border-top:1px solid var(--line-soft)}
-.score-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.score-head b{font-size:14.5px;font-weight:600}
-.score-head span{font:12px/1.4 var(--mono);color:var(--faint);font-variant-numeric:tabular-nums}
-.reviews{margin-top:8px;display:flex;flex-direction:column;gap:8px}
-.review{display:grid;grid-template-columns:112px 80px minmax(0,1fr);gap:12px;align-items:start;font-size:13.5px;line-height:1.7;color:var(--muted)}
-.review b{color:var(--ink-2);font-weight:600}
-.review .grade{justify-self:start;font:12px/1.4 var(--mono);border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:transparent;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.review .grade.A{background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue-deep)}
-.review .grade.C{color:var(--muted)}
-.review .grade.REJECT{border-color:#e3c4c0;color:var(--danger)}
-.review p{margin:0}
-.agenda{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.agenda ul{margin-top:8px}
-.agenda li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:6px 0;font-size:13.5px;line-height:1.7;color:var(--muted)}
-.agenda b{color:var(--ink-2);font-weight:600}
-.agenda span{font:12px/1.9 var(--mono);color:var(--blue-deep)}
+/* 本地与手机 */
+.local{background:#13213a;color:#f4f7fb}
+.local .kicker{color:#a9c4ff}
+.local h2{color:#fff}
+.local .lead{margin-top:14px;max-width:480px;color:#c9d4e4;font-size:15px;line-height:1.75}
+.local-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:60px;align-items:center}
+.checklist{display:grid;gap:10px;margin-top:22px}
+.checklist li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#dbe4f0;line-height:1.65}
+.checklist li::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;margin-top:1px;background:rgba(169,196,255,.16);color:#b7cdff;font-size:10px}
+.phone-wrap{display:flex;flex-direction:column;align-items:center}
+.phone{width:210px;height:430px;border-radius:30px;border:7px solid #e9eef6;background:#fff;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.28)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.phone-tag{margin-top:11px;font:10px/1.2 var(--mono);color:#8fa4c1}
+.local-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
+.local-stats div{padding:18px 18px 20px;border-right:1px solid rgba(255,255,255,.14)}
+.local-stats div:last-child{border-right:0}
+.local-stats b{display:block;font:600 20px/1.2 var(--mono);color:#fff;letter-spacing:-.02em}
+.local-stats span{display:block;margin-top:8px;color:#a9b7ca;font-size:12px;line-height:1.55}
 
-/* ===== 真实案例 ===== */
-.cases{background:var(--paper)}
-.cases .split-head{align-items:start}
-.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-top:48px}
-.case-card{border-top:2px solid var(--ink);padding-top:24px}
-.case-tag{display:block;font-size:13px;font-weight:600;color:var(--blue-deep)}
-.case-card h3{margin-top:8px;font-size:21px;line-height:1.5;font-weight:600}
-.case-line{margin-top:16px;font-size:15px;line-height:1.85;color:var(--muted)}
-.case-line b{display:inline-block;min-width:48px;margin-right:4px;color:var(--ink);font-weight:600}
-.case-result{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;line-height:1.85;color:var(--ink-2)}
-.case-result b{font-weight:600;color:var(--ink)}
-.case-stats{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
-.case-stats span{font-size:14px;color:var(--muted)}
-.case-stats b{font-size:24px;color:var(--ink);margin-right:6px;font-weight:600;font-family:var(--mono);letter-spacing:-.01em}
-.case-foot{max-width:840px;margin-top:24px;font-size:15px;line-height:1.85;color:var(--muted)}
+/* 下载 */
+.download{background:var(--paper)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 14px}
+.steps3 div{padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.steps3 span{font:10px/1.2 var(--mono);color:var(--blue-deep)}
+.steps3 b{display:block;margin-top:8px;font-size:14px}
+.steps3 p{margin-top:4px;font-size:12px;color:var(--muted);line-height:1.6}
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dl-card{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:flex;flex-direction:column}
+.dl-card .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.dl-card .top b{font-size:16px}
+.dl-card .top span{font:10px/1.2 var(--mono);color:var(--muted)}
+.dl-note{margin:9px 0 15px;color:var(--muted);font-size:12px;line-height:1.6;min-height:38px}
+.dl-card .btn{width:100%}
+.dl-meta{margin-top:10px;font:9px/1.5 var(--mono);color:var(--faint);word-break:break-all}
+.install-details{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.install-details summary{padding:14px 16px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);list-style:none}
+.install-details summary::-webkit-details-marker{display:none}
+.install-details summary::after{content:"+";float:right;color:var(--blue-deep);font-family:var(--mono)}
+.install-details[open] summary::after{content:"−"}
+.details-body{padding:0 16px 15px;color:var(--muted);font-size:12px;line-height:1.75}
+.details-body p+p{margin-top:8px}
+.trial{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:16px;padding:19px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.trial b{font-size:14px}
+.trial p{margin-top:4px;color:var(--muted);font-size:12px}
+.trial-actions{display:flex;gap:10px;flex:none}
+.trial-actions .btn{min-height:42px;padding:0 17px;font-size:13px}
+.version-line{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font:10.5px/1.4 var(--mono);color:var(--muted)}
+.version-line b{color:var(--ink)}
 
-/* ===== 交接到筛选程序 ===== */
-.handoff-sec{padding-top:0}
-.handoff{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:24px 32px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--blue-deep);border-radius:16px}
-.h-main{min-width:0}
-.h-kicker{display:block;font-size:13px;font-weight:600;color:var(--blue-deep);margin-bottom:4px}
-.handoff b{display:block;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.5}
-.handoff p{margin:0;font-size:14px;line-height:1.8;color:var(--muted);max-width:58ch;text-wrap:pretty}
-.h-link{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;background:var(--blue-deep);color:#fff;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:background-color .16s var(--ease)}
-.h-link:hover{background:#163ba0}
-.h-link .ic{stroke-width:1.5}
-
-/* ===== 局域网 ===== */
-.lan{background:var(--paper);padding-top:0}
-.lan-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:48px;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:center}
-.lan-card .kicker{color:var(--blue-deep)}
-.lan-card h2{color:var(--ink);font-size:clamp(32px,3.6vw,44px)}
-.lan-card .lead{max-width:540px;margin-top:16px;font-size:16px;line-height:1.8;color:var(--muted)}
-.lan-list{display:flex;flex-direction:column;gap:0;margin-top:24px;max-width:540px}
-.lan-list li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line-soft);font-size:14px;line-height:1.7;color:var(--ink-2)}
-.lan-list li::before{content:"";flex:none;width:6px;height:6px;margin-top:.7em;border-radius:50%;background:var(--blue-deep)}
-.phone-stage{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
-.phone{width:250px;padding:8px;border-radius:36px;background:var(--paper-2);border:1px solid var(--line);box-shadow:0 16px 40px rgba(17,28,46,.12)}
-.phone img{width:100%;border-radius:28px;display:block}
-.phone-note{position:static;max-width:240px;background:var(--paper);color:var(--ink);border:1px solid var(--line-soft);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.6}
-.phone-note b{display:block;font-size:13px;margin-bottom:2px}
-
-/* ===== 隐私 ===== */
-.privacy{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.privacy .kicker{color:var(--blue-deep)}
-.privacy h2{color:var(--ink)}
-.privacy .lead{max-width:620px;margin-top:16px;font-size:16px;line-height:1.85;color:var(--muted)}
-.privacy-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:32px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper)}
-.privacy-stat{padding:20px 24px}
-.privacy-stat + .privacy-stat{border-left:1px solid var(--line)}
-.privacy-stat b{display:block;font:500 clamp(24px,2.6vw,32px)/1.2 var(--mono);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
-.privacy-stat span{display:block;margin-top:4px;font-size:13px;line-height:1.6;color:var(--muted);font-weight:400}
-.privacy-more{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-.privacy-more summary{color:var(--ink-2);font-size:14px}
-.privacy-more summary .chev{color:var(--faint)}
-.privacy-more .details-body{color:var(--muted)}
-.privacy-note{margin-top:16px;font-size:13px;color:var(--faint)}
-
-/* ===== 适合谁 ===== */
-.fit{background:var(--paper)}
-.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px}
-.fit-col{padding-top:20px;border-top:2px solid var(--ink)}
-.fit-col.no{border-top-color:var(--line)}
-.fit-col h3{font-size:15px;letter-spacing:0;font-weight:600}
-.fit-col.no h3{color:var(--muted)}
-.fit-col ul{margin-top:12px}
-.fit-col li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:15px;line-height:1.7}
-.fit-col li .ic{width:18px;height:18px;margin-top:.2em;color:var(--blue-deep)}
-.fit-col.no li{color:var(--muted)}
-.fit-col.no li .ic{color:var(--faint)}
-
-/* ===== 下载 ===== */
-.download{background:var(--surface);border-top:1px solid var(--line)}
-.download-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.7fr);gap:48px;align-items:end}
-.download-head h2{margin-top:16px}
-.download-head > p{margin-bottom:4px;font-size:16px;line-height:1.85;color:var(--muted)}
-.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.dl-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--surface)}
-.dl-card .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.dl-card .top b{font-size:17px}
-.dl-card .top span{font:12px/1.4 var(--mono);color:var(--faint);white-space:nowrap}
-.dl-note{margin-top:8px;font-size:13.5px;line-height:1.7;color:var(--muted);min-height:44px}
-.dl-card .btn{width:100%;margin-top:16px}
-.dl-meta{margin-top:auto;padding-top:16px;font:11px/1.6 var(--mono);color:var(--faint);word-break:break-all}
-.install-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border-top:1px solid var(--line)}
-.install-steps > div{padding:20px 24px 0 0;border-right:1px solid var(--line-soft)}
-.install-steps > div:last-child{border-right:0}
-.install-steps span{font:12px/1.4 var(--mono);color:var(--blue-deep)}
-.install-steps b{display:block;margin-top:8px;font-size:15px;font-weight:600}
-.install-steps p{margin-top:4px;font-size:13.5px;line-height:1.7;color:var(--muted)}
-.install-details{margin-top:24px}
-.install-details .install-steps{margin-top:16px;border-top:1px solid var(--line-soft)}
-.install-details .details-body{margin-top:16px;border-top:1px solid var(--line-soft);padding-top:16px}
-details{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
-summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink-2);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary .chev{color:var(--faint);transition:transform .18s var(--ease)}
-details[open] summary .chev{transform:rotate(180deg)}
-.details-body{padding-top:12px;font-size:13.5px;line-height:1.8;color:var(--muted)}
-.details-body p + p{margin-top:8px}
-.details-body code{font-size:12.5px;word-break:break-all}
-.trial{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:32px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
-.trial b{font-size:16px;font-weight:600}
-.trial p{margin-top:4px;font-size:13.5px;line-height:1.7;color:var(--muted)}
-.trial-actions{display:flex;flex-wrap:wrap;gap:12px;flex:none}
-.trial-actions .btn{min-height:40px;font-size:14px;padding:0 16px}
-.version-line{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:20px;font:12px/1.4 var(--mono);color:var(--faint)}
-.version-line b{color:var(--ink-2);font-weight:500}
-
-/* ===== 页脚 ===== */
-footer{background:var(--paper);color:var(--muted);padding:40px 0 48px;border-top:1px solid var(--line)}
-.foot-in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.foot-brand{color:var(--ink);font-size:14px;font-weight:600}
-.foot-brand small{display:block;margin-top:2px;font:11px/1.3 var(--mono);letter-spacing:0;color:var(--faint);font-weight:400}
-.foot-links{display:flex;flex-wrap:wrap;gap:20px;font-size:13px}
+footer{padding:34px 0 40px;border-top:1px solid var(--line);background:var(--paper)}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
+.foot-brand{font-size:13px;font-weight:600}
+.foot-brand small{display:block;margin-top:2px;font:9px/1.2 var(--mono);letter-spacing:.14em;color:var(--faint)}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px;margin-left:auto;font-size:12px;color:var(--muted)}
 .foot-links a:hover{color:var(--ink)}
-.foot-note{flex-basis:100%;padding-top:16px;border-top:1px solid var(--line-soft);font-size:12.5px;line-height:1.7;color:var(--faint)}
+.foot-note{flex-basis:100%;color:var(--faint);font-size:11px;line-height:1.6}
 
-/* ===== 动效 ===== */
-@keyframes heroRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero-copy > *,.hero-stage{animation:heroRise .42s var(--ease) both}
-.hero h1{animation-delay:.04s}.hero-lead{animation-delay:.08s}.hero-actions{animation-delay:.12s}.hero-meta{animation-delay:.16s}.hero-stage{animation-delay:.1s}
-
-/* ===== 响应式 ===== */
-@media (max-width:1040px){
-  .hero-in{grid-template-columns:1fr;gap:40px;padding-top:16px}
-  .hero-copy{max-width:720px}
+@media (max-width:1080px){
+  .hero-in{grid-template-columns:1fr;gap:30px}
+  .hero-copy{max-width:660px}
   .hero-stage{max-width:760px}
-  .hero h1{font-size:clamp(46px,8vw,72px)}
-  .fact-grid{gap:24px}
-  .problem-row{grid-template-columns:48px minmax(0,1fr)}
-  .problem-row .fix{grid-column:2}
-  .lan-card{grid-template-columns:1fr 250px;padding:40px}
-  .lan-card .phone{width:220px}
-  .out-shell{grid-template-columns:260px minmax(0,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid .fcard:last-child{grid-column:1/-1;min-height:0}
+  .fgrid .fcard:last-child .fvis{display:none}
+  .local-grid{grid-template-columns:1fr 280px;gap:36px}
 }
 @media (max-width:820px){
-  .wrap{padding:0 24px}
-  .handoff{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 20px}
-  .h-link{width:100%;justify-content:center}
-  .nav-in{height:64px}
-  .nav-links{display:flex;position:absolute;top:64px;left:0;right:0;margin:0;padding:8px 24px 16px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px);transition:opacity .18s var(--ease),transform .18s var(--ease),visibility .18s}
-  .nav.open .nav-links{visibility:visible;opacity:1;pointer-events:auto;transform:none}
-  .nav-links a{padding:12px 8px;color:var(--muted)}
-  .nav-cta{display:none}
-  .nav-toggle{display:flex;margin-left:auto}
-  .nav.open .nav-toggle i:first-child{transform:translateY(3.25px) rotate(45deg)}
-  .nav.open .nav-toggle i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
-  .section{padding:72px 0}
-  .split-head,.outputs-head,.download-head{grid-template-columns:1fr;gap:16px}
-  .outputs-head > p,.download-head > p,.split-head > p{max-width:600px}
-  .fact-grid{grid-template-columns:1fr;gap:24px;margin-top:40px}
-  .fact{padding-top:16px}
-  .case-grid{grid-template-columns:1fr;gap:32px;margin-top:32px}
-  .case-card h3{font-size:19px}
-  .case-stats{gap:4px 24px}
-  .case-stats b{font-size:20px}
-  .problem-list{margin-top:32px}
-  .problem-row{grid-template-columns:1fr;gap:8px;padding:20px 0}
-  .problem-row .num{padding-top:0}
-  .problem-row .fix{grid-column:auto;margin-top:4px}
-  .steps{grid-template-columns:1fr 1fr;border-top:0;margin-top:32px}
-  .step{border-top:1px solid var(--line);border-right:1px solid var(--line-soft);padding:20px 20px 20px 0}
-  .step:nth-child(2n){border-right:0;padding-right:0}
-  .step h3{font-size:16px}
-  .transform{grid-template-columns:1fr;gap:8px;padding:16px}
-  .t-arrow{transform:rotate(90deg);min-height:24px}
-  .out-shell{grid-template-columns:1fr;gap:16px}
-  .out-tabs{display:flex;flex-direction:row;gap:8px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .out-tabs::-webkit-scrollbar{display:none}
-  .out-tab{flex:0 0 auto;display:flex;align-items:center;gap:8px;width:auto;padding:8px 12px;border:1px solid var(--line);background:var(--surface);border-radius:8px}
-  .out-tab .n{display:none}
-  .out-tab b{font-size:13px;white-space:nowrap}
-  .out-tab small{display:none}
-  .out-tab.on{box-shadow:none;background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue-deep)}
-  .out-panel{padding:20px}
-  .js .out-panel-viewport{--out-preview-h:320px}
-  .doc-grid{grid-template-columns:1fr;gap:24px}
-  .anchor-mini{grid-template-columns:1fr}
-  .review{grid-template-columns:1fr 72px;gap:4px 12px}
-  .review p{grid-column:1 / -1}
-  .two{grid-template-columns:1fr}
-  .lan,.download{padding-bottom:72px}
-  .lan-card{grid-template-columns:1fr;padding:32px 24px;border-radius:20px;gap:24px}
-  .lan-card .phone{width:220px}
-  .phone-note{max-width:100%}
-  .privacy-stats{grid-template-columns:1fr;margin-top:24px}
-  .privacy-stat{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:12px;padding:16px}
-  .privacy-stat + .privacy-stat{border-left:0;border-top:1px solid var(--line)}
-  .privacy-stat b{font-size:22px}
-  .privacy-stat span{margin-top:0}
-  .fit-grid{grid-template-columns:1fr;gap:32px;margin-top:32px}
+  .nav{position:sticky}
+  .nav-links{display:none;position:absolute;left:18px;right:18px;top:68px;flex-direction:column;align-items:stretch;gap:2px;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 20px 44px rgba(16,28,51,.16)}
+  .nav-links.open{display:flex}
+  .nav-links a{color:var(--muted);padding:11px 12px}
+  .nav-toggle{display:flex}
+  .nav-cta{margin-left:auto}
+  .hero{padding-top:32px}
+  .demo-shell{grid-template-columns:1fr;gap:16px}
+  .demo-tabs{grid-template-columns:repeat(3,1fr);gap:6px}
+  .demo-tab{padding:10px;display:block}
+  .demo-tab small{display:none}
+  .case-stats{grid-template-columns:repeat(2,1fr)}
+  .case-stats div:nth-child(2){border-right:0}
+  .case-stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .case-grid{grid-template-columns:1fr}
+  .local-grid{grid-template-columns:1fr;gap:28px}
+  .phone-wrap{order:-1;flex-direction:row;justify-content:flex-start;gap:18px}
+  .phone{width:132px;height:270px;border-width:5px}
+  .local-stats{grid-template-columns:repeat(2,1fr)}
+  .local-stats div:nth-child(2){border-right:0}
+  .local-stats div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14)}
   .dl-grid{grid-template-columns:1fr}
-  .install-steps{grid-template-columns:1fr;border-top:0}
-  .install-steps > div{border-top:1px solid var(--line);border-right:0;padding:16px 0}
-  .trial{align-items:flex-start;flex-direction:column}
-  .trial-actions{width:100%}
-  .trial-actions .btn{flex:1}
+  .steps3{grid-template-columns:1fr}
+  .trial{flex-direction:column;align-items:flex-start}
+  .head-row{flex-direction:column;align-items:flex-start;gap:10px}
 }
-@media (max-width:480px){
-  .hero{padding-top:112px}
-  .hero h1{font-size:40px}
-  .hero-lead{font-size:15px}
-  .hero-actions{flex-direction:column;align-items:stretch}
-  .hero-actions .btn{width:100%}
-  .hero-meta{gap:4px 12px;font-size:12px}
-  .hero-strip span{padding:0 12px;font-size:11px}
-  .out-tab .n{display:none}
-  .out-tab small{display:none}
-  .doc-head h3{font-size:17px}
-  .phone-note{max-width:100%;margin-top:8px}
-  .trial-actions{flex-direction:column}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .section{padding:64px 0}
+  .hero h1{font-size:clamp(38px,11vw,52px)}
+  .fgrid{grid-template-columns:1fr}
+  .fgrid .fcard:last-child{grid-column:auto}
+  .story-body{padding:18px 16px 14px;min-height:440px}
+  .story-tab{padding:10px 8px}
+  .story-tab b{font-size:10.5px}
+  .fgrid .fcard:last-child .fvis{display:flex}
+  .head-row>p{max-width:none}
+  .handoff{flex-direction:column;align-items:flex-start}
+  .fnone{display:none}
+  .trial-actions{flex-wrap:wrap}
+  .foot-links{margin-left:0}
+  .local-stats b{font-size:17px}
 }
-
-@media (hover:hover) and (pointer:fine){
-  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.1)}
-  .nav-cta:hover{background:#e9eef7}
-  .nav.solid .nav-links a:hover{color:var(--ink);background:rgba(17,28,46,.06)}
-  .nav.solid .nav-cta:hover{background:#163ba0}
-  .btn.light:hover{background:#e9eef7}
-  .btn.ghost-light:hover{background:rgba(255,255,255,.1)}
-  .btn.primary:hover{background:var(--blue-deep)}
-  .btn.outline:hover{border-color:var(--ink);background:rgba(17,28,46,.04)}
-  .out-tab:hover{background:rgba(17,28,46,.045)}
-  .out-tab.on:hover{background:var(--surface)}
-  .foot-links a:hover{color:var(--ink)}
-  .out-toggle:hover{background:rgba(17,28,46,.035)}
-  summary:hover{color:var(--ink)}
-}
-
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .hero-copy > *,.hero-stage{animation:none!important;opacity:1!important;transform:none!important}
-  .btn:active,.nav-cta:active{transform:none!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .fx{opacity:1;transform:none}
+  .js .fcard .chip,.js .fcard .score-row,.js .fcard .diff-pill{opacity:1!important;transform:none!important}
+  .story-tab.on .tab-bar i{width:100%}
 }
 </style>
 </head>
@@ -525,11 +382,10 @@ footer{background:var(--paper);color:var(--muted);padding:40px 0 48px;border-top
       <span><b>招聘分析与面试工具包</b><small>HIRE INSIGHT</small></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="主导航">
-      <a href="#what">是什么</a>
-      <a href="#outputs">能做什么</a>
+      <a href="#why">亮点</a>
+      <a href="#demo">界面</a>
       <a href="#cases">真实案例</a>
-      <a href="#how">怎么用</a>
-      <a href="#privacy">隐私</a>
+      <a href="#local">隐私</a>
       <a href="#download">下载</a>
     </nav>
     <a class="nav-cta" href="#download">下载</a>
@@ -539,286 +395,208 @@ footer{background:var(--paper);color:var(--muted);padding:40px 0 48px;border-top
 
 <main id="main">
 
-<!-- ===== Hero ===== -->
+<!-- ===== 首屏 ===== -->
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
       <span class="eyebrow"><i></i>本地招聘决策工具 · macOS/Windows · v0.2.0</span>
-      <h1>先把岗位<br><em>想清楚</em>，<br>再开始招人。</h1>
-      <p class="hero-lead">粘贴一段招聘需求，生成岗位画像、JD、15道面试题、评分表和背调清单。候选人数据默认只留在你的电脑里。</p>
+      <h1>把岗位想清楚<br>把<em>标准</em>定下来</h1>
+      <p class="hero-lead">粘贴一段招聘需求。它帮你问清条件，再把面试要用的材料一次做齐。数据默认只留在你的电脑里。</p>
       <div class="hero-actions">
         <a class="btn light" href="#download">下载桌面版<small>macOS/Windows</small></a>
-        <a class="btn ghost-light" href="#outputs">看它能生成什么 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn ghost-light" href="#why">看看它怎么工作 <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-meta">
-        <span>本地运行</span><span>默认不上云</span><span>不配API Key也能用</span><span>2个真实岗位已跑完</span>
+        <span>本地运行</span><span>默认不上云</span><span>不填API Key也能用</span><span>2个真实岗位已跑完</span>
       </div>
     </div>
+
     <div class="hero-stage">
-      <div class="stage-top"><span>岗位工作台</span><b>一份底稿，四类材料</b></div>
-      <div class="window">
-        <div class="window-bar"><i></i><i></i><i></i><span>产品经理（增长方向） · 岗位画像</span><b>83%可开招</b></div>
-        <img src="assets/shot-jobs.jpg" alt="岗位工作台：需求条件、四步进度、招聘负责人、当前卡点与工作台页签" width="1400" height="752">
+      <div class="stage-cap"><span>产品里的三幕</span><b>需求 → 画像 → 整套材料</b></div>
+      <div class="story" id="story" aria-label="从一段需求到整套材料的动效演示">
+        <div class="story-bar"><i></i><i></i><i></i><span>招聘分析与面试工具包 · 产品经理（增长方向）</span><b>v0.2.0</b></div>
+        <div class="story-body">
+          <div class="scene on" data-scene="0">
+            <span class="scene-label">01 · 粘贴一段需求</span>
+            <div class="demand-card">
+              <div class="demand-top"><i></i>微信里发来的几句话</div>
+              <p>增长组还缺1位产品经理，负责注册到激活的转化。3年以上经验，会SQL，预算25–35K。</p>
+            </div>
+            <div class="demand-tags"><span>3年以上</span><span>会SQL</span><span>25–35K</span><span>负责注册转化</span></div>
+            <div class="scene-hint"><i class="pulse-dot"></i>条件还很粗，先别急着写JD</div>
+          </div>
+          <div class="scene" data-scene="1">
+            <span class="scene-label">02 · 把模糊的条件问清楚</span>
+            <div class="ask-card">
+              <div class="ask-meta"><span>追问 06 / 24</span><b>20 / 24 · 83%</b></div>
+              <p class="ask-q">这个人入职6个月后，做到什么程度算成功？</p>
+              <p class="ask-a">把注册到激活的转化率从12%提到18%，并沉淀一套能复用的实验流程。</p>
+            </div>
+            <div class="ask-chips"><span>答不上来 → 先留空</span><span>自动进待确认清单</span></div>
+          </div>
+          <div class="scene" data-scene="2">
+            <span class="scene-label">03 · 整套材料一起生成</span>
+            <div class="profile-head">
+              <div><small>产品经理（增长方向）</small><b>一份岗位画像</b></div>
+              <span class="ready">83% · 可开招</span>
+            </div>
+            <ul class="out-list">
+              <li><i>✓</i><span>岗位决策卡</span><small>5个必答问题</small></li>
+              <li><i>✓</i><span>招聘JD</span><small>空话会被标出来</small></li>
+              <li><i>✓</i><span>15道面试题</span><small>带追问和坏答案</small></li>
+              <li><i>✓</i><span>五维评分表</span><small>每一档都有行为标准</small></li>
+              <li><i>✓</i><span>背调清单</span><small>敏感问题会被拦下</small></li>
+            </ul>
+            <div class="scene-foot">改一处，后面的JD、题库和评分表跟着变</div>
+          </div>
+        </div>
+        <div class="story-tabs" role="tablist" aria-label="演示步骤">
+          <button class="story-tab on" role="tab" aria-selected="true" data-tab="0"><b>说清条件</b><span>01 / DEMAND</span><i class="tab-bar"><i></i></i></button>
+          <button class="story-tab" role="tab" aria-selected="false" data-tab="1"><b>逐条追问</b><span>02 / CLARIFY</span><i class="tab-bar"><i></i></i></button>
+          <button class="story-tab" role="tab" aria-selected="false" data-tab="2"><b>生成材料</b><span>03 / OUTPUTS</span><i class="tab-bar"><i></i></i></button>
+        </div>
       </div>
-      <p class="stage-caption">需求条件、四步进度、招聘负责人和当前卡点，都在同一页。</p>
-    </div>
-  </div>
-  <div class="hero-strip">
-    <div class="wrap">
-      <span><b>岗位画像</b></span><span><b>JD</b></span><span><b>15道BEI</b></span><span><b>五维锚点</b></span><span><b>评分校准</b></span><span><b>背调清单</b></span>
     </div>
   </div>
 </section>
 
-<!-- ===== 是什么 ===== -->
-<section class="section what" id="what">
+<!-- ===== 亮点 ===== -->
+<section class="section why" id="why">
   <div class="wrap">
-    <div class="split-head">
+    <div class="section-head fx">
+      <span class="kicker">01 / 它解决什么</span>
+      <h2>它不管流程，只管把标准定对。</h2>
+      <p>很多招人问题，不是简历不够多，而是一开始没把「要什么样的人」说清楚。</p>
+    </div>
+    <div class="fgrid">
+      <article class="fcard fx">
+        <div class="fvis fvis-ask" aria-hidden="true">
+          <span class="chip chip-bad">“沟通能力强”</span>
+          <span class="vis-arrow">↓ 追问成能验证的条件</span>
+          <span class="chip chip-good">能独立负责一条增长实验线<br><b>拿得出可量化的结果</b></span>
+        </div>
+        <h3>把话问清楚</h3>
+        <p>「沟通能力强」没法打分。它会追问成能验证的条件：做过什么、做到什么程度、拿得出什么结果。</p>
+      </article>
+      <article class="fcard fx" data-delay="1">
+        <div class="fvis fvis-score" aria-hidden="true">
+          <div class="score-row"><span>一面</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><b>4分</b></div>
+          <div class="score-row"><span>二面</span><div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><b>2分</b></div>
+          <span class="diff-pill">分差2档 → 单独上校准议程</span>
+        </div>
+        <h3>大家评的是同一套</h3>
+        <p>面试官问同一类题、按同一张表打分，还要写清证据。分差太大，单独摆出来复核，不被平均掉。</p>
+      </article>
+      <article class="fcard fx" data-delay="2">
+        <div class="fvis fvis-phone" aria-hidden="true">
+          <div class="mini-phone">
+            <i class="mp-bar"></i><span>候选人 A · 仅本场</span>
+            <div class="mp-dots"><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="mp-btn">提交评分</span>
+          </div>
+        </div>
+        <h3>手机打开就能评</h3>
+        <p>面试官不用装软件。同一个Wi-Fi打开链接，只看到这一场资料，提交后自动回传到你的电脑。</p>
+      </article>
+    </div>
+    <p class="note-line fx">适合1–3人的HR团队，或第一次把招聘流程搭起来的负责人。</p>
+  </div>
+</section>
+
+<!-- ===== 真实界面 ===== -->
+<section class="section demo" id="demo">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="section-head fx">
+        <span class="kicker">02 / 界面长什么样</span>
+        <h2>打开就是这个样子。</h2>
+      </div>
+      <p class="fx" data-delay="1">三张都是程序真实界面，不是概念图。</p>
+    </div>
+    <div class="demo-shell fx" data-delay="1">
+      <div class="demo-tabs" role="tablist" aria-label="界面截图">
+        <button class="demo-tab on" role="tab" aria-selected="true" data-panel="jobs"><span class="n">01</span><span><b>岗位工作台</b><small>一段需求、一份画像，进度和卡点都在一页。</small></span></button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-panel="scoring"><span class="n">02</span><span><b>评分校准</b><small>五维打分、必填证据，分差自动汇总。</small></span></button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-panel="export"><span class="n">03</span><span><b>导出材料</b><small>Markdown、Word、PDF一键导出。</small></span></button>
+      </div>
       <div>
-        <span class="kicker">01/这是什么</span>
-        <h2>不是ATS。<br>是招聘前的决策工作台。</h2>
-      </div>
-      <p>它不跟踪流程，也不做人才库。它只处理招聘前最容易含糊的一段：岗位到底要什么，面试问什么，分怎么打。</p>
-    </div>
-    <div class="fact-grid">
-      <article class="fact">
-        <span class="n">01</span>
-        <h3>先把标准定下来</h3>
-        <p>24个澄清问题，把「3年增长经验」拆成能验证的条件。答不上来就留空，进待确认清单。</p>
-      </article>
-      <article class="fact">
-        <span class="n">02</span>
-        <h3>把材料一次做齐</h3>
-        <p>JD、15道BEI题、五维锚点、评分表、背调清单，共用一份岗位画像。改一处，后面跟着变。</p>
-      </article>
-      <article class="fact">
-        <span class="n">03</span>
-        <h3>把判断留在本机</h3>
-        <p>默认不接云端数据库。只有你主动开局域网面试间，单场资料才在可信Wi-Fi内可见。</p>
-      </article>
-    </div>
-    <p class="small-note">适合1–3人的招聘团队，或第一次把招聘流程搭起来的负责人。</p>
-  </div>
-</section>
-
-<!-- ===== 问题 ===== -->
-<section class="section problem" id="problem">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">02/你现在的招人现场</span>
-      <h2>问题通常不在简历，<br>在面试之前。</h2>
-    </div>
-    <div class="problem-list">
-      <article class="problem-row">
-        <span class="num">01</span>
-        <div>
-          <h3>需求在微信里，JD靠复制粘贴</h3>
-          <p class="pain">条件碎成几句，发出去才发现谁都不合适。</p>
-        </div>
-        <div class="fix"><b>软件里</b><span>先澄清成岗位画像，再生成JD；空话会被标出来。</span></div>
-      </article>
-      <article class="problem-row">
-        <span class="num">02</span>
-        <div>
-          <h3>面试官各问各的，回来各打各的分</h3>
-          <p class="pain">「沟通能力强」在每个人心里都是不同分数。</p>
-        </div>
-        <div class="fix"><b>软件里</b><span>同一套15道题、同一张五维锚点表，评分必须写行为证据。</span></div>
-      </article>
-      <article class="problem-row">
-        <span class="num">03</span>
-        <div>
-          <h3>面完只记得印象，材料散在几个文件里</h3>
-          <p class="pain">决策卡、题库、评分表、背调各一版，改一处全要重写。</p>
-        </div>
-        <div class="fix"><b>软件里</b><span>都从一份岗位画像生成；评分自动聚合，分歧排成校准议程。</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 怎么用 ===== -->
-<section class="section how" id="how">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">03/怎么用</span>
-      <h2>从一段需求，<br>到一套材料。</h2>
-      <p>不用先学一套方法论。按顺序回答，软件把材料生成出来。</p>
-    </div>
-    <div class="steps">
-      <article class="step"><span class="n">01</span><h3>粘贴需求</h3><p>原始描述、需求表、旧JD都行。</p></article>
-      <article class="step"><span class="n">02</span><h3>回答澄清问题</h3><p>答不上来就点「不确定」，进待确认清单。</p></article>
-      <article class="step"><span class="n">03</span><h3>生成材料</h3><p>JD、15道题、锚点、评分表、背调清单。</p></article>
-      <article class="step"><span class="n">04</span><h3>面试与校准</h3><p>评分回传，分歧自动排成议程。</p></article>
-    </div>
-    <div class="transform" aria-label="从需求原文到岗位画像，再生成材料">
-      <div class="t-note"><small>需求原文</small><b>3年以上，懂增长，预算25-35K</b><em>微信里的几句话</em></div>
-      <div class="t-arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="t-profile"><small>岗位画像</small><b>产品经理（增长方向）</b><div class="tags"><span>5个必答问题</span><span>五维权重</span><span>否决线</span></div><div class="ready">澄清83% · 可开招</div></div>
-      <div class="t-arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="t-out"><span>JD</span><span>15道BEI</span><span>评分表</span><span>背调清单</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 材料 ===== -->
-<section class="section outputs" id="outputs">
-  <div class="wrap">
-    <div class="outputs-head">
-      <div>
-        <span class="kicker">04/你会拿到什么</span>
-        <h2>不是模板，<br>是能直接用的材料。</h2>
-      </div>
-      <p>下面是从一个示例岗位生成的六份材料。点开看内容，不是截图占位。</p>
-    </div>
-    <div class="out-shell">
-      <div class="out-tabs" role="tablist" aria-label="材料类型">
-        <button class="out-tab on" role="tab" data-tab="card" aria-selected="true" aria-controls="panel-card"><span class="n">01</span><b>岗位决策卡</b><small>五个必答问题、否决线、五维权重</small></button>
-        <button class="out-tab" role="tab" data-tab="jd" aria-selected="false" aria-controls="panel-jd"><span class="n">02</span><b>招聘JD</b><small>五段式，生成后跑空话检测</small></button>
-        <button class="out-tab" role="tab" data-tab="bei" aria-selected="false" aria-controls="panel-bei"><span class="n">03</span><b>BEI题库</b><small>15道行为题，带追问和坏答案</small></button>
-        <button class="out-tab" role="tab" data-tab="anchor" aria-selected="false" aria-controls="panel-anchor"><span class="n">04</span><b>五维锚定</b><small>1–5分的行为标准</small></button>
-        <button class="out-tab" role="tab" data-tab="scoring" aria-selected="false" aria-controls="panel-scoring"><span class="n">05</span><b>评分校准</b><small>加权分、分差、校准议程</small></button>
-        <button class="out-tab" role="tab" data-tab="reference" aria-selected="false" aria-controls="panel-reference"><span class="n">06</span><b>背调清单</b><small>白名单问题，敏感词拦截</small></button>
-      </div>
-      <div class="out-preview">
-        <div class="preview-bar"><i class="dot"></i><span>材料示例</span><b>产品经理（增长方向）</b><span class="right">示例数据 · 不是截图</span></div>
-        <div class="out-panel-viewport" id="panelViewport">
-          <div class="out-panel" id="panel-card" role="tabpanel"></div>
-          <div class="out-panel" id="panel-jd" role="tabpanel" hidden></div>
-          <div class="out-panel" id="panel-bei" role="tabpanel" hidden></div>
-          <div class="out-panel" id="panel-anchor" role="tabpanel" hidden></div>
-          <div class="out-panel" id="panel-scoring" role="tabpanel" hidden></div>
-          <div class="out-panel" id="panel-reference" role="tabpanel" hidden></div>
-        </div>
-        <div class="out-preview-foot">
-          <button class="out-toggle" id="panelToggle" type="button" aria-expanded="false" aria-controls="panelViewport"><span>展开完整示例</span><span class="chev" aria-hidden="true"><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
-        </div>
+        <figure class="shot-frame">
+          <div class="shot-bar"><i></i><i></i><i></i><span id="shotName">岗位工作台 · 需求条件与岗位画像</span><b>真实界面</b></div>
+          <div class="shot-panel on" data-panel="jobs">
+            <img src="assets/shot-jobs.jpg" alt="岗位工作台：需求条件、四步进度、招聘负责人与当前卡点" width="1400" height="752">
+          </div>
+          <div class="shot-panel" data-panel="scoring">
+            <img src="assets/shot-scoring.jpg" alt="评分校准：五维评分、行为证据输入与校准汇总" width="1400" height="752" loading="lazy">
+          </div>
+          <div class="shot-panel" data-panel="export">
+            <img src="assets/shot-export.jpg" alt="导出材料：Markdown预览与Word、PDF导出按钮" width="1400" height="752" loading="lazy">
+          </div>
+        </figure>
+        <p class="shot-cap" id="shotCap">一段需求、一份画像，进度和卡点都在这一页。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 真实招聘现场 ===== -->
+<!-- ===== 真实案例 ===== -->
 <section class="section cases" id="cases">
   <div class="wrap">
-    <div class="split-head">
-      <div>
-        <span class="kicker">05/真实招聘现场</span>
-        <h2>两个海外运营岗，<br>是用这套材料走完流程的。</h2>
-      </div>
-      <p>2026年11–12月，德语区短视频运营、海外App运营（GEO方向）两个岗位，画像、面试题和评分表都从这套流程里出。候选人信息已去标识，结论按部门原话收敛。</p>
+    <div class="section-head fx">
+      <span class="kicker">03 / 真实用过</span>
+      <h2>两个海外岗，已经用它跑完面试。</h2>
+      <p>2026年11–12月 · 德语区短视频运营 / 海外App运营（GEO/SEO方向）</p>
+    </div>
+    <div class="case-stats fx" data-delay="1" aria-label="真实使用数据">
+      <div><b data-count="2">2</b><span>个岗位</span></div>
+      <div><b data-count="9">9</b><span>位候选人</span></div>
+      <div><b data-count="3">3</b><span>位面试官</span></div>
+      <div><b data-count="3">3</b><span>轮：一面 / 二面 / 部门终评</span></div>
     </div>
     <div class="case-grid">
-      <article class="case-card">
+      <article class="case-card fx">
         <span class="case-tag">德语区短视频运营 · 8–13K · 成都</span>
-        <h3>部门只给了两条硬条件，最后落成三个能核的问题</h3>
-        <p class="case-line"><b>怎么拆</b>「做过德国本地市场」「德语能当工作语言」听起来明确，落到简历上却很容易糊。把它拆成三条否决线：德语区本地实操、能说清本人负责的那一段、结果有具体数字。</p>
-        <p class="case-line"><b>怎么问</b>不问「你德语怎么样」，让对方用德语讲一次本地选题和发布节奏；不问「做过TikTok吗」，要具体到平台、账号、涨粉或单条播放、GMV、转化。</p>
-        <p class="case-result"><b>结果：2位候选人 Pass。</b>一位德语达不到全场景工作水平；一位获客经验停在执行侧，说不清自己主导过什么。两条结论都能指回具体回答，不是「感觉一般」。</p>
+        <h3>把「德语能当工作语言」变成一个能核的问题</h3>
+        <p>不问「你德语怎么样」，请对方用德语讲一次本地选题和发布节奏。结果2位候选人Pass，理由都能指回具体回答，不是「感觉一般」。</p>
       </article>
-      <article class="case-card">
+      <article class="case-card fx" data-delay="1">
         <span class="case-tag">海外App运营 · GEO/SEO方向</span>
-        <h3>三位面试官、同一份评分表，分歧不会被平均掉</h3>
-        <p class="case-line"><b>怎么拆</b>把公司现成的四维（沟通、执行、专业、自驱）配进评分表，每一档都要求写行为证据；「有没有独立解决难题并拿到结果」单列为关键项。</p>
-        <p class="case-line"><b>怎么问</b>一面两位面试官独立打分，二面复核，部门终评。评分页把分差单列进校准议程，不直接混进加权分。</p>
-        <p class="case-result"><b>结果：终评 Pass。</b>候选人分数多在B到A-之间，能落地、基础素质也够，但关键项反复为空：缺一个独立破局的代表案例，海外实战不足。两位面试官在「自驱」上差了两档，这处分歧被单独摆上校准议程。</p>
+        <h3>三位面试官用同一张表，分歧没被平均掉</h3>
+        <p>一面、二面独立打分，部门终评。有人在「自驱」上差了两档，这处分歧被单独摆上校准议程，不混进总分。</p>
       </article>
     </div>
-    <div class="case-stats">
-      <span><b>2</b>个岗位</span><span><b>9</b>位候选人</span><span><b>3</b>位面试官</span><span><b>3</b>轮（一面/二面/部门终评）</span>
-    </div>
-    <p class="case-foot">两个岗位最后都没招到人，但流程没白跑：画像、题库和评分表被下一轮直接复用，Pass 的理由也沉淀成了判据。下一次同类简历进来，先问的还是那三个问题。</p>
-  </div>
-</section>
-
-<!-- ===== 交接到筛选程序 ===== -->
-<section class="section handoff-sec" id="handoff">
-  <div class="wrap">
-    <div class="handoff">
-      <div class="h-main">
-        <span class="h-kicker">还有下一步</span>
-        <b>这份岗位画像，可以直接交给筛选程序</b>
-        <p>导出成一份文件，在 BOSS智能筛选里导入。判据会照着你在这里写的原话生成：你说「管理团队可以入职后培养」，它就不会把这条写成硬性门槛。</p>
-      </div>
-      <a class="h-link" href="https://qscf6-live.github.io/" target="_blank" rel="noopener">
-        <span>看看 BOSS智能筛选</span>
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
+    <p class="case-foot fx">两个岗位最后都没招到人，但<b>画像、题库和评分表下一轮直接复用</b>，Pass的理由也沉淀成了判据。</p>
+    <div class="handoff fx">
+      <p><b>这份岗位画像，可以直接交给BOSS智能筛选。</b>导出成文件导入，判据会照着你在这里写的原话生成。</p>
+      <a class="h-link" href="https://qscf6-live.github.io/" target="_blank" rel="noopener">看看BOSS智能筛选 ↗</a>
     </div>
   </div>
 </section>
 
-<!-- ===== 局域网 ===== -->
-<section class="section lan" id="lan">
+<!-- ===== 手机面试 & 本机数据 ===== -->
+<section class="section local" id="local">
   <div class="wrap">
-    <div class="lan-card">
+    <div class="local-grid">
       <div>
-        <span class="kicker">06/多人面试</span>
-        <h2>面试官用手机，<br>打开就能评。</h2>
-        <p class="lead">主持人在电脑上发起，把链接发给同一Wi-Fi下的面试官。不装软件，不登录。</p>
-        <ul class="lan-list">
-          <li>单场token，默认24小时过期</li>
-          <li>提交后失效，可随时撤销</li>
-          <li>只给这一场的资料，不含手机号、年龄、性别</li>
-          <li>评分回传主持人电脑，重启后会话还在</li>
+        <span class="kicker fx">04 / 多人面试与数据</span>
+        <h2 class="fx" data-delay="1">面试官用手机评。<br>数据只留在这台电脑。</h2>
+        <p class="lead fx" data-delay="2">不装软件，不登录。同一个Wi-Fi打开链接就能打分；提交后只回传这一场的评分。</p>
+        <ul class="checklist fx" data-delay="2">
+          <li>单场链接，默认24小时过期，提交后失效，可随时撤销</li>
+          <li>只给这一场资料，不含手机号、年龄、性别</li>
+          <li>评分直接回传主持人电脑，重启后会话还在</li>
+          <li>不填API Key也能用；Key只存本机，界面只显示后四位</li>
         </ul>
       </div>
-      <div class="phone-stage">
-        <div class="phone"><img src="assets/shot-lan.jpg" alt="手机端局域网面试间：候选人摘要、15道面试题、观察点与现场记录" width="780" height="1600"></div>
-        <div class="phone-note"><b>面试官看到什么</b>候选人摘要、题目和评分。仅此一场。</div>
+      <div class="phone-wrap fx" data-delay="1">
+        <div class="phone"><img src="assets/shot-lan.jpg" alt="手机端局域网面试间：候选人摘要、面试题、观察点与现场记录" width="780" height="1600" loading="lazy"></div>
+        <span class="phone-tag">手机面试间 · 真实界面</span>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== 隐私 ===== -->
-<section class="section privacy" id="privacy">
-  <div class="wrap">
-    <span class="kicker">07/数据在哪</span>
-    <h2>默认不上云。</h2>
-    <p class="lead">招聘数据默认只写本机。只有你主动开启局域网面试间时，单场资料才在同一个可信Wi-Fi内可见。</p>
-    <div class="privacy-stats">
-      <div class="privacy-stat"><b>data.json</b><span>本机存储</span></div>
-      <div class="privacy-stat"><b>24h</b><span>单场链接默认过期</span></div>
-      <div class="privacy-stat"><b>0</b><span>云端数据库、账号、遥测</span></div>
-    </div>
-    <details class="privacy-more">
-      <summary><span>查看数据边界与失效方式</span><span class="chev" aria-hidden="true"><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-      <div class="details-body">
-        <p>岗位、候选人、评分原子写入；支持备份与恢复，恢复前自动留一份当前数据。</p>
-        <p>单场链接提交后失效，可随时撤销；只暴露这一场的摘要、题目和评分。</p>
-        <p>不配API Key也能用规则层；Key只存本机，界面只显示后四位。</p>
-      </div>
-    </details>
-    <p class="privacy-note">只在可信Wi-Fi开启面试间；不做公网端口映射，也不建议在公共Wi-Fi使用。</p>
-  </div>
-</section>
-
-<!-- ===== 适合谁 ===== -->
-<section class="section fit" id="fit">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">08/适合谁</span>
-      <h2>给需要自己招人的小团队。</h2>
-      <p>不是给大型招聘团队的全流程系统。先把边界说清楚，省得你装完才发现不合适。</p>
-    </div>
-    <div class="fit-grid">
-      <div class="fit-col">
-        <h3>适合</h3>
-        <ul>
-          <li><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>1–3人的HR团队</span></li>
-          <li><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>第一次把招聘流程搭起来的负责人</span></li>
-          <li><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>要带业务面试官、统一标准的招聘经理</span></li>
-        </ul>
-      </div>
-      <div class="fit-col no">
-        <h3>可能不适合</h3>
-        <ul>
-          <li><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span>需要全流程ATS的中大型团队</span></li>
-          <li><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span>校园招聘、海量简历筛选</span></li>
-          <li><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span>必须云端多租户协作</span></li>
-        </ul>
-      </div>
+    <div class="local-stats fx" data-delay="2">
+      <div><b>data.json</b><span>岗位、候选人、评分都写本机</span></div>
+      <div><b>24h</b><span>单场链接默认过期</span></div>
+      <div><b>0</b><span>云端数据库、账号、遥测</span></div>
+      <div><b>本机</b><span>支持备份与恢复，恢复前自动留一份</span></div>
     </div>
   </div>
 </section>
@@ -826,44 +604,44 @@ footer{background:var(--paper);color:var(--muted);padding:40px 0 48px;border-top
 <!-- ===== 下载 ===== -->
 <section class="section download" id="download">
   <div class="wrap">
-    <div class="download-head">
-      <div>
-        <span class="kicker">09/开始用</span>
+    <div class="head-row">
+      <div class="section-head fx">
+        <span class="kicker">05 / 开始用</span>
         <h2>下载后，三步开始。</h2>
       </div>
-      <p>安装包还没有代码签名证书，系统会拦一次；不是文件损坏。按下面走一遍就好。</p>
+      <p class="fx" data-delay="1">安装包还没买代码签名证书，系统会拦一次，不是文件损坏。</p>
+    </div>
+    <div class="steps3 fx">
+      <div><span>01</span><b>拖进「应用程序」</b><p>macOS打开dmg拖进Applications；Windows运行Setup。</p></div>
+      <div><span>02</span><b>被拦一次，允许它</b><p>macOS在「隐私与安全性」点「仍要打开」；Windows点「仍要运行」。</p></div>
+      <div><span>03</span><b>填授权码</b><p>离线校验，不联网也能激活。授权按有效期控制，可选绑定设备。</p></div>
     </div>
     <div class="dl-grid">
-      <div class="dl-card">
+      <div class="dl-card fx">
         <div class="top"><b>macOS</b><span>Apple Silicon · 122MB</span></div>
         <p class="dl-note">适用于M系列芯片的Mac。</p>
-        <a class="btn primary" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-0.2.0-arm64.dmg" data-dl="mac" target="_blank" rel="noopener">下载.dmg</a>
+        <a class="btn primary" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-0.2.0-arm64.dmg" target="_blank" rel="noopener">下载.dmg</a>
         <div class="dl-meta">SHA-256 f38bb1da9840600932bc1ed0cdda6bdd00698b5ada74ef7bf78c651d98ff9d07</div>
       </div>
-      <div class="dl-card">
+      <div class="dl-card fx" data-delay="1">
         <div class="top"><b>macOS</b><span>Intel · 126MB</span></div>
         <p class="dl-note">适用于Intel芯片的Mac。</p>
-        <a class="btn outline" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-0.2.0-x64.dmg" data-dl="mac-x64" target="_blank" rel="noopener">下载x64.dmg</a>
+        <a class="btn outline" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-0.2.0-x64.dmg" target="_blank" rel="noopener">下载x64.dmg</a>
         <div class="dl-meta">SHA-256 2e9270fea838998abec6d1ecd3700abef3c31895d4d49f429cdef99b0da501cf</div>
       </div>
-      <div class="dl-card">
+      <div class="dl-card fx" data-delay="2">
         <div class="top"><b>Windows</b><span>x64 · 95MB</span></div>
         <p class="dl-note">Windows10/11。首次运行如遇SmartScreen，点「更多信息 → 仍要运行」。</p>
-        <a class="btn primary" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-setup-0.2.0.exe" data-dl="win" target="_blank" rel="noopener">下载.exe</a>
+        <a class="btn primary" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-setup-0.2.0.exe" target="_blank" rel="noopener">下载.exe</a>
         <div class="dl-meta">SHA-256 51ec3a6f5d0cdfa9d53cd5609bbd8261847e9eae6f16b81202a07ebfd59584ee</div>
       </div>
     </div>
     <details class="install-details">
-      <summary><span>三步安装与核对方式</span><span class="chev" aria-hidden="true"><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-      <div class="install-steps">
-        <div><span>01</span><b>拖进「应用程序」</b><p>macOS打开dmg拖进Applications；Windows运行Setup。</p></div>
-        <div><span>02</span><b>被拦一次，允许它</b><p>macOS在「隐私与安全性」点「仍要打开」；Windows点「仍要运行」。</p></div>
-        <div><span>03</span><b>填授权码</b><p>离线校验，不联网也能激活。授权按有效期控制，可选绑定设备。</p></div>
-      </div>
+      <summary>安装、校验和更新方式</summary>
       <div class="details-body">
         <p>为什么会被拦：没有购买Apple Developer与Windows代码签名证书，系统无法确认发布者。上面的SHA-256可以核对文件是否完整：<code>shasum -a 256 文件名</code>（Windows用 <code>certutil -hashfile 文件名 SHA256</code>）。</p>
         <p>安装包里没有协议页。第一次打开会用一屏说清数据存在哪、什么时候联网，勾选一次就能进；《隐私说明》与《软件许可协议》全文随时在「设置 → 隐私与协议」里查。</p>
-        <p>以后发新版，旧版程序顶栏会出现「新版本可更新」，点进去下载并打开安装包即可，数据不用重新导入。</p>
+        <p>以后发新版，旧版程序顶栏会出现「新版本可更新」，点进去下载并打开安装包即可。数据存在本机，恢复或升级前都有自动备份。</p>
       </div>
     </details>
     <div class="trial">
@@ -873,6 +651,7 @@ footer{background:var(--paper);color:var(--muted);padding:40px 0 48px;border-top
         <a class="btn outline" href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
+    <p class="note-line">边界也说清楚：适合1–3人的HR团队；不适合需要全流程ATS的大型团队，或校招海量筛选。</p>
     <div class="version-line"><b>v0.2.0</b><span>macOS Apple Silicon/Intel · Windows x64</span><span>本地运行 · 默认不上云</span></div>
   </div>
 </section>
@@ -883,235 +662,140 @@ footer{background:var(--paper);color:var(--muted);padding:40px 0 48px;border-top
   <div class="wrap foot-in">
     <div class="foot-brand">招聘分析与面试工具包<small>HIRE INSIGHT</small></div>
     <div class="foot-links">
-      <a href="#what">是什么</a><a href="#outputs">能做什么</a><a href="#privacy">隐私</a><a href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">GitHub</a><a href="#top">回到顶部</a>
+      <a href="#why">亮点</a><a href="#demo">界面</a><a href="#cases">真实案例</a><a href="#local">隐私</a><a href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">GitHub</a><a href="#top">回到顶部</a>
     </div>
-    <div class="foot-note">本站为静态页面，不加载第三方脚本、字体或统计代码。界面截图来自程序真实界面，材料示例为演示数据。© 2026</div>
+    <div class="foot-note">本站为静态页面，不加载第三方脚本、字体或统计代码。界面截图来自程序真实界面，案例候选人信息已去标识。© 2026</div>
   </div>
 </footer>
-
-<!-- demo:start -->
-<script id="demo-data" type="application/json">{"job":{"title":"产品经理（增长方向）","dept":"产品部","headcount":2,"family":"产品"},"progress":{"total":24,"answered":20,"unknown":0,"skipped":0,"unanswered":4,"handled":20,"percent":83,"criticalMissing":[],"criticalDone":true,"readiness":"ready"},"readiness":"ready","card":{"oneLiner":"6个月内把注册到激活的转化率从12%提到18%，并沉淀出一套能复用的实验流程。","mustAnswer":[{"text":"这个岗位是新设、替补，还是扩编？","value":"新设岗位。增长组目前只有1名产品经理，注册转化这条线没人负责。"},{"text":"这个人入职6个月后，做到什么程度算成功？","value":"6个月内把注册到激活的转化率从12%提到18%，并沉淀出一套能复用的实验流程。"},{"text":"如果6个月后不达标，最可能的原因是什么？","value":"只会接需求、不会自己定义问题；实验做完了不复盘，结论不可复用。"},{"text":"所有要求里，如果只能保一条，你保哪条？","value":"能独立负责一条增长实验线，并拿出可量化的结果。"},{"text":"有哪些情况你会直接否决，连面试机会都不给？","value":"简历里的项目数据与面试讲述明显对不上。"}],"vetoes":["简历里的项目数据与面试讲述明显对不上"],"dimensions":[{"label":"专业能力","weight":30},{"label":"问题解决","weight":25},{"label":"沟通协作","weight":15},{"label":"驱动力","weight":15},{"label":"文化匹配","weight":15}],"assumptions":["只会接需求、不会自己定义问题","实验做完了不复盘，结论不可复用。"],"pendingCount":0},"raw":"增长组目前只有1位产品经理，注册转化这条线暂时空缺，目标是在2027年Q1把链路跑起来。\n负责注册到激活链路的转化优化，基于数据定位流失环节并提出实验方案\n搭建增长实验的评估口径，与数据分析同学对齐指标定义\n推进实验上线与复盘，输出可复用的方法论\n3年以上互联网产品经验，有增长或转化相关项目经历\n本科及以上学历\n熟练使用SQL，能自己取数\n英语可作为工作语言\n具备良好的沟通能力与团队合作精神\n有过从0到1搭建实验平台的经验优先\n自己写过小工具或脚本的优先\n预算25-35K，15薪，双休","parsed":{"mode":"requirement","facts":{"education":"本科","years":3,"salary":"25-35K","salaryMin":25000,"salaryMax":35000,"languages":["英语"]},"keywords":["SQL","英语"],"description":["负责注册到激活链路的转化优化","搭建增长实验的评估口径","推进实验上线与复盘","输出可复用的方法论"],"requirements":["3年以上互联网产品经验","本科及以上学历","熟练使用SQL","英语可作为工作语言","具备良好的沟通能力与团队合作精神"],"bonus":["有过从0到1搭建实验平台的经验优先","自己写过小工具或脚本的优先"]},"jd":{"text":"【业务介绍】\n我们是一家做效率工具的中小团队，产品面向个人和小团队，靠自然增长和口碑获客。团队60人左右，研发为主，没有冗长的审批链，一个想法从提出到上线通常在一周内。\n\n【职位描述】\n1. 负责注册到激活链路的转化优化\n2. 搭建增长实验的评估口径\n3. 推进实验上线与复盘\n4. 输出可复用的方法论\n\n【任职要求】\n1. 能独立负责一条增长实验线，并拿出可量化的结果。\n2. 3年以上互联网产品经验\n3. 本科及以上学历\n4. 熟练使用SQL\n5. 英语可作为工作语言\n6. 具备良好的沟通能力与团队合作精神\n7. 能在2027年1月底前到岗，最多等到2月中\n8. 能在入职6个月内做到：把注册到激活的转化率从12%提到18%，并沉淀出一套能复用的实验流程\n\n【加分项】\n1. 有过从0到1搭建实验平台的经验优先\n2. 自己写过小工具或脚本的优先\n\n【薪酬福利】\n1. 月薪25-35K，可根据能力与经验一人一议\n2. 需要提前知道：每周两天在成都办公室，其余远程；季度末会有一次封闭复盘，周末加班。\n3. 六险一金，公积金按全额基数\n4. 每年10天带薪年假 + 5天带薪病假\n5. 每周两天可远程办公\n6. 年度体检与学习基金\n\n【这个岗位可能不适合你】\n1. 不能接受「只做执行、不复盘；用感觉替代数据」的工作方式","sections":{"business":"我们是一家做效率工具的中小团队，产品面向个人和小团队，靠自然增长和口碑获客。团队60人左右，研发为主，没有冗长的审批链，一个想法从提出到上线通常在一周内。","description":["负责注册到激活链路的转化优化","搭建增长实验的评估口径","推进实验上线与复盘","输出可复用的方法论"],"requirements":["能独立负责一条增长实验线，并拿出可量化的结果。","3年以上互联网产品经验","本科及以上学历","熟练使用SQL","英语可作为工作语言","具备良好的沟通能力与团队合作精神","能在2027年1月底前到岗，最多等到2月中","能在入职6个月内做到：把注册到激活的转化率从12%提到18%，并沉淀出一套能复用的实验流程"],"bonus":["有过从0到1搭建实验平台的经验优先","自己写过小工具或脚本的优先"],"benefits":["月薪25-35K，可根据能力与经验一人一议","需要提前知道：每周两天在成都办公室，其余远程；季度末会有一次封闭复盘，周末加班。","六险一金，公积金按全额基数","每年10天带薪年假 + 5天带薪病假","每周两天可远程办公","年度体检与学习基金"],"notFit":["不能接受「只做执行、不复盘；用感觉替代数据」的工作方式"],"missing":[],"notes":["你提到有些条件「看起来加分、实际不看重」：「大厂背景、做过千万级用户产品——我们其实不看重，写进JD只会把合适的人挡在门外。」。这些别写进JD，写了会把合适的人挡在门外。","你标记了这些能力可以入职后培养：「我们的数据仓库和实验平台可以入职后学；但独立设计实验、定义指标必须进来就会。」。检查任职要求里有没有把它们写成硬门槛——写成门槛会把能培养的人挡在门外。","「六个月不达标最可能因为：只会接需求、不会自己定义问题；实验做完了不复盘，结论不可复用。」——这条最好变成一条可验证的任职要求，否则面试里没法提前验证。"]},"lint":[{"section":"requirements","sectionLabel":"任职要求","index":5,"text":"具备良好的沟通能力与团队合作精神","issue":"「良好的」不可验证","hint":"换成能验证的说法：做过什么、能说明哪一段、结果数据是多少。"}]},"bei":{"total":15,"source":{"answersUsed":["m_one_thing","m_failure","m_culture","m_success","m_veto"],"hints":["SQL","英语","3年以上相关经验","本科背景"],"success":"6个月内把注册到激活的转化率从12%提到18%，并沉淀出一套能复…"},"questions":[{"id":"professional_1","dimension":"professional","dimensionLabel":"专业能力","text":"请讲一个你亲自操盘过的项目，重点说清楚你本人负责哪一部分、结果数据是多少。尤其说说和「能独立负责一条增长实验线，并拿出可量化的结果」相关的部分。","probes":["当时目标是什么？谁定的？","你具体做了哪些动作？请按时间顺序说。","结果用什么指标衡量？数字是多少？","如果重来一次，哪一环你会改？"],"observe":"能否说出具体指标和自己的贡献边界；把团队成果全算自己头上的，要追问。","bad":"只讲\"参与了\"\"负责过\"，说不出自己的动作和结果数字。","basis":"成功标准：6个月内把注册到激活的转化率从12%提到18%，并沉淀出一套能复…"},{"id":"professional_2","dimension":"professional","dimensionLabel":"专业能力","text":"讲一次你在「能独立负责一条增长实验线，并拿出可量化的结果」上明显达不到要求、后来怎么处理的经历。","probes":["差距是怎么发现的？","你做了哪些补救动作？","最后结果如何？谁认可了这个结果？","后来有没有形成固定做法？"],"observe":"是否承认差距并给出可验证的补救过程；把失败全推给外部的要追问。","bad":"把问题归咎于需求方、协作方或\"时间不够\"，全程没有自省动作。","basis":""},{"id":"professional_3","dimension":"professional","dimensionLabel":"专业能力","text":"如果只能保一条要求，你希望面试官重点验证哪一条？请用一个你过去做过的案例证明它。","probes":["这条要求对应的真实场景是什么？","案例里你在哪个节点起了决定作用？","有没有反例——你不这么做会怎样？"],"observe":"候选人对核心要求的理解是否和岗位画像一致；不一致时记录分歧点。","bad":"答\"我都符合\"，但举不出具体案例，或回答的要求和岗位核心要求无关。","basis":""},{"id":"problem_1","dimension":"problem","dimensionLabel":"问题解决","text":"讲一个你遇到过的棘手问题：目标、约束条件、你做的取舍，最后的结果。","probes":["当时有哪几种可选方案？","为什么选了这个？放弃了什么？","关键判断依据是什么数据或事实？","结果和预期差多少？"],"observe":"是否明确说出取舍和依据；只讲\"我努力协调\"的属于过程叙述，不是问题解决。","bad":"描述了一堆困难，但说不清自己的判断依据和取舍。","basis":"成功标准：6个月内把注册到激活的转化率从12%提到18%，并沉淀出一套能复…"}]},"anchors":{"dimensions":[{"key":"professional","label":"专业能力","weight":30,"anchors":{"1":"说不清自己做过什么，举不出可验证的结果数字。","2":"能描述做过的事，但说不清本人贡献边界和结果。","3":"能说清目标、自己的动作和结果，数据基本可信。","4":"在3的基础上，能说明关键判断和取舍，结果明显优于常规水平。","5":"在4的基础上，形成可复用的方法或标准，能被别人沿用。"}},{"key":"problem","label":"问题解决","weight":25,"anchors":{"1":"遇到问题只描述困难，没有自己的判断和动作。","2":"能给出方案，但说不出为什么选它、放弃了什么。","3":"能说清问题、备选方案、取舍依据和结果。","4":"在模糊信息下仍能做出合理判断，并主动验证关键假设。","5":"能识别别人没看到的风险，推动系统性解决，事后可复盘。"}},{"key":"communication","label":"沟通协作","weight":15,"anchors":{"1":"无法复述对方立场，把分歧归咎于对方\"不懂\"。","2":"能表达自己，但没有确认对方是否理解。","3":"能复述对方诉求，清楚说明自己的让步与底线。","4":"在冲突中推动达成共识，兼顾关系与结果。","5":"主动同步风险与坏消息，带方案沟通，形成稳定协作机制。"}},{"key":"drive","label":"驱动力","weight":15,"anchors":{"1":"只做被要求的事，遇到阻力立即放弃或转嫁。","2":"愿意做额外工作，但动机主要是规避眼前的压力。","3":"主动推动过至少一件非分内的事，并拿到结果。","4":"在阻力下坚持正确方向，能解释坚持的依据。","5":"持续创造超出岗位边界的价值，且取舍标准清晰。"}},{"key":"culture","label":"文化匹配","weight":15,"anchors":{"1":"与岗位明确记录的文化边界直接冲突，本人不认为有问题。","2":"偏好与团队工作方式差异明显，且不可协商。","3":"主要工作方式匹配，差异部分可以协商。","4":"主动适应团队节奏，并在关键点上补位。","5":"成为团队工作方式的正面样本，影响他人。"}}]},"agenda":{"title":"产品经理（增长方向）","blocks":[{"time":"5分钟","title":"对齐标准","detail":"复述「产品经理（增长方向）」的五个必答问题和否决线。有未答关键项的，先补完再评人。"},{"time":"6分钟","title":"分歧案例：周明远","detail":"加权分3.8/3，最大分差0.8。请两位面试官各讲一条行为证据，不看对方的评语。"},{"time":"4分钟","title":"边界案例：周明远","detail":"均分3.4，处在可要可不要的区间。请对照锚定表逐维确认，不凭整体印象。"},{"time":"3分钟","title":"否决项复核（1人）","detail":"孙以宁。确认否决证据是否具体、是否和岗位边界一致。"},{"time":"5分钟","title":"沉淀到本地问题库","detail":"这次反复追问才问出来的问题，确认后加入第三层问题库；下次同岗位族直接复用。"}]},"reference":{"notes":["联系人由候选人提供；联系前先取得候选人明确同意，并说明只用于本次岗位评估。","只问与岗位胜任相关的事实和行为，不问婚育、健康、宗教、年龄、籍贯等与岗位无关的信息。","记录时用「谁、何时、做了什么、结果如何」，不要写「我觉得他……」这类主观判断。","背调信息只作为辅助证据，和面试表现冲突时要回来复核，不能直接当结论。"],"flagged":0,"questions":[{"id":"tpl_1","text":"他在你团队里负责的具体工作是哪一块？请举一个他主导的项目。","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_2","text":"这个项目里他本人的贡献是什么？结果有没有可衡量的数据？","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_3","text":"他最擅长的三项能力是什么？请各配一个具体例子。","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_4","text":"他明显不擅长或需要支持的地方是什么？团队当时怎么处理的？","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_5","text":"他和同事/合作方发生过分歧吗？最后是怎么推进的？","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_6","text":"他在压力下交付的状态怎么样？请举一次紧急任务的例子。","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_7","text":"如果再合作一次，你会在哪些事情上提前和他对齐？","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}},{"id":"tpl_8","text":"他是否有过需要复核的行为记录（如数据造假、严重违约）？请只答事实。","origin":"白名单模板","screen":{"ok":true,"level":"safe","hits":[]}}],"screenDemo":{"input":"请问她结婚了吗？有没有孩子？","result":{"ok":false,"level":"high","hits":[{"word":"结婚","type":"婚育状况","suggestion":"这项与岗位能力无关，建议删掉，改问「这段时间的工作安排是否稳定」。"},{"word":"孩子","type":"家庭状况","suggestion":"删除。改问「往返办公地点的通勤安排」。"}]}}},"scoring":{"summary":{"candidates":3,"boundaryCases":1,"dividedCases":1,"vetoCases":1},"groups":[{"candidateName":"周明远","count":2,"avg":3.4,"spread":0.8,"anyVeto":false,"consistency":{"level":"insufficient","text":"只有2位面试官评分，只呈现原始分布，不给一致性结论。"},"byDim":[{"key":"problem","label":"问题解决","values":[4,2],"spread":2},{"key":"professional","label":"专业能力","values":[4,3],"spread":1}],"reviews":[{"interviewer":"张敏 · 一面","weighted":3.8,"grade":"B","scores":[{"label":"专业能力","score":4},{"label":"问题解决","score":4},{"label":"沟通协作","score":3},{"label":"驱动力","score":4},{"label":"文化匹配","score":4}],"evidence":"主导过注册流程改版，把首日激活从9%提到14%；能说清楚实验怎么排、为什么先做这一步。"},{"interviewer":"李哲 · 二面","weighted":3,"grade":"C","scores":[{"label":"专业能力","score":3},{"label":"问题解决","score":2},{"label":"沟通协作","score":3},{"label":"驱动力","score":3},{"label":"文化匹配","score":4}],"evidence":"增长方法论清楚，但对「实验失败后怎么办」答得偏笼统，只说了会复盘。"}]},{"candidateName":"林舒窈","count":2,"avg":4.2,"spread":0,"anyVeto":false,"consistency":{"level":"insufficient","text":"只有2位面试官评分，只呈现原始分布，不给一致性结论。"},"byDim":[{"key":"professional","label":"专业能力","values":[5,4],"spread":1},{"key":"drive","label":"驱动力","values":[4,5],"spread":1}],"reviews":[{"interviewer":"张敏 · 一面","weighted":4.2,"grade":"A","scores":[{"label":"专业能力","score":5},{"label":"问题解决","score":4},{"label":"沟通协作","score":4},{"label":"驱动力","score":4},{"label":"文化匹配","score":4}],"evidence":"从0到1搭过实验平台，讲得出指标口径怎么统一；离职原因也交代得清楚。"},{"interviewer":"李哲 · 二面","weighted":4.2,"grade":"A","scores":[{"label":"专业能力","score":4},{"label":"问题解决","score":4},{"label":"沟通协作","score":4},{"label":"驱动力","score":5},{"label":"文化匹配","score":4}],"evidence":"对结果负责的意识强，追问了两次都能给出具体数字。"}]},{"candidateName":"孙以宁","count":1,"avg":3,"spread":0,"anyVeto":true,"consistency":{"level":"insufficient","text":"只有1位面试官评分，只呈现原始分布，不给一致性结论。"},"byDim":[{"key":"professional","label":"专业能力","values":[3],"spread":0},{"key":"problem","label":"问题解决","values":[3],"spread":0}],"reviews":[{"interviewer":"张敏 · 一面","weighted":3,"grade":"REJECT","scores":[{"label":"专业能力","score":3},{"label":"问题解决","score":3},{"label":"沟通协作","score":3},{"label":"驱动力","score":3},{"label":"文化匹配","score":3}],"evidence":"简历写「提升转化30%」，追问后说不清分母和统计口径，前后对不上。"}]}]},"bundle":{"blocks":115,"markdownHead":"# 产品经理（增长方向） · 面试工具包\n\n生成时间：2026/12/9 17:21:21\n\n岗位族：product　部门：产品部　招聘人数：2\n\n## 一、岗位决策卡\n\n开招状态：可开招　澄清进度：83%\n\n### 五个必答问题\n\nQ：这个岗位是新设、替补，还是扩编？\n\nA：新设岗位。增长组目前只有1名产品经理，注册转化这条线没人负责。\n\nQ：这个人入职6个月后，做到什么程度算成功？\n\nA：6个月内把注册到激活的转化率从12%提到18%，并沉淀出一套能复用的实验流程。\n\nQ：如果6个月后不达标，最可能的原因是什么？\n\nA：只会接需求、不会自己定义问题；实验做完了不复盘，结论不可复用。\n\nQ：所有要求里，如果只能保一条，你保哪条？\n"}}</script>
-<!-- demo:end -->
 
 <script>
 (function () {
   'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var nav = document.getElementById('nav');
   var navToggle = document.getElementById('navToggle');
   var navLinks = document.getElementById('navLinks');
-  if (nav && navToggle && navLinks) {
-    var onScroll = function () { nav.classList.toggle('solid', window.scrollY > 24); };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    navToggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  navToggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    navLinks.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+  });
+  navLinks.addEventListener('click', function (e) {
+    if (e.target.closest('a')) { nav.classList.remove('open'); navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // 首屏三幕
+  var story = document.getElementById('story');
+  var scenes = Array.prototype.slice.call(story.querySelectorAll('.scene'));
+  var tabs = Array.prototype.slice.call(story.querySelectorAll('.story-tab'));
+  var idx = 0, timer = null, paused = false;
+
+  function paint(n) {
+    idx = (n + scenes.length) % scenes.length;
+    scenes.forEach(function (s, i) {
+      s.classList.toggle('on', i === idx);
+      s.setAttribute('aria-hidden', String(i !== idx));
     });
-    navLinks.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        nav.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      }
+    tabs.forEach(function (t, i) {
+      t.classList.toggle('on', i === idx);
+      t.setAttribute('aria-selected', String(i === idx));
     });
   }
-
-  var raw = document.getElementById('demo-data');
-  var data = null;
-  try { data = raw ? JSON.parse(raw.textContent) : null; } catch (e) { data = null; }
-  if (!data || !data.job) return;
-
-  var esc = function (s) {
-    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-    });
-  };
-  var set = function (id, html) {
-    var el = document.getElementById('panel-' + id);
-    if (el) el.innerHTML = html;
-  };
-  var head = function (title, meta, pill) {
-    return '<div class="doc-head"><h3>' + esc(title) + '</h3>'
-      + (meta ? '<span class="meta">' + esc(meta) + '</span>' : '')
-      + (pill ? '<span class="pill">' + esc(pill) + '</span>' : '') + '</div>';
-  };
-
-  /* 岗位决策卡 */
-  (function () {
-    var c = data.card;
-    var html = head(data.job.title + ' · 岗位决策卡', data.job.dept + ' · 招聘' + data.job.headcount + '人', '澄清' + data.progress.percent + '% · 可开招');
-    html += '<div class="doc-grid"><div class="doc-block"><h4>五个必答问题</h4><ol class="qa">'
-      + c.mustAnswer.map(function (q) {
-        return '<li><div class="q">' + esc(q.text) + '</div><div class="a">' + esc(q.value) + '</div></li>';
-      }).join('') + '</ol></div>';
-    html += '<div class="doc-block"><h4>否决线</h4><ul class="plain">'
-      + c.vetoes.map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('')
-      + '</ul><h4 style="margin-top:18px">待验证假设</h4><ul class="plain">'
-      + c.assumptions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('')
-      + '</ul></div></div>';
-    html += '<div class="doc-block" style="margin-top:18px"><h4>五维权重（合计100%）</h4><div class="weight">'
-      + c.dimensions.map(function (d) {
-        return '<div><b>' + esc(d.label) + '</b><i><u style="width:' + Number(d.weight) + '%"></u></i><em>' + esc(d.weight) + '%</em></div>';
-      }).join('') + '</div></div>';
-    html += '<div class="callout info">可开招的门槛：5个关键问题答完，整体澄清 ≥ 70%。这份画像待确认' + esc(c.pendingCount) + '条。</div>';
-    set('card', html);
-  })();
-
-  /* 招聘JD */
-  (function () {
-    var text = String(data.jd.text || '');
-    var blocks = text.split(/\n(?=【)/).map(function (s) { return s.trim(); }).filter(Boolean);
-    var html = head(data.job.title + ' · 招聘JD', '需求条件 + 澄清答案 + 公司信息', '五段结构');
-    blocks.forEach(function (b) {
-      var m = b.match(/^【(.+?)】\n?([\s\S]*)$/);
-      if (!m) return;
-      var body = m[2].trim();
-      html += '<div class="jd-block"><h4>' + esc(m[1]) + '</h4>';
-      if (/^\d+\./.test(body)) {
-        var items = body.split('\n').map(function (l) { return l.replace(/^\d+\.\s*/, '').trim(); }).filter(Boolean);
-        html += '<ol>' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ol>';
-      } else {
-        html += '<p>' + esc(body) + '</p>';
-      }
-      html += '</div>';
-    });
-    var hits = data.jd.lint || [];
-    if (hits.length) {
-      html += '<div class="callout"><b>空话检测标出' + hits.length + '处：</b>'
-        + hits.map(function (h) {
-          return '<div style="margin-top:6px">「' + esc(h.text) + '」：' + esc(h.issue) + '。' + esc(h.hint) + '</div>';
-        }).join('') + '</div>';
-    } else {
-      html += '<div class="callout ok">空话检测通过：任职要求里没有不可验证的表述。</div>';
-    }
-    html += '<div class="callout info">规则层负责取对内容，AI只负责把内部备忘改写成对外文案，不新增或删除事实条件。</div>';
-    set('jd', html);
-  })();
-
-  /* BEI 题库 */
-  (function () {
-    var qs = data.bei.questions.slice(0, 3);
-    var html = head(data.job.title + ' · BEI题库', '共' + data.bei.total + '题 · 用了' + data.bei.source.answersUsed.length + '条画像答案', '展示前3题');
-    html += '<div class="callout info">验证目标：<b>' + esc(data.card.oneLiner || data.bei.source.success || '') + '</b></div>';
-    qs.forEach(function (q, i) {
-      html += '<div class="qcard"><div class="qhead"><span class="tag">' + esc(q.dimensionLabel) + '</span>第' + (i + 1) + '题</div>'
-        + '<div class="qtext">' + esc(q.text) + '</div><ul class="probes">'
-        + (q.probes || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>'
-        + '<div class="two"><div><b>观察点</b>' + esc(q.observe) + '</div><div><b>不合格回答</b>' + esc(q.bad) + '</div></div></div>';
-    });
-    html += '<div class="callout info">题目可以逐题改、删、加自定义题，改完保存到本地。</div>';
-    set('bei', html);
-  })();
-
-  /* 五维锚定 */
-  (function () {
-    var dims = data.anchors.dimensions;
-    var first = dims[0];
-    var html = head(data.job.title + ' · 五维锚定表', '5维 × 5级 · 可逐格编辑', '权重' + first.weight + '%');
-    html += '<div class="anchor-feature"><h4>' + esc(first.label) + ' · 1–5分</h4><div class="anchor-list">'
-      + [1, 2, 3, 4, 5].map(function (n) {
-        return '<div><b>' + n + '分</b><span>' + esc(first.anchors[n] || '') + '</span></div>';
-      }).join('') + '</div></div>';
-    html += '<div class="anchor-mini">'
-      + dims.slice(1).map(function (d) {
-        return '<div><h5>' + esc(d.label) + ' · ' + esc(d.weight) + '%</h5><p>' + esc(d.anchors[3] || '') + '</p><span>3分标准</span></div>';
-      }).join('') + '</div>';
-    html += '<div class="callout info">把「沟通能力强」翻译成1–5分的具体行为，解决「凭感觉否人」。</div>';
-    set('anchor', html);
-  })();
-
-  /* 评分校准 */
-  (function () {
-    var s = data.scoring;
-    var html = head(data.job.title + ' · 评分与校准', s.summary.candidates + '位候选人 · 分歧' + s.summary.dividedCases + ' · 否决' + s.summary.vetoCases, '加权评分');
-    s.groups.forEach(function (g) {
-      html += '<div class="score-block"><div class="score-head"><b>' + esc(g.candidateName) + '</b><span>' + esc(g.count) + '人 · 均分' + esc(g.avg) + ' · 分差' + esc(g.spread) + '</span></div><div class="reviews">'
-        + g.reviews.map(function (r) {
-          return '<div class="review"><b>' + esc(r.interviewer) + '</b><span class="grade ' + esc(r.grade) + '">'
-            + (r.grade === 'REJECT' ? '否决' : esc(r.grade)) + ' · ' + esc(r.weighted) + '</span><p>证据：' + esc(r.evidence) + '</p></div>';
-        }).join('') + '</div></div>';
-    });
-    if (data.agenda && data.agenda.blocks.length) {
-      html += '<div class="agenda"><div class="doc-block"><h4>校准议程（按分歧度排序）</h4><ul>'
-        + data.agenda.blocks.map(function (b) {
-          return '<li><span>' + esc(b.time) + '</span><div><b>' + esc(b.title) + '</b><br>' + esc(b.detail) + '</div></li>';
-        }).join('') + '</ul></div></div>';
-    }
-    set('scoring', html);
-  })();
-
-  /* 背调清单 */
-  (function () {
-    var r = data.reference;
-    var html = head(data.job.title + ' · 背调辅助清单', '白名单模板 + 岗位画像', r.flagged ? r.flagged + '题含敏感词' : '全部通过检查');
-    html += '<div class="doc-block"><h4>流程提示</h4><ol class="plain">'
-      + r.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ol></div>';
-    html += '<ul class="ref-list">'
-      + r.questions.slice(0, 7).map(function (q) {
-        return '<li>' + esc(q.text) + '<span>' + esc(q.origin) + '</span></li>';
-      }).join('') + '</ul>';
-    var sd = r.screenDemo;
-    if (sd && sd.result && sd.result.hits && sd.result.hits.length) {
-      html += '<div class="callout"><b>敏感词扫描示例</b><div style="margin-top:5px">输入：「' + esc(sd.input) + '」</div>'
-        + sd.result.hits.map(function (h) {
-          return '<div class="hit">' + esc(h.type) + '「' + esc(h.word) + '」：' + esc(h.suggestion) + '</div>';
-        }).join('') + '</div>';
-    }
-    html += '<div class="callout info">只做建议，不替代第三方背调。联系人由候选人提供，联系前先取得同意。</div>';
-    set('reference', html);
-  })();
-
-  /* 页签 */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.out-tab'));
-  var panels = Array.prototype.slice.call(document.querySelectorAll('.out-panel'));
-  var easeOut = getComputedStyle(document.documentElement).getPropertyValue('--ease').trim() || 'cubic-bezier(0.23,1,0.32,1)';
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var select = function (id) {
-    tabs.forEach(function (t) {
-      var on = t.getAttribute('data-tab') === id;
-      t.classList.toggle('on', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    panels.forEach(function (p) {
-      var show = p.id === 'panel-' + id;
-      if (!show) { p.hidden = true; return; }
-      p.hidden = false;
-      if (!p.animate) return;
-      if (p._anim) p._anim.cancel();
-      p._anim = p.animate(
-        reduceMotion.matches
-          ? [{ opacity: 0 }, { opacity: 1 }]
-          : [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
-        { duration: reduceMotion.matches ? 120 : 160, easing: easeOut }
-      );
-    });
-  };
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () { select(t.getAttribute('data-tab')); });
-    t.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-      e.preventDefault();
-      var i = tabs.indexOf(t);
-      var next = e.key === 'ArrowDown' ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
-      tabs[next].focus();
-      select(tabs[next].getAttribute('data-tab'));
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() {
+    stop();
+    if (reduce || paused) return;
+    timer = setInterval(function () { paint(idx + 1); }, 5200);
+  }
+  function resetBar() {
+    var bar = tabs[idx].querySelector('.tab-bar i');
+    if (!bar) return;
+    bar.style.animation = 'none';
+    void bar.offsetWidth;
+    bar.style.animation = '';
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      paint(i);
+      resetBar();
+      if (!paused) start();
     });
   });
-  select('card');
-
-  /* 材料预览折叠：只切换类，不做高度动画 */
-  var preview = document.querySelector('.out-preview');
-  var panelToggle = document.getElementById('panelToggle');
-  if (preview && panelToggle) {
-    var panelLabel = panelToggle.querySelector('span');
-    var setExpanded = function (expand) {
-      preview.classList.toggle('is-expanded', expand);
-      panelToggle.setAttribute('aria-expanded', expand ? 'true' : 'false');
-      panelLabel.textContent = expand ? '收起示例' : '展开完整示例';
-    };
-    panelToggle.addEventListener('click', function () {
-      setExpanded(panelToggle.getAttribute('aria-expanded') !== 'true');
-    });
+  function pause() {
+    paused = true;
+    story.classList.add('paused');
+    stop();
   }
+  function resume() {
+    paused = false;
+    story.classList.remove('paused');
+    if (!story.matches(':hover') && !story.contains(document.activeElement)) {
+      resetBar();
+      start();
+    }
+  }
+  story.addEventListener('pointerenter', pause);
+  story.addEventListener('pointerleave', function () { paused = false; story.classList.remove('paused'); if (!story.contains(document.activeElement)) { resetBar(); start(); } });
+  story.addEventListener('focusin', pause);
+  story.addEventListener('focusout', function () { setTimeout(function () { if (!story.matches(':hover') && !story.contains(document.activeElement)) { paused = false; story.classList.remove('paused'); resetBar(); start(); } }, 0); });
+  story.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); paint(idx + 1); resetBar(); start(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); paint(idx - 1); resetBar(); start(); }
+  });
+  if (reduce) { story.classList.add('paused'); paint(2); } else { paint(0); start(); }
+
+  // 真实界面 tabs
+  var demoTabs = Array.prototype.slice.call(document.querySelectorAll('.demo-tab'));
+  var shotPanels = Array.prototype.slice.call(document.querySelectorAll('.shot-panel'));
+  var shotName = document.getElementById('shotName');
+  var shotCap = document.getElementById('shotCap');
+  var meta = {
+    jobs: ['岗位工作台 · 需求条件与岗位画像', '一段需求、一份画像，进度和卡点都在这一页。'],
+    scoring: ['评分校准 · 五维评分与校准汇总', '五个维度打分，行为证据必填，分差自动汇总。'],
+    export: ['导出材料 · Markdown预览与导出', 'Markdown、Word、PDF一键导出，内容与画像一致。']
+  };
+  demoTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var key = tab.dataset.panel;
+      demoTabs.forEach(function (t) { var on = t === tab; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); });
+      shotPanels.forEach(function (p) { p.classList.toggle('on', p.dataset.panel === key); });
+      if (meta[key]) { shotName.textContent = meta[key][0]; shotCap.textContent = meta[key][1]; }
+    });
+  });
+
+  // 滚动显现 + 数字
+  var fx = Array.prototype.slice.call(document.querySelectorAll('.fx'));
+  if (!('IntersectionObserver' in window) || reduce) {
+    fx.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+      entry.target.querySelectorAll('[data-count]').forEach(function (el) {
+        var target = parseInt(el.dataset.count, 10);
+        if (isNaN(target) || reduce) { el.textContent = String(target); return; }
+        var startTime = null;
+        function tick(ts) {
+          if (!startTime) startTime = ts;
+          var p = Math.min((ts - startTime) / 800, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  fx.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>
