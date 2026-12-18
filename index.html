@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png?v=4">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"招聘分析与面试工具包","alternateName":"HIRE INSIGHT","applicationCategory":"BusinessApplication","applicationSubCategory":"Recruiting","operatingSystem":"macOS,Windows10,Windows11","softwareVersion":"0.2.0","description":"本地招聘决策工具：把一段招聘需求写成岗位画像、招聘JD、15道面试题、五维评分表和背调清单；两个真实海外运营岗已用它完成面试与终评；数据默认只存本机。","url":"https://qscf6-live.github.io/hire-insight-site/","inLanguage":"zh-CN","featureList":["岗位画像与需求澄清","招聘JD与空话检测","15道结构化面试题","五维评分锚点与校准","局域网面试间","背调辅助清单","Markdown/Word/PDF导出","本机数据存储、备份与恢复"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"招聘分析与面试工具包","alternateName":"HIRE INSIGHT","applicationCategory":"BusinessApplication","applicationSubCategory":"Recruiting","operatingSystem":"macOS,Windows10,Windows11","softwareVersion":"0.2.0","description":"本地招聘决策工具：把一段招聘需求写成岗位画像、招聘JD、15道面试题、五维评分表和背调清单；两个真实海外运营岗已用它完成面试与终评；数据默认只存本机。","url":"https://qscf6-live.github.io/hire-insight-site/","inLanguage":"zh-CN","featureList":["岗位画像与需求澄清","招聘JD与空话检测","结构化面试题与结合简历的个性化追问","五维评分锚点与校准","局域网面试间（手动终止链接）","面试录音转写与综合面评草稿","背调辅助清单","Markdown/Word/PDF导出","本机数据存储、备份与恢复"]}
 </script>
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -714,7 +714,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
           <div class="pd-body">
             <div class="pd-lan">
               <div class="pd-link pd-i"><span>本场链接</span><code>192.168.1.24:5173/s/7f3a</code></div>
-              <div class="pd-lan-row pd-i"><b>只给这一场</b><span>24小时后失效</span></div>
+              <div class="pd-lan-row pd-i"><b>只给这一场</b><span>手动终止才失效</span></div>
               <div class="pd-lan-row pd-i"><b>手机端看不到</b><span>手机号、年龄、性别</span></div>
               <div class="pd-lan-row pd-i"><b>提交回传电脑</b><span>0云端账号</span></div>
             </div>
@@ -725,7 +725,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
             <span class="pd-send">发送<span class="pd-ring"></span><span class="cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span>
           </div>
         </div>
-        <div class="live-copy"><h3>手机只拿这一场</h3><p>同一个Wi-Fi打开链接就能填，不用装软件；链接24小时失效，提交后直接回到你的电脑。</p></div>
+        <div class="live-copy"><h3>手机只拿这一场</h3><p>同一个Wi-Fi打开链接就能填，不用装软件；链接不会自动过期，面试结束后在评分页手动终止。</p></div>
       </article>
     </div>
   </div>
@@ -828,7 +828,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
   <div class="wrap local-grid">
     <div class="phone-stage fx">
       <div class="phone"><img src="assets/shot-lan.jpg?v=2" alt="手机端局域网面试间：候选人摘要、面试题、观察点与现场记录" width="780" height="1600" loading="lazy"></div>
-      <div class="sticky-note">仅这一场<b>24小时后失效</b></div>
+      <div class="sticky-note">仅这一场<b>手动终止才失效</b></div>
       <span class="phone-cap">手机面试间 · 真实界面</span>
     </div>
     <div class="local-copy">
@@ -836,10 +836,11 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
       <h2>手机能打分<br>数据留本机</h2>
       <p class="lead">面试官不用装软件、不用登录。连同一个Wi-Fi打开链接，就能看到这一场的题，填观察和评分。</p>
       <ul class="checklist">
-        <li><b>只给这一场</b><span>链接默认24小时过期，提交后失效，可随时撤销。</span></li>
+        <li><b>只给这一场</b><span>链接不会自动过期，提交后不能重复提交，可在评分页手动终止。</span></li>
         <li><b>不看无关信息</b><span>手机端只有本场资料，不含手机号、年龄、性别。</span></li>
         <li><b>回传到你的电脑</b><span>评分直接进主持人电脑，重启后还在。</span></li>
-        <li><b>不填API Key也能用</b><span>填了也只存本机，界面只显示后四位。</span></li>
+        <li><b>免费模型，Key只存本机</b><span>默认智谱GLM-4.7-Flash（免费），也可选魔搭免费额度或本地模型；不预设付费服务，Key只存本机。</span></li>
+        <li><b>录音整理面评</b><span>可选：面试官在链接里录音或上传手机录音，回到电脑转写并整理面评草稿，结论由面试官确认。</span></li>
       </ul>
       <div class="privacy-line"><span>data.json 本机存储</span><span>0云端账号</span><span>0遥测</span><span>可备份恢复</span></div>
     </div>
@@ -856,7 +857,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
     <div class="steps fx">
       <div><span>01</span><b>拖进「应用程序」</b><p>macOS打开dmg拖进Applications；Windows运行Setup。</p></div>
       <div><span>02</span><b>被拦一次，允许它</b><p>macOS在「隐私与安全性」点「仍要打开」；Windows点「仍要运行」。</p></div>
-      <div><span>03</span><b>填授权码</b><p>离线校验，不联网也能激活。授权按有效期控制，可选绑定设备。</p></div>
+      <div><span>03</span><b>填授权码，跟引导走</b><p>离线校验激活。首次打开有新手引导，重点教你把免费模型API配好（可跳过）。</p></div>
     </div>
 
     <div class="dl-list fx">
