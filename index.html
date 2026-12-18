@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png?v=4">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"招聘分析与面试工具包","alternateName":"HIRE INSIGHT","applicationCategory":"BusinessApplication","applicationSubCategory":"Recruiting","operatingSystem":"macOS,Windows10,Windows11","softwareVersion":"0.2.0","description":"本地招聘决策工具：把一段招聘需求写成岗位画像、招聘JD、15道面试题、五维评分表和背调清单；两个真实海外运营岗已用它完成面试与终评；数据默认只存本机。","url":"https://qscf6-live.github.io/hire-insight-site/","inLanguage":"zh-CN","featureList":["岗位画像与需求澄清","招聘JD与空话检测","结构化面试题与结合简历的个性化追问","五维评分锚点与校准","局域网面试间（手动终止链接）","面试录音转写与综合面评草稿","背调辅助清单","Markdown/Word/PDF导出","本机数据存储、备份与恢复"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"招聘分析与面试工具包","alternateName":"HIRE INSIGHT","applicationCategory":"BusinessApplication","applicationSubCategory":"Recruiting","operatingSystem":"macOS,Windows10,Windows11","softwareVersion":"0.3.0","description":"本地招聘决策工具：把一段招聘需求写成岗位画像、招聘JD、15道面试题、五维评分表和背调清单；两个真实海外运营岗已用它完成面试与终评；数据默认只存本机。","url":"https://qscf6-live.github.io/hire-insight-site/","inLanguage":"zh-CN","featureList":["岗位画像与需求澄清","招聘JD与空话检测","结构化面试题与结合简历的个性化追问","五维评分锚点与校准","局域网面试间（手动终止链接）","面试录音转写与综合面评草稿","免费模型API配置与WorkBuddy微信扫码登录","背调辅助清单","Markdown/Word/PDF导出","本机数据存储、备份与恢复"]}
 </script>
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -522,7 +522,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <span class="eyebrow"><i></i>本地招聘决策工具 · macOS/Windows · v0.2.0</span>
+      <span class="eyebrow"><i></i>本地招聘决策工具 · macOS/Windows · v0.3.0</span>
       <h1>先定<span class="uline">标准</span><br>再开始招</h1>
       <p class="hero-lead">把一段模糊的招聘需求，问清楚、写下来，变成面试官能直接用的材料。数据默认只留在你的电脑里。</p>
       <div class="hero-actions">
@@ -857,33 +857,33 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
     <div class="steps fx">
       <div><span>01</span><b>拖进「应用程序」</b><p>macOS打开dmg拖进Applications；Windows运行Setup。</p></div>
       <div><span>02</span><b>被拦一次，允许它</b><p>macOS在「隐私与安全性」点「仍要打开」；Windows点「仍要运行」。</p></div>
-      <div><span>03</span><b>填授权码，跟引导走</b><p>离线校验激活。首次打开有新手引导，重点教你把免费模型API配好（可跳过）。</p></div>
+      <div><span>03</span><b>填授权码，跟引导走</b><p>离线校验激活。首次打开有新手引导，重点教你把免费模型API配好（可跳过）；也可用WorkBuddy微信扫码登录（测试通道）。</p></div>
     </div>
 
     <div class="dl-list fx">
       <div class="dl-item">
         <div class="dl-row">
           <div class="dl-os"><b>macOS</b><span>Apple Silicon · M系列芯片</span></div>
-          <span class="dl-size">122MB</span>
-          <a class="dl-btn" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-0.2.0-arm64.dmg" target="_blank" rel="noopener">下载.dmg</a>
+          <span class="dl-size">128MB</span>
+          <a class="dl-btn" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.3.0/hire-insight-0.3.0-arm64.dmg" target="_blank" rel="noopener">下载.dmg</a>
         </div>
-        <details class="dl-hash"><summary>校验 SHA-256</summary><code>f38bb1da9840600932bc1ed0cdda6bdd00698b5ada74ef7bf78c651d98ff9d07</code></details>
+        <details class="dl-hash"><summary>校验 SHA-256</summary><code>4459b1248f16e15e8d004ac870b11c33cb55c7d0454d76e779c7d1acc4ab0cbf</code></details>
       </div>
       <div class="dl-item">
         <div class="dl-row">
           <div class="dl-os"><b>macOS</b><span>Intel芯片</span></div>
-          <span class="dl-size">126MB</span>
-          <a class="dl-btn" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-0.2.0-x64.dmg" target="_blank" rel="noopener">下载x64.dmg</a>
+          <span class="dl-size">133MB</span>
+          <a class="dl-btn" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.3.0/hire-insight-0.3.0-x64.dmg" target="_blank" rel="noopener">下载x64.dmg</a>
         </div>
-        <details class="dl-hash"><summary>校验 SHA-256</summary><code>2e9270fea838998abec6d1ecd3700abef3c31895d4d49f429cdef99b0da501cf</code></details>
+        <details class="dl-hash"><summary>校验 SHA-256</summary><code>87788407235cd357b2059c08cfad005b2a4347873987de73f16cb459edc5e63e</code></details>
       </div>
       <div class="dl-item">
         <div class="dl-row">
           <div class="dl-os"><b>Windows</b><span>x64 · Windows10/11。首次运行如遇SmartScreen，点「更多信息 → 仍要运行」。</span></div>
-          <span class="dl-size">95MB</span>
-          <a class="dl-btn" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.2.0/hire-insight-setup-0.2.0.exe" target="_blank" rel="noopener">下载.exe</a>
+          <span class="dl-size">100MB</span>
+          <a class="dl-btn" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.3.0/hire-insight-setup-0.3.0.exe" target="_blank" rel="noopener">下载.exe</a>
         </div>
-        <details class="dl-hash"><summary>校验 SHA-256</summary><code>51ec3a6f5d0cdfa9d53cd5609bbd8261847e9eae6f16b81202a07ebfd59584ee</code></details>
+        <details class="dl-hash"><summary>校验 SHA-256</summary><code>d67dfada152d3d937155884d71efb54df7faeac1d6b3d46a2b45479ee5de07cd</code></details>
       </div>
     </div>
 
@@ -904,7 +904,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
       </div>
     </div>
     <p class="note-line">边界也说清楚：适合1–3人的HR团队；不适合需要全流程ATS的大型团队，或校招海量筛选。</p>
-    <div class="version-line"><b>v0.2.0</b><span>macOS Apple Silicon/Intel · Windows x64</span><span>本地运行 · 默认不上云</span></div>
+    <div class="version-line"><b>v0.3.0</b><span>macOS Apple Silicon/Intel · Windows x64</span><span>本地运行 · 默认不上云</span></div>
   </div>
 </section>
 
