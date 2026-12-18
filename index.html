@@ -110,6 +110,13 @@ code{font-family:var(--mono);font-size:.86em;background:rgba(29,34,29,.06);borde
 .dossier::after{transform:rotate(.8deg) translate(5px,3px);background:#f8f3e7;z-index:1}
 .sheet{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:26px 28px 22px;background:var(--surface);border:1px solid var(--line);border-radius:3px;box-shadow:0 26px 46px -24px rgba(17,26,20,.45);opacity:0;pointer-events:none;transform:translate(10px,12px) scale(.985) rotate(.5deg);transition:opacity .32s var(--ease),transform .5s var(--ease)}
 .sheet.on{opacity:1;pointer-events:auto;transform:none}
+.sheet.on>*{animation:sheetUp .5s var(--ease) both}
+.sheet.on>*:nth-child(2){animation-delay:.05s}
+.sheet.on>*:nth-child(3){animation-delay:.1s}
+.sheet.on>*:nth-child(4){animation-delay:.15s}
+.sheet.on>*:nth-child(5){animation-delay:.2s}
+.sheet.on>*:nth-child(6){animation-delay:.25s}
+@keyframes sheetUp{from{opacity:0;transform:translateY(7px)}to{opacity:1}}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line);font:10.5px/1.2 var(--mono);letter-spacing:.04em;color:var(--muted)}
 .sheet-head .sheet-kicker{color:var(--pine);font-weight:600}
 .sheet h3{margin-top:20px;font-size:27px;line-height:1.25}
@@ -181,7 +188,87 @@ code{font-family:var(--mono);font-size:.86em;background:rgba(29,34,29,.06);borde
 .ledger-row p{font-size:14.5px;line-height:1.75;color:var(--muted);max-width:620px}
 .l-out{justify-self:end;padding:5px 10px;border:1px solid var(--line);font-size:11.5px;color:var(--pine);white-space:nowrap;background:rgba(223,234,227,.5)}
 
-/* ===== 02 方法 ===== */
+/* ===== 02 现场演示 ===== */
+.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.live-card{background:var(--surface);border:1px solid var(--line);box-shadow:6px 7px 0 rgba(29,34,29,.08);padding:20px 22px 22px;display:flex;flex-direction:column}
+.live-copy{padding-top:16px}
+.live-copy h3{font-size:22px;line-height:1.3}
+.live-copy p{margin-top:8px;font-size:13.5px;line-height:1.75;color:var(--muted)}
+.pd{position:relative;background:var(--paper);border:1px solid var(--line);box-shadow:4px 5px 0 rgba(29,34,29,.07);padding:13px 14px 12px;display:flex;flex-direction:column;min-height:238px}
+.pd::before{content:"";position:absolute;left:50%;top:-9px;width:56px;height:16px;transform:translateX(-50%) rotate(-1.8deg);background:rgba(205,184,142,.65);border-left:1px dashed rgba(29,34,29,.12);border-right:1px dashed rgba(29,34,29,.12)}
+.pd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft);font:10.5px/1.2 var(--mono);letter-spacing:.03em;color:var(--muted)}
+.pd-kicker{color:var(--pine);font-weight:600}
+.pd-state{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pd-state i{width:5px;height:5px;border-radius:50%;background:var(--pine);flex:none;animation:pdPulse 1.9s ease-in-out infinite}
+@keyframes pdPulse{50%{opacity:.3}}
+.pd-body{flex:1;padding:10px 0 8px;display:flex;flex-direction:column;justify-content:center}
+.pd-input{display:flex;align-items:center;gap:7px;padding:4px 5px 4px 9px;background:var(--surface);border:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.pd-ic{flex:none;width:14px;height:14px;color:var(--stamp);display:inline-flex}
+.pd-ic svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pd-text{flex:1;min-width:0;display:flex;align-items:center;height:16px;white-space:nowrap;overflow:hidden;color:var(--ink)}
+.pd-caret{flex:none;width:1px;height:11px;margin-left:1px;background:var(--ink);animation:pdBlink 1s steps(1) infinite}
+@keyframes pdBlink{50%{opacity:0}}
+.pd-send{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 9px;background:var(--pine);color:var(--surface);font-size:11px;font-weight:600;letter-spacing:.02em;transition:background-color .15s,transform .12s}
+.pd.clicking .pd-send{transform:scale(.92);background:var(--pine-deep)}
+.pd-ring{position:absolute;inset:-1px;border:1.5px solid var(--pine);opacity:0;pointer-events:none}
+.pd.clicking .pd-ring{animation:pdRing .55s ease-out}
+@keyframes pdRing{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+.pd-send .cursor{position:absolute;right:-6px;bottom:-9px;width:12px;height:12px;opacity:0;transform:translate(15px,13px);transition:opacity .3s ease,transform .45s var(--ease);pointer-events:none;z-index:4;filter:drop-shadow(0 2px 2px rgba(15,18,30,.25))}
+.pd-send .cursor svg{display:block;width:12px;height:12px}
+.pd.armed .cursor{opacity:1;transform:translate(0,0)}
+.pd.clicking .cursor{transform:translate(0,0) scale(.84)}
+.pd .pd-i{transition:opacity .32s ease,transform .36s var(--ease)}
+.pd.pre .pd-i{opacity:0;transform:translateY(6px)}
+
+/* 演示01：需求澄清 */
+.pd-asks{display:grid;gap:6px}
+.pd-qa{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:7px;padding:4px 8px;background:var(--surface);border:1px solid var(--line-soft);font-size:11.5px;line-height:1.45}
+.pd-qa>span{width:16px;height:16px;border:1px solid var(--line);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:var(--stamp);flex:none}
+.pd-qa p{color:var(--muted)}
+.pd-qa b{font-weight:600;color:var(--ink);text-align:right}
+.pd-a .pd-qa:nth-child(1){transition-delay:.04s}
+.pd-a .pd-qa:nth-child(2){transition-delay:.16s}
+.pd-a .pd-qa:nth-child(3){transition-delay:.28s}
+.pd-stamp-row{display:flex;justify-content:flex-end;margin-top:6px}
+.pd-stamp{display:inline-block;padding:5px 9px;border:2px solid var(--stamp);border-radius:3px;color:var(--stamp);font:700 17px/1 var(--serif);letter-spacing:.1em;transform:rotate(-7deg);opacity:.88;pointer-events:none;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px rgba(207,75,44,.35);transition:opacity .24s ease,transform .4s cubic-bezier(.2,1.5,.4,1);transition-delay:.46s}
+.pd.pre .pd-stamp{opacity:0;transform:scale(1.5) rotate(-16deg)}
+
+/* 演示02：空话检测 */
+.pd-redline{position:relative;padding:7px 9px;border:1px solid var(--line);background:var(--surface-2);font-size:12px;color:var(--ink-2);transition-delay:.04s}
+.pd-redline s{text-decoration:none;background:linear-gradient(var(--stamp),var(--stamp)) no-repeat 0 58%/100% 2px;transition:background-size .5s ease .16s}
+.pd.pre .pd-redline s{background-size:0 2px}
+.pd-redline i{position:absolute;right:-6px;top:-9px;padding:1px 6px;background:var(--stamp);color:#fff;font:normal 9.5px/1.6 var(--mono);transform:rotate(3deg)}
+.pd-jd-good{margin-top:9px;font-size:12px;line-height:1.6;color:var(--muted);transition-delay:.42s}
+.pd-jd-good b{color:var(--pine-deep);font-weight:600;background:linear-gradient(transparent 62%,var(--pine-soft) 62%)}
+.pd-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;transition-delay:.64s}
+.pd-tags span{padding:2px 7px;border:1px solid var(--line);background:var(--surface);font-size:10px;color:var(--muted)}
+
+/* 演示03：评分校准 */
+.pd-scores{display:grid}
+.pd-sc{display:grid;grid-template-columns:60px 1fr 18px;align-items:center;gap:10px;padding:5px 2px;border-bottom:1px solid var(--line-soft);font-size:11.5px;color:var(--muted)}
+.pd-sc .dots{display:flex;gap:4px}
+.pd-sc .dots i{width:11px;height:11px;border:1px solid var(--pine);border-radius:50%;transition:transform .3s cubic-bezier(.2,1.5,.4,1),background-color .3s ease}
+.pd-sc .dots i.on{background:var(--pine)}
+.pd.pre .pd-sc .dots i.on{transform:scale(0);background:transparent}
+.pd-sc b{font:600 14px/1 var(--serif);text-align:right;color:var(--ink);transition:opacity .3s ease}
+.pd.pre .pd-sc b{opacity:0}
+.pd-diff{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:9px;padding:5px 8px;background:var(--stamp-soft);color:var(--stamp);font-size:11.5px;font-weight:600;transition-delay:.62s}
+.pd-diff small{font-size:10.5px;font-weight:400;color:#8d4a3a}
+
+/* 演示04：手机面试间 */
+.pd-lan{display:grid}
+.pd-link{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);background:var(--surface);transition-delay:.04s}
+.pd-link span{font-size:10px;color:var(--muted);flex:none}
+.pd-link code{font:600 11px/1.4 var(--mono);background:none;border:0;padding:0;color:var(--pine);word-break:break-all}
+.pd-lan-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px dashed var(--line-soft);font-size:11.5px}
+.pd-lan-row:last-child{border-bottom:0}
+.pd-lan-row b{font-weight:600}
+.pd-lan-row span{color:var(--muted);font-size:11px}
+.pd-d .pd-lan-row:nth-child(2){transition-delay:.14s}
+.pd-d .pd-lan-row:nth-child(3){transition-delay:.26s}
+.pd-d .pd-lan-row:nth-child(4){transition-delay:.38s}
+
+/* ===== 03 方法 ===== */
 .method{background:var(--surface-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
 .spread{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:stretch}
 .doc{position:relative;background:var(--surface);border:1px solid var(--line);padding:28px 28px 22px;box-shadow:7px 8px 0 rgba(29,34,29,.10);display:flex;flex-direction:column;min-height:342px}
@@ -208,7 +295,7 @@ code{font-family:var(--mono);font-size:.86em;background:rgba(29,34,29,.06);borde
 .diff-line small{font-weight:400;color:#8d4a3a}
 .quote-ev{font-size:13px;line-height:1.65;color:var(--muted);padding-left:12px;border-left:2px solid var(--ochre)}
 
-/* ===== 03 真实界面 ===== */
+/* ===== 04 真实界面 ===== */
 .shots{background:var(--pine);color:var(--surface);position:relative;overflow:hidden}
 .shots::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:46px 46px;pointer-events:none}
 .shots .wrap{position:relative;z-index:1}
@@ -227,7 +314,7 @@ code{font-family:var(--mono);font-size:.86em;background:rgba(29,34,29,.06);borde
 .shot-pair .shot-frame:last-child{transform:rotate(-.45deg)}
 .shot-pair .shot-frame:hover{transform:rotate(0) translateY(-2px)}
 
-/* ===== 04 案例 ===== */
+/* ===== 05 案例 ===== */
 .case-nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:36px}
 .case-nums div{padding:22px 22px 20px;border-left:1px solid var(--line)}
 .case-nums div:first-child{border-left:0;padding-left:4px}
@@ -250,7 +337,7 @@ code{font-family:var(--mono);font-size:.86em;background:rgba(29,34,29,.06);borde
 .handoff a{flex:none;font-size:13px;font-weight:600;color:var(--pine);white-space:nowrap;border-bottom:1px solid rgba(30,74,60,.35);padding-bottom:3px}
 .handoff a:hover{border-bottom-color:var(--pine)}
 
-/* ===== 05 手机与隐私 ===== */
+/* ===== 06 手机与隐私 ===== */
 .local{background:var(--paper-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
 .local-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:66px;align-items:center}
 .phone-stage{position:relative;display:flex;justify-content:center;padding:10px 0 20px}
@@ -270,7 +357,7 @@ code{font-family:var(--mono);font-size:.86em;background:rgba(29,34,29,.06);borde
 .privacy-line span{display:inline-flex;align-items:center;gap:7px}
 .privacy-line span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--stamp)}
 
-/* ===== 06 下载 ===== */
+/* ===== 07 下载 ===== */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:38px}
 .steps div{padding:20px 24px 22px;border-left:1px solid var(--line)}
 .steps div:first-child{border-left:0;padding-left:4px}
@@ -337,7 +424,8 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
   .l-title small{margin-top:0}
   .ledger-row p{grid-column:2;max-width:none}
   .l-out{grid-column:2;justify-self:start}
-  .spread,.case-grid,.shot-pair{grid-template-columns:1fr}
+  .live-grid,.spread,.case-grid,.shot-pair{grid-template-columns:1fr}
+  .live-card{padding:18px}
   .doc,.case-note{transform:none!important}
   .case-nums{grid-template-columns:1fr 1fr}
   .case-nums div:nth-child(3){border-left:0;padding-left:4px;border-top:1px solid var(--line)}
@@ -384,6 +472,12 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
   .index-in{gap:8px 14px;font-size:11.5px}
   .ledger-row p{font-size:13.5px}
   .doc{padding:24px 20px 18px}
+  .live-card{padding:16px}
+  .live-copy h3{font-size:20px}
+  .pd{min-height:0;padding:12px 12px 10px}
+  .pd-stamp{font-size:15px}
+  .pd-sc{grid-template-columns:52px 1fr 18px;gap:8px}
+  .pd-qa{font-size:11px}
   .case-nums b{font-size:42px}
   .case-note{padding:22px 20px 20px}
   .case-note h3{font-size:21px}
@@ -411,6 +505,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
     </a>
     <nav class="nav-links" id="navLinks" aria-label="主导航">
       <a href="#what">它做什么</a>
+      <a href="#demo">现场演示</a>
       <a href="#method">怎么做到</a>
       <a href="#shots">真实界面</a>
       <a href="#cases">真实案例</a>
@@ -551,11 +646,96 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
   </div>
 </section>
 
-<!-- ===== 02 怎么做到 ===== -->
+<!-- ===== 02 现场演示 ===== -->
+<section class="section live" id="demo">
+  <div class="wrap">
+    <div class="sec-head fx">
+      <div><span class="kicker">02 / 现场演示</span><h2>一句话进去<br>五份材料出来</h2></div>
+      <p>下面四张纸会自己演一遍：光标点一下，字一个个打进去，结果一张张弹出来。不用装，看下去就懂。</p>
+    </div>
+    <div class="live-grid">
+      <article class="live-card fx">
+        <div class="pd pd-a" data-type="招个海外App运营，英语能工作" data-busy="追问中…" data-done="已答3/3">
+          <div class="pd-top"><span class="pd-kicker">01 / 岗位画像 · 需求澄清</span><span class="pd-state"><i></i><span class="pd-st">待澄清</span></span></div>
+          <div class="pd-body">
+            <div class="pd-asks">
+              <div class="pd-qa pd-i"><span>问</span><p>为什么现在招？</p><b>账号要改由内容带增长</b></div>
+              <div class="pd-qa pd-i"><span>问</span><p>为什么不能内部转？</p><b>现有同事没有GEO/SEO经验</b></div>
+              <div class="pd-qa pd-i"><span>问</span><p>6个月要交付什么？</p><b>一套能复用的内容增长方法</b></div>
+            </div>
+            <div class="pd-stamp-row"><span class="pd-stamp" aria-hidden="true">可以开招</span></div>
+          </div>
+          <div class="pd-input">
+            <span class="pd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></span>
+            <span class="pd-text"><span class="pd-typed"></span><span class="pd-caret" aria-hidden="true"></span></span>
+            <span class="pd-send">澄清<span class="pd-ring"></span><span class="cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span>
+          </div>
+        </div>
+        <div class="live-copy"><h3>先把需求问清楚</h3><p>一句模糊需求进去，它先追问：为什么现在招、为什么不能内部转、6个月要交付什么。答完才盖下「可以开招」。</p></div>
+      </article>
+      <article class="live-card fx">
+        <div class="pd pd-b" data-type="负责海外内容增长，执行力强，抗压" data-busy="检查中…" data-done="圈出2处空话">
+          <div class="pd-top"><span class="pd-kicker">02 / 招聘JD · 空话检测</span><span class="pd-state"><i></i><span class="pd-st">待检查</span></span></div>
+          <div class="pd-body">
+            <div class="pd-redline pd-i"><s>负责海外内容增长，执行力强，抗压</s><i>太虚</i></div>
+            <p class="pd-jd-good pd-i">改成：<b>6个月内跑通从选题到发布的流程，拿得出数据和复盘。</b></p>
+            <div class="pd-tags pd-i"><span>6个月做什么</span><span>做到什么程度</span><span>拿什么证明</span></div>
+          </div>
+          <div class="pd-input">
+            <span class="pd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></span>
+            <span class="pd-text"><span class="pd-typed"></span><span class="pd-caret" aria-hidden="true"></span></span>
+            <span class="pd-send">检查<span class="pd-ring"></span><span class="cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span>
+          </div>
+        </div>
+        <div class="live-copy"><h3>空话当场圈出来</h3><p>「执行力强」「抗压」这种词会被标成太虚，再改写成6个月能验证的结果，面试时问得出来、简历里对得上。</p></div>
+      </article>
+      <article class="live-card fx">
+        <div class="pd pd-c" data-type="三位面试官已交表" data-busy="汇总中…" data-done="分差2档">
+          <div class="pd-top"><span class="pd-kicker">03 / 评分校准 · 同一把尺</span><span class="pd-state"><i></i><span class="pd-st">待汇总</span></span></div>
+          <div class="pd-body">
+            <div class="pd-scores">
+              <div class="pd-sc"><span class="who">面试官A</span><span class="dots"><i class="on" style="transition-delay:.08s"></i><i class="on" style="transition-delay:.13s"></i><i class="on" style="transition-delay:.18s"></i><i class="on" style="transition-delay:.23s"></i><i></i></span><b style="transition-delay:.2s">4</b></div>
+              <div class="pd-sc"><span class="who">面试官B</span><span class="dots"><i class="on" style="transition-delay:.3s"></i><i class="on" style="transition-delay:.35s"></i><i></i><i></i><i></i></span><b style="transition-delay:.32s">2</b></div>
+              <div class="pd-sc"><span class="who">面试官C</span><span class="dots"><i class="on" style="transition-delay:.42s"></i><i class="on" style="transition-delay:.47s"></i><i class="on" style="transition-delay:.52s"></i><i></i><i></i></span><b style="transition-delay:.45s">3</b></div>
+            </div>
+            <div class="pd-diff pd-i">分差2档<small>→ 单独上校准议程，不混进平均分</small></div>
+          </div>
+          <div class="pd-input">
+            <span class="pd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></span>
+            <span class="pd-text"><span class="pd-typed"></span><span class="pd-caret" aria-hidden="true"></span></span>
+            <span class="pd-send">校准<span class="pd-ring"></span><span class="cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span>
+          </div>
+        </div>
+        <div class="live-copy"><h3>分差不上平均分</h3><p>三位面试官用同一道题独立打分；差2档不平均掉，单独摆上校准议程，先看证据，再谈分数。</p></div>
+      </article>
+      <article class="live-card fx">
+        <div class="pd pd-d" data-type="把这场的题发到手机上" data-busy="生成中…" data-done="链接已生成">
+          <div class="pd-top"><span class="pd-kicker">04 / 手机面试间 · 局域网</span><span class="pd-state"><i></i><span class="pd-st">本机模式</span></span></div>
+          <div class="pd-body">
+            <div class="pd-lan">
+              <div class="pd-link pd-i"><span>本场链接</span><code>192.168.1.24:5173/s/7f3a</code></div>
+              <div class="pd-lan-row pd-i"><b>只给这一场</b><span>24小时后失效</span></div>
+              <div class="pd-lan-row pd-i"><b>手机端看不到</b><span>手机号、年龄、性别</span></div>
+              <div class="pd-lan-row pd-i"><b>提交回传电脑</b><span>0云端账号</span></div>
+            </div>
+          </div>
+          <div class="pd-input">
+            <span class="pd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></span>
+            <span class="pd-text"><span class="pd-typed"></span><span class="pd-caret" aria-hidden="true"></span></span>
+            <span class="pd-send">发送<span class="pd-ring"></span><span class="cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span>
+          </div>
+        </div>
+        <div class="live-copy"><h3>手机只拿这一场</h3><p>同一个Wi-Fi打开链接就能填，不用装软件；链接24小时失效，提交后直接回到你的电脑。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 怎么做到 ===== -->
 <section class="section method" id="method">
   <div class="wrap">
     <div class="sec-head fx">
-      <div><span class="kicker">02 / 怎么做到</span><h2>空话变证据<br>分差摆上桌</h2></div>
+      <div><span class="kicker">03 / 怎么做到</span><h2>空话变证据<br>分差摆上桌</h2></div>
       <p>每一条标准都要能被验证：要么是做过的事，要么是拿得出的结果。面试官意见不一致，也不靠平均分糊过去。</p>
     </div>
     <div class="spread">
@@ -584,11 +764,11 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
   </div>
 </section>
 
-<!-- ===== 03 真实界面 ===== -->
+<!-- ===== 04 真实界面 ===== -->
 <section class="section shots" id="shots">
   <div class="wrap">
     <div class="sec-head fx">
-      <div><span class="kicker">03 / 真实界面</span><h2>打开就能用<br>不用先培训</h2></div>
+      <div><span class="kicker">04 / 真实界面</span><h2>打开就能用<br>不用先培训</h2></div>
       <p>三张都是程序里的真实界面。没有概念图，也没有为了好看把按钮画大。</p>
     </div>
     <figure class="shot-frame shot-lead fx">
@@ -608,11 +788,11 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
   </div>
 </section>
 
-<!-- ===== 04 真实案例 ===== -->
+<!-- ===== 05 真实案例 ===== -->
 <section class="section cases" id="cases">
   <div class="wrap">
     <div class="sec-head fx">
-      <div><span class="kicker">04 / 真实用过</span><h2>真跑过面试<br>不是概念图</h2></div>
+      <div><span class="kicker">05 / 真实用过</span><h2>真跑过面试<br>不是概念图</h2></div>
       <p>2026年11–12月，两个海外运营岗。画像、题库、评分表都不是演示数据。</p>
     </div>
     <div class="case-nums fx" aria-label="真实使用数据">
@@ -643,7 +823,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
   </div>
 </section>
 
-<!-- ===== 05 手机面试与数据 ===== -->
+<!-- ===== 06 手机面试与数据 ===== -->
 <section class="section local" id="local">
   <div class="wrap local-grid">
     <div class="phone-stage fx">
@@ -652,7 +832,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
       <span class="phone-cap">手机面试间 · 真实界面</span>
     </div>
     <div class="local-copy">
-      <span class="kicker">05 / 多人面试与数据</span>
+      <span class="kicker">06 / 多人面试与数据</span>
       <h2>手机能打分<br>数据留本机</h2>
       <p class="lead">面试官不用装软件、不用登录。连同一个Wi-Fi打开链接，就能看到这一场的题，填观察和评分。</p>
       <ul class="checklist">
@@ -666,11 +846,11 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
   </div>
 </section>
 
-<!-- ===== 06 下载 ===== -->
+<!-- ===== 07 下载 ===== -->
 <section class="section download" id="download">
   <div class="wrap">
     <div class="sec-head fx">
-      <div><span class="kicker">06 / 开始用</span><h2>下载安装<br>三步开始</h2></div>
+      <div><span class="kicker">07 / 开始用</span><h2>下载安装<br>三步开始</h2></div>
       <p>安装包还没买代码签名证书，系统会拦一次——不是文件损坏。</p>
     </div>
     <div class="steps fx">
@@ -733,7 +913,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
   <div class="wrap foot-in">
     <div class="foot-brand">招聘分析与面试工具包<small>HIRE INSIGHT</small></div>
     <div class="foot-links">
-      <a href="#what">它做什么</a><a href="#method">怎么做到</a><a href="#shots">真实界面</a><a href="#cases">真实案例</a><a href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">GitHub</a><a href="#top">回到顶部</a>
+      <a href="#what">它做什么</a><a href="#demo">现场演示</a><a href="#method">怎么做到</a><a href="#shots">真实界面</a><a href="#cases">真实案例</a><a href="https://github.com/QSCF6-live/hire-insight-site" target="_blank" rel="noopener">GitHub</a><a href="#top">回到顶部</a>
     </div>
     <div class="foot-note">本站为静态页面，不加载第三方脚本、字体或统计代码。界面截图来自程序真实界面，案例候选人信息已去标识。© 2026</div>
   </div>
@@ -825,6 +1005,67 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
     }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
     fx.forEach(function (el) { io.observe(el); });
   }
+
+  // 现场演示：四张纸循环演示 输入→点击→结果
+  (function () {
+    var root = document.querySelector('#demo .live-grid');
+    if (!root) return;
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.pd')).map(function (el) {
+      var st = el.querySelector('.pd-st');
+      return {
+        el: el,
+        typed: el.querySelector('.pd-typed'),
+        st: st,
+        idle: st ? st.textContent : '',
+        busy: el.getAttribute('data-busy') || '处理中…',
+        done: el.getAttribute('data-done') || '',
+        text: el.getAttribute('data-type') || ''
+      };
+    });
+    if (!cards.length || reduce) return;
+    var CYCLE = 7600, STARTS = [0, 650, 1300, 1950];
+    var timers = [];
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function clearTimers() { while (timers.length) clearTimeout(timers.pop()); }
+    function prep(c) {
+      c.el.classList.add('pre');
+      c.el.classList.remove('armed', 'clicking');
+      if (c.typed) c.typed.textContent = '';
+      if (c.st) c.st.textContent = c.idle;
+    }
+    function play(c, offset) {
+      prep(c);
+      var text = c.text, T = text.length;
+      var tType = offset + 720, tClick = tType + T * 72 + 330;
+      later(function () { c.el.classList.add('armed'); }, Math.max(0, tClick - 500));
+      for (var n = 1; n <= T; n++) {
+        later((function (k) { return function () { if (c.typed) c.typed.textContent = text.slice(0, k); }; })(n), tType + (n - 1) * 72);
+      }
+      later(function () { c.el.classList.add('clicking'); }, tClick);
+      later(function () {
+        c.el.classList.remove('clicking');
+        c.el.classList.remove('pre');
+        if (c.st) c.st.textContent = c.busy;
+      }, tClick + 200);
+      later(function () { if (c.st && c.done) c.st.textContent = c.done; }, tClick + 1050);
+      later(function () { c.el.classList.remove('armed'); }, tClick + 1250);
+    }
+    var running = false;
+    function loop() {
+      clearTimers();
+      cards.forEach(function (c, i) { play(c, STARTS[i] || 0); });
+      timers.push(setTimeout(function () { if (running) loop(); }, CYCLE));
+    }
+    if ('IntersectionObserver' in window) {
+      var lio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { if (!running) { running = true; loop(); } }
+          else { running = false; clearTimers(); }
+        });
+      }, { threshold: 0.12 });
+      lio.observe(root);
+    } else { running = true; loop(); }
+  })();
 })();
 </script>
 </body>
