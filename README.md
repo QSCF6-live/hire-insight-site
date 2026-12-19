@@ -22,7 +22,7 @@
 - 单页 `index.html`，CSS与交互脚本全部内联，零第三方字体、脚本和统计代码；使用系统宋体作为标题字体，支持 `prefers-reduced-motion` 静态展示。
 - 视觉语言为暖纸色、松绿色与印章红；与蓝底科技风的BOSS智能筛选官网刻意区分。
 - 界面截图在 `assets/shot-jobs.jpg`、`assets/shot-scoring.jpg`、`assets/shot-export.jpg`、`assets/shot-lan.jpg`，均来自应用真实界面。
-- Windows 下载按钮指向GitHub Release `v0.4.0` 的安装包，macOS 下载按钮仍指向 `v0.3.0`（0.4.0 当前仅发布Windows版）；发布新版本时需同步更新链接、大小、哈希和JSON-LD的 `softwareVersion`。
+- Windows与macOS（arm64/Intel）下载按钮均指向GitHub Release `v0.4.0` 的安装包；发布新版本时需同步更新链接、大小、哈希和JSON-LD的 `softwareVersion`。
 - `404.html`、`robots.txt`、`sitemap.xml`、`assets/social-card.png` 为站点配套文件；`diagnose.json` 是应用「问题自检」读取的在线清单，不要随意改动或删除。
 - 站点由GitHub Pages从 `main` 分支根目录直接发布，无构建步骤。发布时把 `website/` 目录内容同步到 `QSCF6-live/hire-insight-site` 仓库的 `main` 分支。
 

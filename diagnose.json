@@ -2,14 +2,22 @@
   "updatedAt": "2026-12-19",
   "latestVersion": "0.4.0",
   "downloadUrl": "https://github.com/QSCF6-live/hire-insight-site/releases/tag/v0.4.0",
-  "releaseNotes": "新增硬条件证据地图、实操任务模板与局域网任务链接、结构化人工复核、一页纸决策与复盘校准；本次先发布Windows版。",
+  "releaseNotes": "新增硬条件证据地图、实操任务模板与局域网任务链接、结构化人工复核、一页纸决策与复盘校准；Windows与macOS（arm64/x64）均已发布。",
   "recommendedModel": "GLM-4.7-Flash",
   "deprecatedModels": [],
   "notes": [],
   "source": "remote",
   "downloads": {
-    "macArm64": null,
-    "macX64": null,
+    "macArm64": {
+      "url": "https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.4.0/hire-insight-0.4.0-arm64.dmg",
+      "size": 134486058,
+      "sha256": "5a6821f80f55661f498e009d31555da3cf37e19ac13964bdee4fffd45e3a4334"
+    },
+    "macX64": {
+      "url": "https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.4.0/hire-insight-0.4.0-x64.dmg",
+      "size": 139116957,
+      "sha256": "a3723621c3ddf15d5597519c1d07ea497b592910d18c42a74d50751c78ec02c2"
+    },
     "winX64": {
       "url": "https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.4.0/hire-insight-setup-0.4.0.exe",
       "size": 104775867,
