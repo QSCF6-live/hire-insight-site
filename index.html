@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png?v=4">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"招聘分析与面试工具包","alternateName":"HIRE INSIGHT","applicationCategory":"BusinessApplication","applicationSubCategory":"Recruiting","operatingSystem":"macOS,Windows10,Windows11","softwareVersion":"0.3.0","description":"本地招聘决策工具：把一段招聘需求写成岗位画像、招聘JD、15道面试题、五维评分表和背调清单；两个真实海外运营岗已用它完成面试与终评；数据默认只存本机。","url":"https://qscf6-live.github.io/hire-insight-site/","inLanguage":"zh-CN","featureList":["岗位画像与需求澄清","招聘JD与空话检测","结构化面试题与结合简历的个性化追问","五维评分锚点与校准","局域网面试间（手动终止链接）","面试录音转写与综合面评草稿","免费模型API配置与WorkBuddy微信扫码登录","背调辅助清单","Markdown/Word/PDF导出","本机数据存储、备份与恢复"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"招聘分析与面试工具包","alternateName":"HIRE INSIGHT","applicationCategory":"BusinessApplication","applicationSubCategory":"Recruiting","operatingSystem":"macOS,Windows10,Windows11","softwareVersion":"0.4.0","description":"本地招聘决策工具：把一段招聘需求写成岗位画像、招聘JD、15道面试题、五维评分表和背调清单；用硬条件证据地图、实操任务和结构化人工复核把每个判断指回证据，再由人拍板；数据默认只存本机。","url":"https://qscf6-live.github.io/hire-insight-site/","inLanguage":"zh-CN","featureList":["岗位画像与需求澄清","招聘JD与空话检测","结构化面试题与结合简历的个性化追问","简历原文证据地图与硬条件缺口标记","实操任务模板与局域网任务链接","五维评分锚点与校准","结构化人工复核与一页纸决策","人工拍板、结果回填与复盘校准","局域网面试间（手动终止链接）","面试录音转写与综合面评草稿","免费模型API配置与WorkBuddy微信扫码登录","背调辅助清单","Markdown/Word/PDF导出","本机数据存储、备份与恢复"]}
 </script>
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -522,11 +522,11 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <span class="eyebrow"><i></i>本地招聘决策工具 · macOS/Windows · v0.3.0</span>
+      <span class="eyebrow"><i></i>本地招聘决策工具 · Windows v0.4.0 / macOS v0.3.0</span>
       <h1>先定<span class="uline">标准</span><br>再开始招</h1>
-      <p class="hero-lead">把一段模糊的招聘需求，问清楚、写下来，变成面试官能直接用的材料。数据默认只留在你的电脑里。</p>
+      <p class="hero-lead">把一段模糊的招聘需求，问清楚、写下来，变成面试官能直接用的材料。每条判断都能指回原文证据或实操产出，结论仍由人拍板。数据默认只留在你的电脑里。</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#download">下载桌面版<small>macOS/Windows</small></a>
+        <a class="btn primary" href="#download">下载桌面版<small>Windows v0.4.0 / macOS v0.3.0</small></a>
         <a class="link-arrow" href="#what">看看它会产出什么 <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-meta">
@@ -606,7 +606,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
 <div class="index-strip" aria-hidden="true">
   <div class="wrap index-in">
     <b>一套材料包含</b>
-    <span>岗位画像</span><span>招聘JD</span><span>15道面试题</span><span>五维评分表</span><span>背调清单</span><span>手机面试间</span>
+    <span>岗位画像</span><span>招聘JD</span><span>15道面试题</span><span>五维评分表</span><span>背调清单</span><span>手机面试间</span><span>证据地图</span><span>实操任务</span><span>一页纸决策</span>
   </div>
 </div>
 
@@ -615,7 +615,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
   <div class="wrap">
     <div class="sec-head fx">
       <div><span class="kicker">01 / 它做什么</span><h2>先问清楚<br>再写下来</h2></div>
-      <p>它不是又一个招人系统，也不替你发职位。它只做一件事：把一段模糊的需求，变成面试官能直接用的四份材料。</p>
+      <p>它不是又一个招人系统，也不替你发职位。它只做一件事：把一段模糊的需求，变成面试官能直接用的材料，再把每条判断指回证据。</p>
     </div>
     <div class="ledger">
       <article class="ledger-row fx">
@@ -641,6 +641,18 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
         <div class="l-title"><b>评分与背调</b><small>证据先于分数</small></div>
         <p>五个维度逐档打分，证据必填；分差过大单独校准。背调也有清单，敏感问题会被拦下。</p>
         <span class="l-out">评得有据</span>
+      </article>
+      <article class="ledger-row fx">
+        <span class="num">05</span>
+        <div class="l-title"><b>证据地图</b><small>硬条件逐条对原文</small></div>
+        <p>每条岗位硬条件要么找到简历原文，要么明确标成待核实、缺失或不满足；没有行为证据的高分会被标黄提醒。</p>
+        <span class="l-out">不靠猜</span>
+      </article>
+      <article class="ledger-row fx">
+        <span class="num">06</span>
+        <div class="l-title"><b>实操任务与一页纸决策</b><small>先看作品，再由人拍板</small></div>
+        <p>发一条只给本场的局域网任务链接，收一份真实方案或作品；结合结构化人工复核、面试评分与复盘校准，汇总成一页纸决策。</p>
+        <span class="l-out">证据链闭环</span>
       </article>
     </div>
   </div>
@@ -836,9 +848,11 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
       <h2>手机能打分<br>数据留本机</h2>
       <p class="lead">面试官不用装软件、不用登录。连同一个Wi-Fi打开链接，就能看到这一场的题，填观察和评分。</p>
       <ul class="checklist">
-        <li><b>只给这一场</b><span>链接不会自动过期，提交后不能重复提交，可在评分页手动终止。</span></li>
+        <li><b>只给这一场</b><span>链接不会自动过期，提交后不能重复提交，可在对应页面手动终止。</span></li>
         <li><b>不看无关信息</b><span>手机端只有本场资料，不含手机号、年龄、性别。</span></li>
         <li><b>回传到你的电脑</b><span>评分直接进主持人电脑，重启后还在。</span></li>
+        <li><b>也能发实操任务</b><span>生成一条局域网任务链接，候选人提交方案或作品地址后自动回填；链接同样不自动过期，可随时手动终止。</span></li>
+        <li><b>一页纸决策与复盘</b><span>硬条件缺口、实操产出、人工复核、面试评分和综合面评汇总到一页纸；拍板后回填实际结果，复盘偏松或偏严，校准下一次判断。</span></li>
         <li><b>免费模型，Key只存本机</b><span>默认智谱GLM-4.7-Flash（免费），也可选魔搭免费额度或本地模型；不预设付费服务，Key只存本机。</span></li>
         <li><b>录音整理面评</b><span>可选：面试官在链接里录音或上传手机录音，回到电脑转写并整理面评草稿，结论由面试官确认。</span></li>
       </ul>
@@ -857,13 +871,13 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
     <div class="steps fx">
       <div><span>01</span><b>拖进「应用程序」</b><p>macOS打开dmg拖进Applications；Windows运行Setup。</p></div>
       <div><span>02</span><b>被拦一次，允许它</b><p>macOS在「隐私与安全性」点「仍要打开」；Windows点「仍要运行」。</p></div>
-      <div><span>03</span><b>填授权码，跟引导走</b><p>离线校验激活。首次打开有新手引导，重点教你把免费模型API配好（可跳过）；也可用WorkBuddy微信扫码登录（测试通道）。</p></div>
+      <div><span>03</span><b>填授权码，跟引导走</b><p>离线校验激活。首次打开有新手引导，重点教你把免费模型API配好（可跳过）；也可用WorkBuddy微信扫码登录（测试通道）。进入岗位后从「证据与复核」开始：看证据地图、发实操任务、做一页纸决策。</p></div>
     </div>
 
     <div class="dl-list fx">
       <div class="dl-item">
         <div class="dl-row">
-          <div class="dl-os"><b>macOS</b><span>Apple Silicon · M系列芯片</span></div>
+          <div class="dl-os"><b>macOS</b><span>Apple Silicon · M系列芯片 · v0.3.0</span></div>
           <span class="dl-size">128MB</span>
           <a class="dl-btn" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.3.0/hire-insight-0.3.0-arm64.dmg" target="_blank" rel="noopener">下载.dmg</a>
         </div>
@@ -871,7 +885,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
       </div>
       <div class="dl-item">
         <div class="dl-row">
-          <div class="dl-os"><b>macOS</b><span>Intel芯片</span></div>
+          <div class="dl-os"><b>macOS</b><span>Intel芯片 · v0.3.0</span></div>
           <span class="dl-size">133MB</span>
           <a class="dl-btn" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.3.0/hire-insight-0.3.0-x64.dmg" target="_blank" rel="noopener">下载x64.dmg</a>
         </div>
@@ -879,11 +893,11 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
       </div>
       <div class="dl-item">
         <div class="dl-row">
-          <div class="dl-os"><b>Windows</b><span>x64 · Windows10/11。首次运行如遇SmartScreen，点「更多信息 → 仍要运行」。</span></div>
+          <div class="dl-os"><b>Windows</b><span>x64 · v0.4.0 · Windows10/11。首次运行如遇SmartScreen，点「更多信息 → 仍要运行」。</span></div>
           <span class="dl-size">100MB</span>
-          <a class="dl-btn" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.3.0/hire-insight-setup-0.3.0.exe" target="_blank" rel="noopener">下载.exe</a>
+          <a class="dl-btn" href="https://github.com/QSCF6-live/hire-insight-site/releases/download/v0.4.0/hire-insight-setup-0.4.0.exe" target="_blank" rel="noopener">下载.exe</a>
         </div>
-        <details class="dl-hash"><summary>校验 SHA-256</summary><code>d67dfada152d3d937155884d71efb54df7faeac1d6b3d46a2b45479ee5de07cd</code></details>
+        <details class="dl-hash"><summary>校验 SHA-256</summary><code>b172831ec003ad21850d63adc008943edbe398030deadaec3633850b5bf86c0b</code></details>
       </div>
     </div>
 
@@ -904,7 +918,7 @@ footer{background:var(--pine-deep);color:#d8e3db;padding:36px 0 30px}
       </div>
     </div>
     <p class="note-line">边界也说清楚：适合1–3人的HR团队；不适合需要全流程ATS的大型团队，或校招海量筛选。</p>
-    <div class="version-line"><b>v0.3.0</b><span>macOS Apple Silicon/Intel · Windows x64</span><span>本地运行 · 默认不上云</span></div>
+    <div class="version-line"><b>v0.4.0</b><span>Windows x64 最新；macOS 当前为 v0.3.0</span><span>本地运行 · 默认不上云</span></div>
   </div>
 </section>
 
